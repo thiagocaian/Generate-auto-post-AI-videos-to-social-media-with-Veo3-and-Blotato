@@ -5,6 +5,7 @@ import {
   type LeadQualifyInput,
   type QualifyResult,
 } from '@/lib/gemini-lead'
+import { renderNotificationHtml, sendInternalNotification } from '@/lib/notify'
 import { PUBLIC_RATE_LIMIT } from '@/lib/rate-limit'
 import { buildLeadAlert } from '@/lib/telegram-notify'
 import {
@@ -162,6 +163,17 @@ export async function processLeadAudit(input: {
   }
 
   log('insert_ok', { lead_id: leadId, status: 'stored' })
+  const link = input.adminUrl(leadId)
+  // Do not email the lead. This is an internal notification only; the lead address is the reply-to.
+  const internalEmail = sendLeadAuditInternalEmail({
+    name: data.name,
+    company: data.businessName,
+    email: data.email.trim(),
+    phone: blank(data.phone),
+    website: blank(data.website),
+    processDescription: blank(data.responseProcess),
+    adminUrl: link,
+  })
   const workflowId = await safe(() => repo.insertWorkflow({
     tenant_id: tenantId,
     lead_id: leadId,
@@ -194,7 +206,6 @@ export async function processLeadAudit(input: {
     qualification = { ok: false, error: 'exception' }
   }
 
-  const link = input.adminUrl(leadId)
   if (!qualification.ok) {
     log('gemini_failed', { lead_id: leadId, code: qualification.status ?? null, step: 'gemini' })
     await safe(() => repo.insertActivity({
@@ -225,6 +236,7 @@ export async function processLeadAudit(input: {
       }),
       keepFailureStep: 'gemini',
     })
+    await settleInternalEmail(internalEmail)
     return { status: 200, body: SUCCESS }
   }
 
@@ -259,7 +271,48 @@ export async function processLeadAudit(input: {
     keepFailureStep: null,
   })
 
+  await settleInternalEmail(internalEmail)
   return { status: 200, body: SUCCESS }
+}
+
+/**
+ * Internal notification only. The lead is never a recipient.
+ * The returned promise is settled after the rest of the intake work so a slow
+ * Resend call does not delay qualification, and a mail failure cannot change
+ * the HTTP result.
+ */
+function sendLeadAuditInternalEmail(input: {
+  name: string
+  company: string
+  email: string
+  phone: string | null
+  website: string | null
+  processDescription: string | null
+  adminUrl: string
+}): Promise<void> {
+  const subject = `New free-audit request: ${input.name} / ${input.company}`.replace(/[\r\n]+/g, ' ')
+  return sendInternalNotification({
+    label: 'lead-audit',
+    replyTo: input.email,
+    subject,
+    html: renderNotificationHtml('New free-audit request', [
+      ['Name', input.name],
+      ['Company', input.company],
+      ['Email', input.email],
+      ['Phone', input.phone || '—'],
+      ['Website', input.website || '—'],
+      ['Process description', input.processDescription || '—'],
+      ['Admin link', input.adminUrl],
+    ]),
+  })
+}
+
+async function settleInternalEmail(pending: Promise<void>): Promise<void> {
+  try {
+    await pending
+  } catch {
+    console.error('[lead-audit] Email notification rejected')
+  }
 }
 
 async function storeDraft(repo: InboundRepository, log: LogFn, input: {
