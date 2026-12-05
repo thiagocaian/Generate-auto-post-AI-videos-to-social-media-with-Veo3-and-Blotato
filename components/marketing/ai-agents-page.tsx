@@ -198,6 +198,16 @@ function reveal(reduced: boolean, delay = 0, y = 24) {
   };
 }
 
+/** Photos stay painted even if whileInView is late or missed (iOS Safari). */
+function revealMedia(reduced: boolean, delay = 0.08, y = 24) {
+  return {
+    initial: reduced ? (false as const) : { opacity: 1, y },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.05, margin: "80px 0px 80px 0px" },
+    transition: reduced ? { duration: 0 } : { duration: 0.7, delay, ease: EASE },
+  };
+}
+
 /* ----------------------------------------------------------- primitives -- */
 
 const BTN_LIGHT =
@@ -217,7 +227,7 @@ function AssessmentLink({ className, children }: { className: string; children: 
 function MediaFrame({
   slot,
   className = "",
-  imgClassName = "absolute inset-0 h-full w-full object-cover",
+  imgClassName = "block h-auto w-full object-cover",
   priority = false,
   sizes,
   rounded,
@@ -231,7 +241,7 @@ function MediaFrame({
   rounded?: string;
   fill?: boolean;
 }) {
-  const radius = rounded ?? "rounded-none lg:rounded-[22px]";
+  const radius = rounded ?? "rounded-[22px]";
   return (
     <div
       data-slot={slot.id}
@@ -471,7 +481,7 @@ function Features({ reduced }: { reduced: boolean }) {
               id={f.id}
               onViewportEnter={() => setActive(i)}
               viewport={{ amount: 0.45, margin: "-10% 0px -10% 0px" }}
-              className="scroll-mt-32 px-5 pt-16 pb-10 sm:px-8 lg:min-h-[912px] lg:px-12 lg:pt-20 lg:pb-14 xl:pt-28"
+              className="scroll-mt-32 px-5 pt-16 pb-24 sm:px-8 lg:min-h-[912px] lg:px-12 lg:pt-20 lg:pb-14 xl:pt-28"
             >
               <motion.h3
                 {...reveal(reduced, 0, 18)}
@@ -480,7 +490,7 @@ function Features({ reduced }: { reduced: boolean }) {
                 <span className="font-bold">{f.lead}</span>
                 {f.rest ? <span className="font-normal text-[#D9D4F0]"> {f.rest}</span> : null}
               </motion.h3>
-              <motion.div {...reveal(reduced, 0.08, 24)} className="mt-8 lg:mt-10">
+              <motion.div {...revealMedia(reduced)} className="mt-8 lg:mt-10">
                 <MediaFrame slot={f.slot} sizes="(min-width: 1536px) 981px, (min-width: 1024px) 62vw, 100vw" />
               </motion.div>
             </motion.article>
