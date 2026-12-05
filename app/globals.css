@@ -317,3 +317,62 @@ html {
 .cytron-page-intro h1 .text-\[\#3f37a2\] {
   color: #E0C6F4;
 }
+
+/* ---- /automation ------------------------------------------------------ */
+
+/* Full-height navy fade behind the centred hero / CTA copy, lighter at the edges. */
+.cy-auto-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 28%, rgba(10, 0, 56, 0.9) 0%, rgba(10, 0, 56, 0.72) 55%, rgba(10, 0, 56, 0.35) 100%);
+}
+
+/* Blends a wave band into the flat navy band above it. */
+.cy-auto-top-fade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0A0038 0%, rgba(10, 0, 56, 0) 100%);
+}
+
+/* Cursor-tracked 1px border highlight. --mx/--my are set by SpotlightCard. */
+.cy-spot {
+  position: relative;
+  isolation: isolate;
+  --spot: rgba(63, 55, 162, 0.85);
+}
+.cy-spot-dark {
+  --spot: rgba(224, 198, 244, 0.9);
+}
+.cy-spot::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.cy-spot[data-spot="on"]:hover::before {
+  opacity: 1;
+}
+
+/* Small lift on hover, mouse only. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cy-lift {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+  .cy-lift:hover {
+    transform: translateY(-4px);
+  }
+}
