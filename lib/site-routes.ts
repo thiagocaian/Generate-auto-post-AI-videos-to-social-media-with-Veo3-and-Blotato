@@ -11,8 +11,11 @@ export const NAV_LINKS = [
 
 export const INDUSTRY_SLUGS = [] as const;
 
+/** Site pages that share the header, footer and transition but are not in the main nav (yet). */
+export const EXTRA_SITE_PAGES = ["/automation"] as const;
+
 /** Pages rendered inside app/(site): they share the header, footer and 3D transition. */
-export const SITE_ROUTES: string[] = ["/", ...NAV_LINKS.map((l) => l.href), ...INDUSTRY_SLUGS.map((s) => `/${s}`)];
+export const SITE_ROUTES: string[] = ["/", ...NAV_LINKS.map((l) => l.href), ...EXTRA_SITE_PAGES, ...INDUSTRY_SLUGS.map((s) => `/${s}`)];
 
 /** Public, no-login pages (site pages plus the legal pages). */
 export const PUBLIC_MARKETING_ROUTES: string[] = [...SITE_ROUTES, "/privacy", "/terms"];
