@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { activeNavHref, NAV_LINKS } from "@/lib/site-routes";
@@ -70,7 +71,7 @@ export function SiteNav() {
   const active = activeNavHref(pathname);
   const [open, setOpen] = useState(false);
   const [showBar, setShowBar] = useState(false);
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const ease = { duration: reduced ? 0 : 0.2, ease: "easeOut" as const };
   const onContact = pathname === "/contact";
 

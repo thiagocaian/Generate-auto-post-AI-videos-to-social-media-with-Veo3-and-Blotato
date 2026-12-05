@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { LiquidGlass } from "@/components/marketing/glass";
 import { track } from "@vercel/analytics";
 import { ArrowRight, Check } from "lucide-react";
@@ -18,7 +19,7 @@ function normaliseWebsite(value: string): string {
 }
 
 export default function AuditForm({ preview = false }: { preview?: boolean }) {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [form, setForm] = useState({
     name: "",

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 
 const METRICS = [
   { target: 6, suffix: "", label: "Weekend enquiries handled" },
@@ -52,7 +53,7 @@ function CountUp({
 export default function WeekMetrics() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
 
   return (
     <section

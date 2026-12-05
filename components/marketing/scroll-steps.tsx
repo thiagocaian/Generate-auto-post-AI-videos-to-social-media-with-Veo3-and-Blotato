@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Check } from "lucide-react";
 import { LiquidGlass } from "@/components/marketing/glass";
 
@@ -45,7 +46,7 @@ function StepList({ steps, active, onSelect, clickable }: { steps: ScrollStep[];
 }
 
 function StepCard({ step }: { step: ScrollStep }) {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   return (
     <LiquidGlass reduced={reduced} lite fill maxTilt={2} panelClassName="p-6 sm:p-7">
       <div className="flex h-full min-h-[22rem] flex-col">
@@ -118,7 +119,7 @@ function MobileStep({ step, index }: { step: ScrollStep; index: number }) {
 }
 
 export default function ScrollSteps({ id, label, header, steps }: { id: string; label: string; header: React.ReactNode; steps: ScrollStep[] }) {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   return (
     <section id={id} aria-label={label} className="cytron-band-navy">
       {reduced ? (

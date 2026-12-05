@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { CalendarCheck, Check, ClipboardList, MapPin, PhoneCall } from "lucide-react";
 import { Accent } from "@/components/site";
 import AuditForm from "@/components/marketing/audit-form";
@@ -16,7 +16,7 @@ const NEXT = [
 const GET = ["A map of where your team's hours go", "The top 3 tasks worth automating first", "A rough estimate of time and cost saved", "A clear next step, with no obligation"];
 
 export default function ContactPage() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   return (
     <div>
       <section id="audit" className="cytron-page-intro relative overflow-hidden">

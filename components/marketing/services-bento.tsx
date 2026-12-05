@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import {
   BookingCalendar,
@@ -65,7 +66,7 @@ const TILES = [
 ] as const;
 
 export default function ServicesBento() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const gridRef = useRef<HTMLDivElement>(null);
   const inView = useInView(gridRef, { once: true, amount: 0.12 });
 

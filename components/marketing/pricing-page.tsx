@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Check, ChevronRight } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
@@ -80,7 +80,7 @@ const FAQ = [
 ];
 
 export default function PricingPage() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   return (
     <div>
       <PageIntro

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { FileText, Package, Receipt, UserPlus, type LucideIcon } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import FlowVideo from "@/components/marketing/flow-video";
@@ -167,7 +167,7 @@ function FlowRowContent({ flow, on }: { flow: BackofficeFlow; on: boolean }) {
 export default function BackofficeFlows() {
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();

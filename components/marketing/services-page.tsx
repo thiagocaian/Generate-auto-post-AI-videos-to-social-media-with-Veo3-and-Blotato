@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { BarChart3, Check, Eye, FileText, ShieldCheck } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import { BookingCalendar, InvoicePaid, ReminderCard, SmsThread } from "@/components/marketing/ui-fragments";
@@ -74,7 +75,7 @@ const AGENT_ROLES = [
 ];
 
 export default function ServicesPage() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const rise = {
     initial: reduced ? false : { opacity: 0, y: 12 },
     whileInView: { opacity: 1, y: 0 },

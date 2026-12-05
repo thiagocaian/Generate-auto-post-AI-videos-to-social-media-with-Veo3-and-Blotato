@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Check, FileText, Inbox, Package, Receipt, X } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 
@@ -38,7 +39,7 @@ const CARDS = [
 ];
 
 export default function ProblemsSolved() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const rise = (i: number) =>
     ({
       initial: reduced ? false : { opacity: 0, y: 8 },
