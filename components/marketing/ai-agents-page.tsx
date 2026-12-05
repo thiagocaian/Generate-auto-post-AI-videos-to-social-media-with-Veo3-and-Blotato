@@ -16,6 +16,7 @@ import {
 } from "framer-motion";
 import { Check, ChevronRight, Eye, Plus, ScrollText, ShieldCheck, UserCheck } from "lucide-react";
 import { AI_AGENTS_MEDIA, type MediaSlot } from "@/lib/ai-agents-media";
+import HeroArchitecture from "@/components/marketing/ai-agents-architecture";
 
 /* ------------------------------------------------------------------ copy -- */
 
@@ -276,9 +277,6 @@ const NAV_H = 64; // SiteNav is h-16 and sticky; the announcement bar scrolls aw
 
 function Hero({ reduced, fine, progress }: { reduced: boolean; fine: boolean; progress: MotionValue<number> }) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const field = usePointerField(stageRef, fine && !reduced);
-  const imgX = useShift(field.x, 8);
-  const imgY = useShift(field.y, 6);
 
   const [vw, setVw] = useState(1440);
   const [vh, setVh] = useState(900);
@@ -319,7 +317,7 @@ function Hero({ reduced, fine, progress }: { reduced: boolean; fine: boolean; pr
   });
 
   return (
-    <div ref={stageRef} className="relative isolate h-[calc(100svh-4rem)] overflow-hidden lg:h-[calc(100svh-4rem)]">
+    <div ref={stageRef} data-arch-host className="relative isolate h-[calc(100svh-4rem)] overflow-hidden lg:h-[calc(100svh-4rem)]">
       <motion.div className="absolute inset-0" style={{ opacity: wallpaper }} aria-hidden="true">
         <picture>
           <source srcSet="/brand/hero-bg.avif" type="image/avif" />
@@ -344,15 +342,8 @@ function Hero({ reduced, fine, progress }: { reduced: boolean; fine: boolean; pr
             boxShadow: "0 30px 70px rgba(0,0,0,.55)",
           }}
         >
-          <motion.div className="h-full w-full" style={{ x: imgX, y: imgY, filter, scale: 1 }}>
-            <MediaFrame
-              slot={AI_AGENTS_MEDIA.hero}
-              priority
-              fill
-              sizes="100vw"
-              rounded="rounded-none"
-              className="h-full w-full"
-            />
+          <motion.div className="h-full w-full" style={{ filter }}>
+            <HeroArchitecture reduced={reduced} fine={fine} />
           </motion.div>
         </motion.div>
       </div>
@@ -668,7 +659,20 @@ function Faq({ reduced }: { reduced: boolean }) {
 }
 
 
+function useIsLg() {
+  const [lg, setLg] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setLg(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return lg;
+}
+
 function StaticHero({ reduced, fine }: { reduced: boolean; fine: boolean }) {
+  const lg = useIsLg();
   const rise = (delay: number) => ({
     initial: reduced ? (false as const) : { opacity: 0, y: 26 },
     animate: { opacity: 1, y: 0 },
@@ -697,7 +701,9 @@ function StaticHero({ reduced, fine }: { reduced: boolean; fine: boolean }) {
         </div>
       </motion.div>
       <motion.div {...rise(0.25)} className="mx-auto mt-10 max-w-lg lg:max-w-4xl">
-        <MediaFrame slot={AI_AGENTS_MEDIA.hero} priority sizes="100vw" rounded="rounded-none" />
+        <div data-arch-host className="relative w-full overflow-hidden" style={{ aspectRatio: "1564 / 1080" }}>
+          <HeroArchitecture reduced={reduced} fine={fine} compact={!lg} className="absolute inset-0" />
+        </div>
       </motion.div>
     </div>
   );
