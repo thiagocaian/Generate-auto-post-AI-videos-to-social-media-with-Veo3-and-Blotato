@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { track } from "@vercel/analytics";
 import {
   AnimatePresence,
   motion,
+  useMotionTemplate,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -19,40 +20,50 @@ import { AI_AGENTS_MEDIA, type MediaSlot } from "@/lib/ai-agents-media";
 /* ------------------------------------------------------------------ copy -- */
 
 const HERO = {
-  eyebrow: "Cytron automation · AI agents",
+  eyebrow: "Cytron automation",
   title: "Ever thought about having more time for your business, and fewer repetitive tasks in the way?",
-  lead: "At Cytron, we build AI agents tailored to the way your business runs.",
+  lead: "At Cytron, we don't build AI agents: they're already part of our cloud infrastructure. We connect that infrastructure to your business's routine.",
 };
 
 const FEATURES = [
   {
+    id: "checks",
+    nav: "Orders, addresses, weights and stock",
     slot: AI_AGENTS_MEDIA.checks,
-    t: "Every order checked before it goes out.",
-    d: "Your agents check orders, addresses, weights and stock information before sending everything to Starshipit and your other systems.",
+    lead: "Orders, addresses, weights and stock are checked",
+    rest: "before everything is sent to Starshipit and your other systems.",
   },
   {
+    id: "all-day",
+    nav: "Checks 24 hours a day",
     slot: AI_AGENTS_MEDIA.allDay,
-    t: "Checks that run 24 hours a day.",
-    d: "The agents take care of these checks around the clock, 24 hours a day, so nothing waits for someone to get to it.",
+    lead: "The agents take care of these checks 24 hours a day.",
+    rest: "",
   },
   {
+    id: "control",
+    nav: "Your team stays in control",
     slot: AI_AGENTS_MEDIA.control,
-    t: "Your team stays in control.",
-    d: "While the agents do the checking, your team gets the alerts and approves whatever needs approving.",
+    lead: "Your team stays in control.",
+    rest: "They get alerts and approve whatever needs approving.",
   },
   {
+    id: "time",
+    nav: "Time to organise products",
     slot: AI_AGENTS_MEDIA.time,
-    t: "Time back for the work that matters.",
-    d: "Your team gains time to organise products and improve the operation.",
+    lead: "Your team gains time",
+    rest: "to organise products and improve the operation.",
   },
   {
+    id: "agents",
+    nav: "Up to 10 agents",
     slot: AI_AGENTS_MEDIA.agents,
-    t: "Up to 10 agents, one lead agent.",
-    d: "Up to 10 agents coordinated by a lead agent, in an isolated and secure architecture.",
+    lead: "Up to 10 agents coordinated by a lead agent,",
+    rest: "in an isolated and secure infrastructure.",
   },
 ];
 
-// Existing site copy (home page security list), reused as the "everything else" grid.
+// Existing site copy (home page security list).
 const ESSENTIALS = [
   { icon: ShieldCheck, t: "Isolated by client", d: "Each client runs in an isolated environment on our own servers." },
   { icon: Eye, t: "Read-only first", d: "Every automation starts by watching, not acting." },
@@ -60,31 +71,24 @@ const ESSENTIALS = [
   { icon: ScrollText, t: "Full logs and audit trail", d: "Every decision is recorded, so you can see what ran and why." },
 ];
 
-// Split of the narrative itself: what the agents do and what your team does.
 const SPLIT = [
   {
     k: "Your AI agents",
-    t: "Handle the checks",
-    d: "Tailored to your business and working 24 hours a day.",
+    t: "They take care of these checks 24 hours a day.",
     points: [
-      "Check orders and addresses",
-      "Check weights and stock information",
+      "Check orders, addresses, weights and stock information",
       "Send everything to Starshipit and your other systems",
       "Up to 10 agents, coordinated by a lead agent",
     ],
-    dark: true,
   },
   {
     k: "Your team",
-    t: "Stays in control",
-    d: "With more time for the work that grows the business.",
+    t: "Your team stays in control.",
     points: [
-      "Receives the alerts",
-      "Approves whatever needs approving",
-      "Organises products",
-      "Improves the operation",
+      "Get the alerts",
+      "Approve whatever needs approving",
+      "Organise products and improve the operation",
     ],
-    dark: false,
   },
 ];
 
@@ -95,31 +99,21 @@ const FAQ = [
   { q: "Where do the agents run?", a: "Each client runs in an isolated environment on our own servers." },
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
   { q: "Is there a lock-in contract?", a: "Your workflows, your data, your accounts. No black box and no lock-in." },
-  { q: "Is it only for one type of business?", a: "No. We work with trade and wholesale, e-commerce, and warehouse and fulfilment operations. If a task follows the same steps every time, it can usually run on its own." },
+  {
+    q: "Is it only for one type of business?",
+    a: (
+      <>
+        No. We work with trade and wholesale, <span className="whitespace-nowrap">e-commerce</span>, and warehouse and fulfilment operations. If a task follows the same steps every time, it can usually run on its own.
+      </>
+    ),
+  },
 ];
 
-const CLOSING = {
-  statement: "Cytron is here to add to your team.",
-  cta: "Let's talk about what we can automate in your business.",
-  button: "Free Automation Assessment",
-};
+const EASE = [0.22, 1, 0.36, 1] as const;
+const ACCENT = "#E0C6F4";
 
 /* --------------------------------------------------------------- motion -- */
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-/** Scroll reveal. Reduced motion: start visible (initial false) and still
- *  animate to the visible state, never drop the props. */
-function reveal(reduced: boolean, delay = 0, y = 28) {
-  return {
-    initial: reduced ? (false as const) : { opacity: 0, y },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: reduced ? { duration: 0 } : { duration: 0.7, delay, ease: EASE },
-  };
-}
-
-/** True only on devices with a real hovering pointer (mouse / trackpad). */
 function useFinePointer() {
   const [fine, setFine] = useState(false);
   useEffect(() => {
@@ -132,8 +126,6 @@ function useFinePointer() {
   return fine;
 }
 
-/** Pointer position over an element, normalised to -1..1 from its centre and
- *  smoothed with a spring. Stays at 0 on touch or with reduced motion. */
 function usePointerField(ref: React.RefObject<HTMLElement | null>, enabled: boolean) {
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -166,13 +158,11 @@ function usePointerField(ref: React.RefObject<HTMLElement | null>, enabled: bool
   return { x: sx, y: sy };
 }
 
-/** Maps a -1..1 field value to a pixel offset. */
 function useShift(v: MotionValue<number>, px: number) {
   return useTransform(v, (n) => n * px);
 }
 
-/** Button that leans towards the cursor and springs back when it leaves. */
-function Magnetic({ children, enabled, strength = 0.3 }: { children: React.ReactNode; enabled: boolean; strength?: number }) {
+function Magnetic({ children, enabled, strength = 0.22 }: { children: React.ReactNode; enabled: boolean; strength?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const x = useSpring(0, { stiffness: 220, damping: 16, mass: 0.4 });
   const y = useSpring(0, { stiffness: 220, damping: 16, mass: 0.4 });
@@ -198,14 +188,21 @@ function Magnetic({ children, enabled, strength = 0.3 }: { children: React.React
   );
 }
 
+function reveal(reduced: boolean, delay = 0, y = 24) {
+  return {
+    initial: reduced ? (false as const) : { opacity: 0, y },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: reduced ? { duration: 0 } : { duration: 0.7, delay, ease: EASE },
+  };
+}
+
 /* ----------------------------------------------------------- primitives -- */
 
 const BTN_LIGHT =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#F9D6F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#F9D6F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 const BTN_GHOST =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-const BTN_NAVY =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-[#0A0038] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1b1260] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0038]";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 function AssessmentLink({ className, children }: { className: string; children: React.ReactNode }) {
   return (
@@ -216,17 +213,46 @@ function AssessmentLink({ className, children }: { className: string; children: 
   );
 }
 
-/** Rounded image frame. Shows the real image once `slot.src` is set in
- *  lib/ai-agents-media.ts, otherwise a labelled navy/lavender placeholder. */
-function MediaFrame({ slot, className = "", priority = false, sizes }: { slot: MediaSlot; className?: string; priority?: boolean; sizes: string }) {
+function MediaFrame({
+  slot,
+  className = "",
+  imgClassName = "absolute inset-0 h-full w-full object-cover",
+  priority = false,
+  sizes,
+  rounded,
+  fill = false,
+}: {
+  slot: MediaSlot;
+  className?: string;
+  imgClassName?: string;
+  priority?: boolean;
+  sizes: string;
+  rounded?: string;
+  fill?: boolean;
+}) {
+  const radius = rounded ?? "rounded-none lg:rounded-[22px]";
   return (
     <div
       data-slot={slot.id}
-      className={`relative w-full overflow-hidden rounded-[20px] border border-[#D9D4F0]/40 bg-[#0A0038] sm:rounded-[28px] ${className}`}
-      style={{ aspectRatio: `${slot.aspect.w} / ${slot.aspect.h}` }}
+      className={`relative w-full overflow-hidden bg-[#0A0038] ${radius} ${className}`}
+      style={fill ? undefined : { aspectRatio: `${slot.aspect.w} / ${slot.aspect.h}` }}
     >
-      {slot.src ? (
-        <Image src={slot.src} alt={slot.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      {slot.srcWebp ? (
+        <picture>
+          {slot.srcAvif && <source srcSet={slot.srcAvif} type="image/avif" sizes={sizes} />}
+          <source srcSet={slot.srcWebp} type="image/webp" sizes={sizes} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={slot.srcWebp}
+            alt={slot.alt}
+            width={slot.exportPx.w}
+            height={slot.exportPx.h}
+            className={imgClassName}
+            style={slot.objectPosition ? { objectPosition: slot.objectPosition } : undefined}
+            fetchPriority={priority ? "high" : "auto"}
+            decoding={priority ? "sync" : "async"}
+          />
+        </picture>
       ) : (
         <div role="img" aria-label={`Image coming soon: ${slot.alt}`} className="absolute inset-0 flex items-center justify-center">
           <div className="absolute inset-3 rounded-[14px] border border-dashed border-[#D9D4F0]/35 sm:inset-5 sm:rounded-[20px]" aria-hidden="true" />
@@ -245,175 +271,228 @@ function MediaFrame({ slot, className = "", priority = false, sizes }: { slot: M
 
 /* ------------------------------------------------------------- sections -- */
 
-function Hero({ reduced, fine }: { reduced: boolean; fine: boolean }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const field = usePointerField(sectionRef, fine && !reduced);
-  const textX = useShift(field.x, -6);
-  const textY = useShift(field.y, -4);
-  const frameX = useShift(field.x, 16);
-  const frameY = useShift(field.y, 10);
-  const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "center center"] });
-  const scale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [0.9, 1]);
+const END_ASPECT = 1290 / 890;
+const NAV_H = 64; // SiteNav is h-16 and sticky; the announcement bar scrolls away.
+
+function Hero({ reduced, fine, progress }: { reduced: boolean; fine: boolean; progress: MotionValue<number> }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const field = usePointerField(stageRef, fine && !reduced);
+  const imgX = useShift(field.x, 8);
+  const imgY = useShift(field.y, 6);
+
+  const [vw, setVw] = useState(1440);
+  const [vh, setVh] = useState(900);
+  useEffect(() => {
+    const measure = () => {
+      setVw(window.innerWidth);
+      setVh(window.innerHeight);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  const stickyH = Math.max(0, vh - NAV_H);
+  let endW = Math.min(1290, Math.max(280, vw - 48));
+  let endH = endW / END_ASPECT;
+  if (endH > stickyH - 32) {
+    endH = Math.max(200, stickyH - 32);
+    endW = endH * END_ASPECT;
+  }
+
+  const width = useTransform(progress, [0, 1], [vw, endW]);
+  const height = useTransform(progress, [0, 1], [stickyH, endH]);
+  const radius = useTransform(progress, [0, 1], [0, 22]);
+  const blur = useTransform(progress, [0, 1], [16, 0]);
+  const scale = useTransform(progress, [0, 1], [1.05, 1]);
+  const filter = useMotionTemplate`blur(${blur}px)`;
+  const wallpaper = useTransform(progress, [0, 1], [0, 1]);
+  const textOp = useTransform(progress, [0, 0.2, 0.25], [1, 0.15, 0]);
+  const textY = useTransform(progress, [0, 0.25], [0, -16]);
+  const [textGone, setTextGone] = useState(false);
+  useMotionValueEvent(progress, "change", (v) => setTextGone(v >= 0.25));
+
+  const rise = (delay: number) => ({
+    initial: reduced ? (false as const) : { opacity: 0, y: 26 },
+    animate: { opacity: 1, y: 0 },
+    transition: reduced ? { duration: 0 } : { duration: 0.9, delay, ease: EASE },
+  });
 
   return (
-    <section ref={sectionRef} className="cytron-page-intro relative overflow-hidden" aria-labelledby="ai-agents-title">
-      <div className="cytron-hero-bg" aria-hidden="true" />
-      <div className="cytron-page-intro-scrim" aria-hidden="true" />
-      {/* Centred copy sits over the light side of the wave art too, so a soft
-          navy wash behind the text column keeps it AA. */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        aria-hidden="true"
-        style={{ background: "radial-gradient(60% 520px at 50% 300px, rgba(10,0,56,0.9) 0%, rgba(10,0,56,0.75) 45%, rgba(10,0,56,0) 100%)" }}
-      />
-      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-16 text-center sm:pb-24 sm:pt-24">
-        <motion.div style={{ x: textX, y: textY }}>
-          <motion.p {...reveal(reduced, 0, 12)} className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#E0C6F4]">
+    <div ref={stageRef} className="relative isolate h-[calc(100svh-4rem)] overflow-hidden lg:h-[calc(100svh-4rem)]">
+      <motion.div className="absolute inset-0" style={{ opacity: wallpaper }} aria-hidden="true">
+        <picture>
+          <source srcSet="/brand/hero-bg.avif" type="image/avif" />
+          <source srcSet="/brand/hero-bg.webp" type="image/webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/hero-bg.webp" alt="" className="h-full w-full object-cover object-right" />
+        </picture>
+        <div className="absolute inset-0 bg-[#0A0038]/45" />
+      </motion.div>
+
+      <div className="absolute inset-0 flex items-center justify-center">
+        <motion.div
+          className="overflow-hidden will-change-transform"
+          style={{
+            width,
+            height,
+            borderRadius: radius,
+            scale,
+            borderWidth: 1,
+            borderStyle: "solid",
+            borderColor: "rgba(255,255,255,0.10)",
+            boxShadow: "0 30px 70px rgba(0,0,0,.55)",
+          }}
+        >
+          <motion.div className="h-full w-full" style={{ x: imgX, y: imgY, filter, scale: 1 }}>
+            <MediaFrame
+              slot={AI_AGENTS_MEDIA.hero}
+              priority
+              fill
+              sizes="100vw"
+              rounded="rounded-none"
+              className="h-full w-full"
+            />
+          </motion.div>
+        </motion.div>
+      </div>
+
+      <motion.div
+        className="relative z-10 mx-auto flex h-full max-w-5xl flex-col items-center justify-center px-5 text-center"
+        style={{ opacity: textOp, y: textY, pointerEvents: "none", visibility: textGone ? "hidden" : "visible" }}
+      >
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[32rem] -translate-y-1/2 bg-[radial-gradient(55%_70%_at_50%_50%,rgba(10,0,56,0.88)_0%,rgba(10,0,56,0.55)_42%,rgba(10,0,56,0)_75%)]" aria-hidden="true" />
+        <div className="relative">
+          <motion.p {...rise(0)} className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E0C6F4]">
             {HERO.eyebrow}
           </motion.p>
           <motion.h1
             id="ai-agents-title"
-            {...reveal(reduced, 0.05, 16)}
-            className="mx-auto max-w-4xl text-[clamp(2rem,5.6vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-white"
+            {...rise(0)}
+            className="max-w-4xl text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
           >
             {HERO.title}
           </motion.h1>
-          <motion.p {...reveal(reduced, 0.12, 16)} className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">
-            {HERO.lead}
-          </motion.p>
-          <motion.div {...reveal(reduced, 0.18, 16)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Magnetic enabled={fine && !reduced}>
-              <AssessmentLink className={BTN_LIGHT}>Free Automation Assessment</AssessmentLink>
-            </Magnetic>
-            <Magnetic enabled={fine && !reduced}>
-              <a href="#how-agents-work" className={BTN_GHOST}>See what the agents do</a>
-            </Magnetic>
-          </motion.div>
-        </motion.div>
-
-        <motion.div ref={frameRef} {...reveal(reduced, 0.25, 40)} className="mx-auto mt-14 max-w-[1152px] sm:mt-20">
-          <motion.div style={{ x: frameX, y: frameY, scale }} className="will-change-transform">
-            <MediaFrame slot={AI_AGENTS_MEDIA.hero} priority sizes="(min-width: 1200px) 1152px, 100vw" />
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/** Sticky feature list: on desktop the text steps scroll past a pinned frame
- *  that swaps to each step's image. On smaller screens every step shows its
- *  own frame above the text. */
-function Features({ reduced, fine }: { reduced: boolean; fine: boolean }) {
-  const [active, setActive] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const field = usePointerField(stageRef, fine && !reduced);
-  const fx = useShift(field.x, 12);
-  const fy = useShift(field.y, 12);
-
-  return (
-    <section id="how-agents-work" className="scroll-mt-24 bg-white py-20 sm:py-28" aria-label="What the agents do">
-      <div ref={stageRef} className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-        <ol className="lg:py-[18vh]">
-          {FEATURES.map((f, i) => (
-            <motion.li
-              key={f.slot.id}
-              onViewportEnter={() => setActive(i)}
-              viewport={{ amount: 0.6 }}
-              className="flex flex-col justify-center py-8 lg:min-h-[64vh] lg:py-0"
-            >
-              <motion.div {...reveal(reduced, 0, 20)} className="lg:hidden">
-                <MediaFrame slot={f.slot} sizes="(min-width: 640px) 640px, 100vw" />
-              </motion.div>
-              <motion.div
-                {...reveal(reduced, 0.05, 20)}
-                className={`mt-6 transition-opacity duration-500 lg:mt-0 ${active === i ? "lg:opacity-100" : "lg:opacity-35"}`}
-              >
-                <p className="mb-3 text-xs font-semibold tabular-nums tracking-[0.16em] text-[#3f37a2]">
-                  {String(i + 1).padStart(2, "0")} / {String(FEATURES.length).padStart(2, "0")}
-                </p>
-                <h3 className="text-[24px] font-semibold leading-snug tracking-tight text-[#0f1222] sm:text-[30px]">{f.t}</h3>
-                <p className="mt-3 max-w-md text-[16px] leading-relaxed text-[#4b5067] sm:text-[17px]">{f.d}</p>
-              </motion.div>
-            </motion.li>
-          ))}
-        </ol>
-
-        <div className="hidden lg:block">
-          <div className="sticky top-[calc(50vh-228px)]">
-            <motion.div style={{ x: fx, y: fy }} className="relative will-change-transform">
-              {/* Sizing ghost keeps the 4:3 box; the active frame fades in over it. */}
-              <div className="invisible">
-                <MediaFrame slot={FEATURES[0].slot} sizes="1px" />
-              </div>
-              <AnimatePresence initial={false}>
-                <motion.div
-                  key={FEATURES[active].slot.id}
-                  className="absolute inset-0"
-                  initial={reduced ? false : { opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={reduced ? { duration: 0 } : { duration: 0.55, ease: EASE }}
-                >
-                  <MediaFrame slot={FEATURES[active].slot} sizes="(min-width: 1200px) 688px, 55vw" />
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
-            <div className="mt-5 flex justify-center gap-2" aria-hidden="true">
-              {FEATURES.map((f, i) => (
-                <span
-                  key={f.slot.id}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${active === i ? "w-8 bg-[#0A0038]" : "w-1.5 bg-[#c9c5e6]"}`}
-                />
-              ))}
+          <motion.div {...rise(0.15)} className="mt-6">
+            <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">{HERO.lead}</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3" style={{ pointerEvents: "auto" }}>
+              <Magnetic enabled={fine && !reduced}>
+                <AssessmentLink className={BTN_LIGHT}>Free Automation Assessment</AssessmentLink>
+              </Magnetic>
+              <Magnetic enabled={fine && !reduced}>
+                <a href="#how-agents-work" className={BTN_GHOST}>See what the agents do</a>
+              </Magnetic>
             </div>
-          </div>
+          </motion.div>
         </div>
-      </div>
-    </section>
+        <motion.p
+          {...rise(0.3)}
+          className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70"
+          aria-hidden="true"
+        >
+          <motion.span
+            animate={reduced ? undefined : { y: [0, 6, 0] }}
+            transition={reduced ? { duration: 0 } : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-1"
+          >
+            Scroll
+            <span>↓</span>
+          </motion.span>
+        </motion.p>
+      </motion.div>
+    </div>
   );
 }
 
-function TiltCard({ children, className, fine, reduced, delay }: { children: React.ReactNode; className: string; fine: boolean; reduced: boolean; delay: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const field = usePointerField(ref, fine && !reduced);
-  const x = useShift(field.x, 6);
-  const y = useShift(field.y, 6);
+function Dock({ reduced, fine, progress }: { reduced: boolean; fine: boolean; progress: MotionValue<number> }) {
+  const opacity = useTransform(progress, (p) => Math.min(1, Math.max(0, p * 4 - 1)));
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const cta = document.getElementById("ai-agents-cta");
+    if (!cta) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setHidden(e.isIntersecting);
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(cta);
+    return () => io.disconnect();
+  }, []);
   return (
-    <motion.div ref={ref} {...reveal(reduced, delay)} className={className}>
-      <motion.div style={{ x, y }} className="h-full">
-        {children}
-      </motion.div>
+    <motion.div
+      className="pointer-events-none fixed inset-x-0 bottom-6 z-30 hidden justify-center md:flex"
+      style={{ opacity }}
+      aria-hidden={hidden}
+    >
+      <div
+        className={`pointer-events-auto flex w-[min(620px,calc(100%-2rem))] items-center justify-between gap-4 rounded-full border border-white/10 bg-[#0A0038]/90 px-5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-md transition-opacity duration-300 ${hidden ? "pointer-events-none opacity-0" : ""}`}
+      >
+        <p className="min-w-0 truncate text-[13px] text-[#D9D4F0]">Cytron is here to add to your team.</p>
+        <Magnetic enabled={fine && !reduced}>
+          <AssessmentLink className={`${BTN_LIGHT} !h-10 !px-4 !text-[13px] shrink-0`}>Free Automation Assessment</AssessmentLink>
+        </Magnetic>
+      </div>
     </motion.div>
   );
 }
 
-function Essentials({ reduced, fine }: { reduced: boolean; fine: boolean }) {
+function Features({ reduced }: { reduced: boolean }) {
+  const [active, setActive] = useState(0);
+  const scrollTo = (id: string, i: number) => {
+    setActive(i);
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  };
   return (
-    <section className="bg-[#f6f5ff] py-20 sm:py-28" aria-labelledby="essentials-title">
-      <div className="mx-auto max-w-6xl px-5">
-        <motion.div {...reveal(reduced)} className="max-w-2xl">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#4b5067]">Built in from day one</p>
-          <h2 id="essentials-title" className="text-[28px] font-semibold leading-snug tracking-tight text-[#0f1222] sm:text-[40px]">
-            An isolated and secure architecture.
-          </h2>
-        </motion.div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ESSENTIALS.map((e, i) => (
-            <TiltCard
-              key={e.t}
-              fine={fine}
-              reduced={reduced}
-              delay={i * 0.06}
-              className="group rounded-[20px] border border-[#e7e6f0] bg-white p-6 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#c9c5e6] hover:shadow-[0_18px_40px_-24px_rgba(10,0,56,0.35)]"
+    <section id="how-agents-work" className="scroll-mt-24 bg-[#0A0038] py-4 sm:py-8" aria-label="What the agents do">
+      <div className="mx-auto max-w-[1536px] lg:grid lg:grid-cols-12 lg:pr-16">
+        <nav
+          aria-label="Agent features"
+          className="sticky top-16 z-20 border-b border-white/10 bg-[#0A0038]/95 backdrop-blur lg:top-20 lg:col-span-4 lg:h-[calc(100vh-80px)] lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none"
+        >
+          <ul className="flex gap-1 overflow-x-auto px-4 py-3 lg:block lg:overflow-visible lg:px-8 lg:py-28 xl:px-16">
+            {FEATURES.map((f, i) => {
+              const on = active === i;
+              return (
+                <li key={f.id} className="shrink-0">
+                  <button
+                    type="button"
+                    aria-current={on ? "true" : undefined}
+                    onClick={() => scrollTo(f.id, i)}
+                    className={`block w-full rounded-md px-3 py-2 text-left text-sm transition-colors duration-300 lg:border-l-2 lg:rounded-none lg:px-5 lg:py-3 lg:text-[15px] ${
+                      on
+                        ? "border-[#E0C6F4] bg-white/10 font-semibold text-white lg:bg-transparent"
+                        : "border-transparent text-white/45 hover:text-white/80"
+                    }`}
+                  >
+                    {f.nav}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-8">
+          {FEATURES.map((f, i) => (
+            <motion.article
+              key={f.id}
+              id={f.id}
+              onViewportEnter={() => setActive(i)}
+              viewport={{ amount: 0.45, margin: "-10% 0px -10% 0px" }}
+              className="scroll-mt-32 px-5 pt-16 pb-10 sm:px-8 lg:min-h-[912px] lg:px-12 lg:pt-20 lg:pb-14 xl:pt-28"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0A0038] text-white">
-                <e.icon size={20} aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-[17px] font-semibold text-[#0f1222]">{e.t}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#4b5067]">{e.d}</p>
-            </TiltCard>
+              <motion.h3
+                {...reveal(reduced, 0, 18)}
+                className="max-w-[560px] text-2xl font-semibold leading-snug tracking-tight text-white sm:text-3xl"
+              >
+                <span className="font-bold">{f.lead}</span>
+                {f.rest ? <span className="font-normal text-[#D9D4F0]"> {f.rest}</span> : null}
+              </motion.h3>
+              <motion.div {...reveal(reduced, 0.08, 24)} className="mt-8 lg:mt-10">
+                <MediaFrame slot={f.slot} sizes="(min-width: 1536px) 981px, (min-width: 1024px) 62vw, 100vw" />
+              </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -421,72 +500,111 @@ function Essentials({ reduced, fine }: { reduced: boolean; fine: boolean }) {
   );
 }
 
-function Split({ reduced, fine }: { reduced: boolean; fine: boolean }) {
+function Essentials({ reduced }: { reduced: boolean }) {
   return (
-    <section className="relative overflow-hidden bg-[#0A0038] py-20 sm:py-28" aria-labelledby="split-title">
-      <div className="mx-auto max-w-6xl px-5">
-        <motion.div {...reveal(reduced)} className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#E0C6F4]">Agents and people, side by side</p>
-          <h2 id="split-title" className="text-[28px] font-semibold leading-snug tracking-tight text-white sm:text-[40px]">
-            The agents check. Your team decides.
+    <section className="bg-[#0A0038] py-20 sm:py-28" aria-labelledby="essentials-title">
+      <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
+        <motion.div {...reveal(reduced)} className="mx-auto max-w-[52ch] text-center">
+          <h2 id="essentials-title" className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+            An isolated and secure infrastructure.
           </h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-[#D9D4F0] sm:text-lg">
+            Each client runs in an isolated environment on our own servers.
+          </p>
         </motion.div>
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          {SPLIT.map((s, i) => (
-            <TiltCard
-              key={s.k}
-              fine={fine}
-              reduced={reduced}
-              delay={i * 0.08}
-              className={`rounded-[28px] border p-8 transition-transform duration-300 hover:-translate-y-1 sm:p-10 ${
-                s.dark ? "border-white/15 bg-white/[0.06]" : "border-transparent bg-white"
-              }`}
+        <div className="mx-auto mt-10 grid max-w-[1408px] grid-cols-1 gap-4 sm:grid-cols-2 sm:mt-14 lg:grid-cols-4">
+          {ESSENTIALS.map((e, i) => (
+            <motion.div
+              key={e.t}
+              {...reveal(reduced, i * 0.06)}
+              className="rounded-[22px] border border-white/10 bg-white/[0.05] p-6 transition-transform duration-300 hover:-translate-y-1"
             >
-              <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${s.dark ? "text-[#E0C6F4]" : "text-[#3f37a2]"}`}>{s.k}</p>
-              <h3 className={`mt-3 text-[26px] font-semibold tracking-tight ${s.dark ? "text-white" : "text-[#0f1222]"}`}>{s.t}</h3>
-              <p className={`mt-2 text-[16px] leading-relaxed ${s.dark ? "text-[#D9D4F0]" : "text-[#4b5067]"}`}>{s.d}</p>
+              <div className="flex flex-col gap-3">
+                <e.icon size={18} color={ACCENT} aria-hidden="true" />
+                <h3 className="text-[18px] font-semibold leading-snug text-white">{e.t}</h3>
+                <p className="text-[15px] leading-relaxed text-[#D9D4F0]">{e.d}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Split({ reduced }: { reduced: boolean }) {
+  return (
+    <section className="bg-[#0A0038] py-20 sm:py-28" aria-labelledby="split-title">
+      <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
+        <motion.h2
+          id="split-title"
+          {...reveal(reduced)}
+          className="mx-auto max-w-3xl text-center text-3xl font-semibold tracking-tight text-white sm:text-5xl"
+        >
+          The agents take care of the checks. Your team stays in control.
+        </motion.h2>
+        <div className="mx-auto mt-12 grid max-w-[1572px] gap-8 md:grid-cols-2">
+          {SPLIT.map((s, i) => (
+            <motion.div
+              key={s.k}
+              {...reveal(reduced, i * 0.08)}
+              className="rounded-[22px] border border-white/10 bg-white/[0.05] p-8 transition-transform duration-300 hover:-translate-y-1"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E0C6F4]">{s.k}</p>
+              <h3 className="mt-3 text-[30px] font-semibold leading-snug tracking-tight text-white">{s.t}</h3>
               <ul className="mt-7 space-y-3">
                 {s.points.map((p) => (
-                  <li key={p} className={`flex gap-3 text-[15px] leading-relaxed ${s.dark ? "text-white" : "text-[#0f1222]"}`}>
-                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${s.dark ? "bg-white text-[#0A0038]" : "bg-[#0A0038] text-white"}`}>
+                  <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-[#D9D4F0]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E0C6F4] text-[#0A0038]">
                       <Check size={12} strokeWidth={3} aria-hidden="true" />
                     </span>
                     {p}
                   </li>
                 ))}
               </ul>
-            </TiltCard>
+            </motion.div>
           ))}
         </div>
+        <motion.p {...reveal(reduced, 0.12)} className="mt-10 text-center">
+          <a href="/contact" onClick={() => track("lead_audit_started")} className="text-[15px] font-semibold text-[#E0C6F4] underline-offset-4 hover:underline">
+            Shall we talk about what we can automate in your business?
+          </a>
+        </motion.p>
       </div>
     </section>
   );
 }
 
 function Closing({ reduced, fine }: { reduced: boolean; fine: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const field = usePointerField(ref, fine && !reduced);
-  const x = useShift(field.x, 14);
-  const y = useShift(field.y, 8);
   return (
-    <section className="bg-white py-20 sm:py-28" aria-labelledby="closing-title">
-      <div ref={ref} className="mx-auto max-w-6xl px-5 text-center">
-        <motion.h2 id="closing-title" {...reveal(reduced)} className="mx-auto max-w-3xl text-[30px] font-semibold leading-tight tracking-tight text-[#0f1222] sm:text-[48px]">
-          {CLOSING.statement}
-        </motion.h2>
-        <motion.p {...reveal(reduced, 0.08)} className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-[#4b5067] sm:text-lg">
-          {CLOSING.cta}
-        </motion.p>
-        <motion.div {...reveal(reduced, 0.14)} className="mt-9 flex justify-center">
-          <Magnetic enabled={fine && !reduced}>
-            <AssessmentLink className={BTN_NAVY}>{CLOSING.button}</AssessmentLink>
-          </Magnetic>
-        </motion.div>
-        <motion.div {...reveal(reduced, 0.2, 40)} className="mx-auto mt-14 max-w-[1152px]">
-          <motion.div style={{ x, y }} className="will-change-transform">
-            <MediaFrame slot={AI_AGENTS_MEDIA.closing} sizes="(min-width: 1200px) 1152px, 100vw" />
-          </motion.div>
-        </motion.div>
+    <section id="ai-agents-cta" className="bg-[#0A0038] py-16 sm:py-24" aria-labelledby="closing-title">
+      <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
+        <div className="relative overflow-hidden rounded-2xl">
+          <picture>
+            <source srcSet="/brand/hero-bg.avif" type="image/avif" />
+            <source srcSet="/brand/hero-bg.webp" type="image/webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/hero-bg.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+          </picture>
+          <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
+          <div className="relative flex min-h-[399px] flex-col items-center justify-center px-6 py-12 text-center lg:p-16">
+            <motion.h2
+              id="closing-title"
+              {...reveal(reduced)}
+              className="max-w-[24ch] text-4xl font-semibold tracking-tight text-white sm:text-6xl"
+            >
+              Cytron is here to add to your team.
+            </motion.h2>
+            <motion.p {...reveal(reduced, 0.08)} className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">
+              Shall we talk about what we can automate in your business?
+            </motion.p>
+            <motion.div {...reveal(reduced, 0.14)} className="mt-8 flex flex-wrap items-center justify-center gap-6">
+              <Magnetic enabled={fine && !reduced}>
+                <AssessmentLink className={BTN_LIGHT}>Free Automation Assessment</AssessmentLink>
+              </Magnetic>
+            </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -495,16 +613,16 @@ function Closing({ reduced, fine }: { reduced: boolean; fine: boolean }) {
 function Faq({ reduced }: { reduced: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-[#f6f5ff] py-20 sm:py-28" aria-labelledby="faq-title">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-        <motion.h2 id="faq-title" {...reveal(reduced)} className="text-[28px] font-semibold leading-snug tracking-tight text-[#0f1222] sm:text-[40px]">
+    <section className="bg-[#0A0038] py-20 sm:py-28" aria-labelledby="faq-title">
+      <div className="mx-auto max-w-[770px] px-5">
+        <motion.h2 id="faq-title" {...reveal(reduced)} className="text-center text-3xl font-semibold tracking-tight text-white sm:text-5xl">
           Answers to your top questions
         </motion.h2>
-        <motion.div {...reveal(reduced, 0.06)} className="divide-y divide-[#dcd9ee] border-y border-[#dcd9ee]">
+        <motion.div {...reveal(reduced, 0.06)} className="mt-12 divide-y divide-white/15 border-y border-white/15">
           {FAQ.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q}>
+              <div key={typeof f.q === "string" ? f.q : i}>
                 <h3>
                   <button
                     type="button"
@@ -512,17 +630,16 @@ function Faq({ reduced }: { reduced: boolean }) {
                     aria-expanded={isOpen}
                     aria-controls={`faq-a-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left text-[16px] font-semibold text-[#0f1222] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0038] sm:text-[17px]"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left text-[18px] font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {f.q}
-                    <motion.span
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={reduced ? { duration: 0 } : { duration: 0.3, ease: EASE }}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A0038] text-white"
+                    <span
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/10 text-[#E0C6F4] transition-transform duration-200 ease-out"
+                      style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
                       aria-hidden="true"
                     >
-                      <Plus size={16} />
-                    </motion.span>
+                      <Plus size={18} />
+                    </span>
                   </button>
                 </h3>
                 <AnimatePresence initial={false}>
@@ -534,10 +651,10 @@ function Faq({ reduced }: { reduced: boolean }) {
                       initial={reduced ? false : { height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={reduced ? { height: 0, opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0 }}
-                      transition={reduced ? { duration: 0 } : { duration: 0.35, ease: EASE }}
+                      transition={reduced ? { duration: 0 } : { duration: 0.28, ease: "easeOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-xl pb-5 text-[15px] leading-relaxed text-[#4b5067] sm:text-[16px]">{f.a}</p>
+                      <p className="max-w-xl pb-6 text-[15px] leading-relaxed text-[#D9D4F0] sm:text-[16px]">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -550,17 +667,80 @@ function Faq({ reduced }: { reduced: boolean }) {
   );
 }
 
+
+function StaticHero({ reduced, fine }: { reduced: boolean; fine: boolean }) {
+  const rise = (delay: number) => ({
+    initial: reduced ? (false as const) : { opacity: 0, y: 26 },
+    animate: { opacity: 1, y: 0 },
+    transition: reduced ? { duration: 0 } : { duration: 0.9, delay, ease: EASE },
+  });
+  return (
+    <div className="bg-[#0A0038] px-5 pb-12 pt-14 text-center lg:mx-auto lg:max-w-5xl lg:pt-20 lg:pb-16">
+      <motion.p {...rise(0)} className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E0C6F4]">
+        {HERO.eyebrow}
+      </motion.p>
+      <motion.h1
+        {...rise(0)}
+        className="text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl"
+      >
+        {HERO.title}
+      </motion.h1>
+      <motion.div {...rise(0.15)}>
+        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0]">{HERO.lead}</p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Magnetic enabled={fine && !reduced}>
+            <AssessmentLink className={BTN_LIGHT}>Free Automation Assessment</AssessmentLink>
+          </Magnetic>
+          <Magnetic enabled={fine && !reduced}>
+            <a href="#how-agents-work" className={BTN_GHOST}>See what the agents do</a>
+          </Magnetic>
+        </div>
+      </motion.div>
+      <motion.div {...rise(0.25)} className="mx-auto mt-10 max-w-lg lg:max-w-4xl">
+        <MediaFrame slot={AI_AGENTS_MEDIA.hero} priority sizes="100vw" rounded="rounded-none" />
+      </motion.div>
+    </div>
+  );
+}
+
 export default function AiAgentsPage() {
   const reduced = useReducedMotion() === true;
   const fine = useFinePointer();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end end"],
+  });
+  const settled = useMotionValue(1);
+  const progress = reduced ? settled : scrollYProgress;
+
   return (
-    <>
-      <Hero reduced={reduced} fine={fine} />
-      <Features reduced={reduced} fine={fine} />
-      <Essentials reduced={reduced} fine={fine} />
-      <Split reduced={reduced} fine={fine} />
+    <div className="bg-[#0A0038] text-white">
+      <section
+        ref={heroRef}
+        id="hero"
+        aria-labelledby="ai-agents-title"
+        className={reduced ? "relative" : "relative lg:h-[200vh]"}
+      >
+        {reduced ? (
+          <StaticHero reduced={reduced} fine={fine} />
+        ) : (
+          <>
+            <div className="lg:hidden">
+              <StaticHero reduced={reduced} fine={fine} />
+            </div>
+            <div className="hidden lg:block lg:sticky lg:top-16">
+              <Hero reduced={reduced} fine={fine} progress={progress} />
+            </div>
+          </>
+        )}
+      </section>
+      <Dock reduced={reduced} fine={fine} progress={progress} />
+      <Features reduced={reduced} />
+      <Essentials reduced={reduced} />
+      <Split reduced={reduced} />
       <Closing reduced={reduced} fine={fine} />
       <Faq reduced={reduced} />
-    </>
+    </div>
   );
 }

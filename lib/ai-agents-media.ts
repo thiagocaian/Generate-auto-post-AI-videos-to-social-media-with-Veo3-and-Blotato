@@ -1,71 +1,83 @@
-// Image slots for the /ai-agents page. Thiago's images are not in yet, so every
-// slot renders a navy/lavender placeholder frame. To swap one in: drop the file
-// in public/ai-agents/ and set `src` (e.g. "/ai-agents/hero.webp"). The frame
-// keeps the aspect ratio below, so export at the listed size (2x the largest
-// size the frame is shown at) to stay sharp.
+// Image slots for /ai-agents. Thiago's warehouse photos live in public/ai-agents/
+// as pre-cropped AVIF + WebP. To swap a slot, drop new files at the same names
+// (or change srcAvif/srcWebp). Feature frames are 16:9 (1920×1080). The hero
+// frame ends at ≈1.45:1 (2580×1780, 2× the 1290×890 desktop window).
+//
+// 07-team-packing.jpg on disk is 5824×3264 (≈16:9), not the 1024×574 preview
+// size, so the time slot is exported at 1920×1080 without upscaling. The
+// man-with-clock photo is still to come; 07 stays in this slot until then.
 
 export type MediaSlot = {
   id: string;
-  /** Short label shown on the placeholder so the slot is easy to identify. */
   label: string;
-  /** CSS aspect ratio, width / height. */
   aspect: { w: number; h: number };
-  /** Recommended export size in pixels. */
   exportPx: { w: number; h: number };
-  /** Public path once the real image exists. Leave undefined for a placeholder. */
-  src?: string;
+  srcAvif?: string;
+  srcWebp?: string;
   alt: string;
+  objectPosition?: string;
 };
 
 export const AI_AGENTS_MEDIA = {
   hero: {
     id: "hero",
-    label: "Hero: agents at work",
-    aspect: { w: 16, h: 10 },
-    exportPx: { w: 2304, h: 1440 },
-    alt: "Cytron AI agents checking orders for a business",
+    label: "Hero: repetitive office tasks",
+    aspect: { w: 1290, h: 890 },
+    exportPx: { w: 2580, h: 1780 },
+    srcAvif: "/ai-agents/hero.avif",
+    srcWebp: "/ai-agents/hero.webp",
+    alt: "A man in a warehouse office on the phone, checking papers at his desk",
+    objectPosition: "58% 40%",
   },
   checks: {
     id: "checks",
     label: "Feature 1: order, address, weight and stock checks",
-    aspect: { w: 4, h: 3 },
-    exportPx: { w: 1376, h: 1032 },
-    alt: "Orders, addresses, weights and stock being checked before they go to Starshipit",
+    aspect: { w: 16, h: 9 },
+    exportPx: { w: 1920, h: 1080 },
+    srcAvif: "/ai-agents/checks.avif",
+    srcWebp: "/ai-agents/checks.webp",
+    alt: "A man with a clipboard checking boxes on warehouse shelves",
+    objectPosition: "70% 38%",
   },
   allDay: {
     id: "allDay",
     label: "Feature 2: checks 24 hours a day",
-    aspect: { w: 4, h: 3 },
-    exportPx: { w: 1376, h: 1032 },
-    alt: "Agents running checks around the clock",
+    aspect: { w: 16, h: 9 },
+    exportPx: { w: 1920, h: 1080 },
+    srcAvif: "/ai-agents/all-day.avif",
+    srcWebp: "/ai-agents/all-day.webp",
+    alt: "A warehouse worker scanning a box on a shelf, with colleagues further down the aisle",
+    objectPosition: "68% 40%",
   },
   control: {
     id: "control",
-    label: "Feature 3: alerts and approvals",
-    aspect: { w: 4, h: 3 },
-    exportPx: { w: 1376, h: 1032 },
-    alt: "A team member getting an alert and approving an order",
+    label: "Feature 3: the team stays in control",
+    aspect: { w: 16, h: 9 },
+    exportPx: { w: 1920, h: 1080 },
+    srcAvif: "/ai-agents/control.avif",
+    srcWebp: "/ai-agents/control.webp",
+    alt: "Two managers in a warehouse reviewing information on a tablet",
+    objectPosition: "50% 48%",
   },
   time: {
     id: "time",
-    label: "Feature 4: time back for the team",
-    aspect: { w: 4, h: 3 },
-    exportPx: { w: 1376, h: 1032 },
-    alt: "The team organising products and improving the operation",
+    label: "Feature 4: time to organise products",
+    aspect: { w: 16, h: 9 },
+    exportPx: { w: 1920, h: 1080 },
+    srcAvif: "/ai-agents/time.avif",
+    srcWebp: "/ai-agents/time.webp",
+    alt: "A warehouse team in green aprons packing boxes at the shelves",
+    objectPosition: "42% 42%",
   },
   agents: {
     id: "agents",
-    label: "Feature 5: up to 10 agents and a lead agent",
-    aspect: { w: 4, h: 3 },
-    exportPx: { w: 1376, h: 1032 },
-    alt: "Up to 10 agents coordinated by one lead agent",
-  },
-  closing: {
-    id: "closing",
-    label: "Closing: Cytron on your team",
-    aspect: { w: 21, h: 9 },
-    exportPx: { w: 2304, h: 988 },
-    alt: "Cytron working alongside a business team",
+    label: "Feature 5: paperwork before a shipment goes to Starshipit",
+    aspect: { w: 16, h: 9 },
+    exportPx: { w: 1920, h: 1080 },
+    srcAvif: "/ai-agents/agents.avif",
+    srcWebp: "/ai-agents/agents.webp",
+    alt: "Hands loading paper into a printer, the kind of paperwork done before a shipment is sent",
+    objectPosition: "40% 55%",
   },
 } satisfies Record<string, MediaSlot>;
 
