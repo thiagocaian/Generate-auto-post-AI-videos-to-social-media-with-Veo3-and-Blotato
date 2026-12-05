@@ -28,5 +28,6 @@ function useIsHydrated() {
 
 export function useReducedMotionSafe(): boolean {
   const hydrated = useIsHydrated();
-  return hydrated && useReducedMotion() === true;
+  const reduced = useReducedMotion() === true;
+  return hydrated && reduced;
 }
