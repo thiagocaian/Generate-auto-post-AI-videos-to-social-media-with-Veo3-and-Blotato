@@ -139,7 +139,7 @@ function CardBody({
         <p className="text-[15px] font-semibold leading-snug text-[#0F1222]">{title}</p>
         <p className="mt-0.5 text-[14px] leading-snug text-[#64748b]">{sub}</p>
         {badge ? (
-          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#EFEEFF] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#3F37A2]">
+          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#EFEEFF] px-2 py-0.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#3F37A2]">
             <Server size={11} strokeWidth={2.2} aria-hidden />
             {badge}
           </span>
@@ -175,14 +175,14 @@ export default function FlowDiagramMobile({
 }) {
   const reduced = useReducedMotionSafe();
   const icons = FLOW_ICONS[flow.id] ?? FLOW_ICONS.intake;
-  const appear = (delay: number) => ({
+  const motionProps = {
     initial: reduced ? false : { opacity: 0, y: 10 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 as const },
+    viewport: { once: true, amount: 0.15 as const },
     transition: reduced
       ? { duration: 0 }
-      : { duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] as const },
-  });
+      : { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const },
+  };
 
   return (
     <article
@@ -194,6 +194,7 @@ export default function FlowDiagramMobile({
         aria-hidden
       />
       <div className="relative">
+        <motion.div {...motionProps}>
         <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#64748b]">
           Back-office flow <span className="text-[#3F37A2]">{flow.n}</span>
         </p>
@@ -208,16 +209,16 @@ export default function FlowDiagramMobile({
         ) : null}
 
         <div className="mt-5">
-          <motion.div {...appear(0)}>
+          <div>
             <Label>Trigger</Label>
             <Card>
               <CardBody icon={icons.trigger} kind="tint" title={flow.trigger.title} sub={flow.trigger.sub} />
             </Card>
-          </motion.div>
+          </div>
 
           <Connector />
 
-          <motion.div {...appear(0.08)}>
+          <div>
             <Label>Solution</Label>
             <Card hub>
               <CardBody
@@ -228,11 +229,11 @@ export default function FlowDiagramMobile({
                 badge="On Cytron's server"
               />
             </Card>
-          </motion.div>
+          </div>
 
           <Connector />
 
-          <motion.div {...appear(0.16)}>
+          <div>
             <Label>What it does</Label>
             <div className="rounded-[18px] border border-[#e5e7eb] bg-[#F6F5FF] p-2.5">
               <ol className="flex flex-col gap-2">
@@ -253,33 +254,33 @@ export default function FlowDiagramMobile({
                 ))}
               </ol>
             </div>
-          </motion.div>
+          </div>
 
           <Connector />
 
-          <motion.div {...appear(0.24)}>
+          <div>
             <Label>Result</Label>
             <Card>
               <CardBody icon="circle-check" kind="ok" title={flow.result.title} sub={flow.result.sub} />
             </Card>
-          </motion.div>
+          </div>
 
           <Connector dashed />
 
-          <motion.div {...appear(0.32)}>
+          <div>
             <Label>Exception</Label>
             <Card dashed>
               <CardBody icon="triangle-alert" kind="warn" title="Out of the ordinary?" sub={flow.exception} />
             </Card>
-          </motion.div>
+          </div>
 
           <Connector dashed />
 
-          <motion.div {...appear(0.4)}>
+          <div>
             <Card>
               <CardBody icon="user" kind="person" title="Human review" sub={flow.human} />
             </Card>
-          </motion.div>
+          </div>
         </div>
 
         <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[#64748b]">
@@ -292,6 +293,7 @@ export default function FlowDiagramMobile({
             Exception path
           </span>
         </p>
+        </motion.div>
       </div>
     </article>
   );
