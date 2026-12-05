@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Briefcase, Check, ChevronRight, ClipboardList, Package, Truck } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import StatsSection from "@/components/marketing/stats";
@@ -73,7 +74,7 @@ const CASE_POINTS = [
 ];
 
 export default function UseCasesPage() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const rise = {
     initial: reduced ? false : { opacity: 0, y: 12 },
     whileInView: { opacity: 1, y: 0 },

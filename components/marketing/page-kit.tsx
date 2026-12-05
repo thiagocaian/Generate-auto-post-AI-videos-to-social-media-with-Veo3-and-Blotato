@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight } from "lucide-react";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/site";
 
@@ -19,7 +20,7 @@ export function PageIntro({
   actions?: React.ReactNode;
   aside?: React.ReactNode;
 }) {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   // Always animate to visible. If reduced-motion is detected after the first
   // paint, dropping the props would leave the intro stuck at opacity 0.
   const rise = (d = 0) => ({

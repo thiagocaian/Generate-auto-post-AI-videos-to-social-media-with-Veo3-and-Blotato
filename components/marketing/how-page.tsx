@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Eye, Lock, MessageSquare, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import ScrollSteps, { type ScrollStep } from "@/components/marketing/scroll-steps";
@@ -33,7 +33,7 @@ const PRINCIPLES = [
 ];
 
 export default function HowPage() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   return (
     <div>
       <PageIntro

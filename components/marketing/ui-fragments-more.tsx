@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { AlertTriangle, Check, Clock, MessageSquare, PhoneMissed, UserPlus, CalendarCheck, FileText, CreditCard, Keyboard, Receipt } from "lucide-react";
 import { hoursSummary } from "@/lib/marketing/hours-summary";
 import { GLASS_ACTIVE, GLASS_HEADER, GLASS_IDLE, GLASS_ROW, GlassChevron, GlassCollapse, LiquidGlass, useHoverPill } from "@/components/marketing/glass";
@@ -69,7 +69,7 @@ const HOURS_EXAMPLE = [
 ];
 
 export function ProcessMap() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const [open, setOpen] = useState(true);
   const listId = useId();
   const summary = hoursSummary(HOURS_EXAMPLE);

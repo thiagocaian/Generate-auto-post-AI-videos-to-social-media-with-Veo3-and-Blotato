@@ -5,11 +5,11 @@ import {
   motion,
   useInView,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
   AnimatePresence,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Check } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import {
@@ -187,7 +187,7 @@ function DesktopWalkthrough() {
 function MobileStep({ index }: { index: number }) {
   const ref = useRef<HTMLLIElement>(null);
   const inView = useInView(ref, { amount: 0.45, once: true });
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const show = reduced || inView;
   const s = STEPS[index];
 
@@ -234,7 +234,7 @@ function StaticWalkthrough() {
 }
 
 export default function Walkthrough() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
 
   return (
     <section id="walkthrough" aria-label="From missed call to paid invoice" className="cytron-band-navy">

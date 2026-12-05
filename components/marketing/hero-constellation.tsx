@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import {
   CONSTELLATION_TOOLS,
   DESKTOP_TILE,
@@ -62,7 +63,7 @@ function MobileConstellation({ reduced }: { reduced: boolean }) {
 }
 
 function DesktopConstellation({ reduced }: { reduced: boolean }) {
-  const reducedHook = useReducedMotion() === true;
+  const reducedHook = useReducedMotionSafe();
   const reduce = reduced || reducedHook;
   const rootRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Partial<Record<ConstellationId, HTMLDivElement | null>>>({});
@@ -226,7 +227,7 @@ function DesktopConstellation({ reduced }: { reduced: boolean }) {
 }
 
 export default function HeroConstellation({ reduced: reducedProp }: { reduced?: boolean }) {
-  const reducedHook = useReducedMotion() === true;
+  const reducedHook = useReducedMotionSafe();
   const reduced = reducedProp ?? reducedHook;
   return (
     <>

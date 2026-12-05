@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 
 const WEEK = [
   { day: "Mon", time: "7:00 am", from: "Cytron", msg: "Overnight orders checked. Unclear addresses are held for the office.", me: false },
@@ -12,7 +13,7 @@ const WEEK = [
 ];
 
 export default function WeekTimeline() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const fade = (delay = 0) =>
     ({
       initial: reduced ? false : { opacity: 0, y: 8 },

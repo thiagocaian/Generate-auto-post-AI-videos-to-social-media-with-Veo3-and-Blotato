@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import {
   Bell,
   CalendarCheck,
@@ -649,7 +650,7 @@ function useIsMobile() {
 }
 
 export default function HeroFlow({ reduced: reducedProp }: { reduced?: boolean }) {
-  const reducedHook = useReducedMotion() === true;
+  const reducedHook = useReducedMotionSafe();
   const reduced = reducedProp ?? reducedHook;
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.25 });

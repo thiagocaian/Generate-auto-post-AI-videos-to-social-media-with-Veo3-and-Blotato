@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { CalendarCheck, Clock } from "lucide-react";
 import { Accent } from "@/components/site";
 
@@ -30,7 +31,7 @@ function Chip({
 }
 
 export default function HeroHeading() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
 
   return (
     <h1 className="max-w-xl text-[28px] font-semibold leading-snug tracking-tight text-[#0f1222] sm:text-[40px] lg:text-[44px]">

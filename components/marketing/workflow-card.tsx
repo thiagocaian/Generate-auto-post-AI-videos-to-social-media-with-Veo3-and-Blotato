@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import {
   BellRing,
   CalendarCheck,
@@ -23,7 +24,7 @@ const STEPS = [
 const HOLD_MS = [1200, 2400, 1100, 1100, 1100, 2200];
 
 function usePrefersReduced() {
-  const hook = useReducedMotion();
+  const hook = useReducedMotionSafe();
   return hook === true;
 }
 

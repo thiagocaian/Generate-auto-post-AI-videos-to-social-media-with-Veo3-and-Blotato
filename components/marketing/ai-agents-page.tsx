@@ -8,12 +8,12 @@ import {
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Check, ChevronRight, Eye, Plus, ScrollText, ShieldCheck, UserCheck } from "lucide-react";
 import { AI_AGENTS_MEDIA, type MediaSlot } from "@/lib/ai-agents-media";
 import HeroArchitecture from "@/components/marketing/ai-agents-architecture";
@@ -710,7 +710,7 @@ function StaticHero({ reduced, fine }: { reduced: boolean; fine: boolean }) {
 }
 
 export default function AiAgentsPage() {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const fine = useFinePointer();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({

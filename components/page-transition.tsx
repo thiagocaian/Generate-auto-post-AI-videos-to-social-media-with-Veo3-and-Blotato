@@ -15,7 +15,8 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { isSiteRoute, SITE_ROUTES } from "@/lib/site-routes";
 
 type Phase = "idle" | "exit";
@@ -129,7 +130,7 @@ let firstMount = true;
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const { phase, origin, onExitDone } = useContext(TransitionCtx);
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const [animateIn] = useState(() => !firstMount);
   const ref = useRef<HTMLDivElement>(null);
 

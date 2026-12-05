@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import {
   FLOW_VIDEO_MOBILE_QUERY,
   hasFlowVideoSources,
@@ -56,7 +56,7 @@ export default function FlowVideo({
   srcMp4Mobile,
   className = "",
 }: FlowVideoProps) {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const rootRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);

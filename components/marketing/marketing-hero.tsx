@@ -2,13 +2,14 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Play } from "lucide-react";
 import HeroFlow, { HERO_FLOW_SUMMARY } from "@/components/marketing/hero-flow";
 import { useSiteNavigate } from "@/components/page-transition";
 
 export default function MarketingHero({ artSrc }: { artSrc?: string | null }) {
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
   const sectionRef = useRef<HTMLElement>(null);
   const [email, setEmail] = useState("");
   const navigate = useSiteNavigate();

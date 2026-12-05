@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { LiquidGlass } from "@/components/marketing/glass";
 import { Accent, Eyebrow } from "@/components/site";
 
@@ -44,7 +45,7 @@ function CountUp({ target, prefix, suffix, start, reduced }: { target: number; p
 export default function StatsSection() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
-  const reduced = useReducedMotion() === true;
+  const reduced = useReducedMotionSafe();
 
   return (
     <section id="numbers" ref={ref} className="cytron-band-navy px-5 py-20 sm:py-24">
