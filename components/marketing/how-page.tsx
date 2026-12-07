@@ -154,7 +154,7 @@ export default function HowPage() {
             <Eyebrow dark>The process</Eyebrow>
             <Heading dark>Four steps, <Accent>one at a time</Accent>.</Heading>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#D9D4F0]">
-              From mapping a repetitive task to going live, we work with you at every step. Nothing acts on its own until you've seen it work.
+              From mapping a repetitive task to going live, we work with you at every step. Nothing acts on its own until you&apos;ve seen it work.
             </p>
           </div>
         }
@@ -164,9 +164,9 @@ export default function HowPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <Eyebrow>On our servers</Eyebrow>
-            <Heading>Each company's workflows run independently, <Accent>on our own servers</Accent>.</Heading>
+            <Heading>Each company&apos;s workflows run independently, <Accent>on our own servers</Accent>.</Heading>
             <p className="mt-4 text-[15px] leading-relaxed text-[#4b5067]">
-              Cytron automation runs in the background on our own servers. We manage and monitor each company's flows, kept apart from other clients.
+              Cytron automation runs in the background on our own servers. We manage and monitor each company&apos;s flows, kept apart from other clients.
             </p>
           </div>
           <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-px before:bg-[#e7e6f0]">
@@ -187,7 +187,7 @@ export default function HowPage() {
 
       <section id="services" className="bg-[#F6F4FA] py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow>Who it's for</Eyebrow>
+          <Eyebrow>Who it&apos;s for</Eyebrow>
           <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4b5067]">
             Cytron automation handles the repetitive admin — enquiries, bookings, invoices and the like — for the kinds of operations below.
