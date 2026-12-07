@@ -101,6 +101,8 @@ export function AgentsHero({
   headingId = "ai-agents-title",
   secondaryHref = "#how-agents-work",
   secondaryLabel = "See what the agents do",
+  title,
+  titleClassName,
 }: {
   reduced: boolean;
   fine: boolean;
@@ -108,6 +110,9 @@ export function AgentsHero({
   headingId?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
+  /** Optional staged rendering of HERO.title (same words). */
+  title?: React.ReactNode;
+  titleClassName?: string;
 }) {
   const [vw, setVw] = useState(1440);
   const [vh, setVh] = useState(900);
@@ -195,9 +200,9 @@ export function AgentsHero({
           <motion.h1
             id={headingId}
             {...rise(0)}
-            className="max-w-4xl text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
+            className={titleClassName ?? "max-w-4xl text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"}
           >
-            {HERO.title}
+            {title ?? HERO.title}
           </motion.h1>
           <motion.div {...rise(0.15)} className="mt-6">
             <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">{HERO.lead}</p>
@@ -240,7 +245,11 @@ export function AgentsStaticHero({
   secondaryLabel = "See what the agents do",
   architecture = true,
   children,
+  title,
+  titleClassName,
 }: {
+  title?: React.ReactNode;
+  titleClassName?: string;
   reduced: boolean;
   fine: boolean;
   headingId?: string;
@@ -264,9 +273,9 @@ export function AgentsStaticHero({
       <motion.h1
         id={headingId}
         {...rise(0)}
-        className="text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl"
+        className={titleClassName ?? "text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl"}
       >
-        {HERO.title}
+        {title ?? HERO.title}
       </motion.h1>
       <motion.div {...rise(0.15)}>
         <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0]">{HERO.lead}</p>

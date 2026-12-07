@@ -14,6 +14,8 @@ import {
   useFinePointer,
 } from "@/components/marketing/agents-hero";
 import ServicesStage3D from "@/components/marketing/home-three/services-stage-3d";
+import { STAGED_TITLE_CLASS, StagedTitle } from "@/components/marketing/home-editorial";
+import { editorialSerif } from "@/lib/fonts";
 import { SERVICE_DETAILS, serviceHref, type ServiceSlug } from "@/lib/how-it-works-services";
 
 /*
@@ -344,7 +346,7 @@ export default function HomeScrollHero() {
   const storyPe = useTransform(progress, (v) => (v > 0.28 ? "auto" : "none"));
 
   return (
-    <section id="hero" aria-labelledby="home-title" className="relative bg-[#0A0038]">
+    <section id="hero" aria-labelledby="home-title" className={`relative bg-[#0A0038] ${editorialSerif.variable}`}>
       {reduced ? (
         <AgentsStaticHero
           reduced={reduced}
@@ -352,6 +354,8 @@ export default function HomeScrollHero() {
           headingId="home-title"
           secondaryHref="#hero-story"
           secondaryLabel="See what the agents do"
+                title={<StagedTitle reduced={reduced} />}
+                titleClassName={STAGED_TITLE_CLASS}
           architecture={false}
         >
           <ReducedStory reduced={reduced} fine={fine} />
@@ -365,6 +369,8 @@ export default function HomeScrollHero() {
               headingId="home-title"
               secondaryHref="#hero-story"
               secondaryLabel="See what the agents do"
+                title={<StagedTitle reduced={reduced} />}
+                titleClassName={STAGED_TITLE_CLASS}
               architecture={false}
             />
           </div>
@@ -377,6 +383,8 @@ export default function HomeScrollHero() {
                 headingId="home-title"
                 secondaryHref="#hero-story"
                 secondaryLabel="See what the agents do"
+                title={<StagedTitle reduced={reduced} />}
+                titleClassName={STAGED_TITLE_CLASS}
               />
             </motion.div>
             <motion.div
