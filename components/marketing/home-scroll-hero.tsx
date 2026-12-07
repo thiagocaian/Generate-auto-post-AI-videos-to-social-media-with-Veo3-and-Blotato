@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
@@ -13,6 +13,7 @@ import {
   BTN_LIGHT,
   useFinePointer,
 } from "@/components/marketing/agents-hero";
+import ServicesStage3D from "@/components/marketing/home-three/services-stage-3d";
 import { SERVICE_DETAILS, serviceHref, type ServiceSlug } from "@/lib/how-it-works-services";
 
 /*
@@ -248,15 +249,24 @@ function StoryStage({ reduced, fine }: { reduced: boolean; fine: boolean }) {
         className="relative w-full shrink-0 overflow-hidden rounded-[22px] border border-white/10 lg:w-[60%] lg:flex-none"
         style={{ aspectRatio: "1230 / 880" }}
       >
-        <HeroArchitecture
+        <ServicesStage3D
           reduced={reduced}
           fine={fine}
-          compact
-          variant="services"
           active={displayStep}
-          paused={reduced || !inView}
-          onSelectService={reduced ? undefined : setStep}
-          className="absolute inset-0"
+          visible={inView && !tabHidden}
+          onSelect={reduced ? undefined : setStep}
+          fallback={
+            <HeroArchitecture
+              reduced={reduced}
+              fine={fine}
+              compact
+              variant="services"
+              active={displayStep}
+              paused={reduced || !inView}
+              onSelectService={reduced ? undefined : setStep}
+              className="absolute inset-0"
+            />
+          }
         />
       </div>
       <StoryCaption
@@ -269,11 +279,37 @@ function StoryStage({ reduced, fine }: { reduced: boolean; fine: boolean }) {
   );
 }
 
-/** Copy useScroll into a MotionValue so Framer does not hand opacity/filter to a native scroll timeline. */
-function useCopiedProgress(source: MotionValue<number>) {
-  const copied = useMotionValue(source.get());
-  useMotionValueEvent(source, "change", (v) => copied.set(v));
-  return copied;
+/**
+ * GSAP ScrollTrigger drives the intro → story progress (no pin, no scrub
+ * smoothing, so the wheel moves the page 1:1). 0 when the intro's top meets
+ * the viewport top, 1 when its bottom does — same range as before. GSAP is
+ * imported after hydration so it stays out of the first-load bundle.
+ */
+function useIntroProgress(introRef: React.RefObject<HTMLDivElement | null>) {
+  const progress = useMotionValue(0);
+  useEffect(() => {
+    let kill: (() => void) | undefined;
+    let cancelled = false;
+    (async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      const el = introRef.current;
+      if (cancelled || !el) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const st = ScrollTrigger.create({
+        trigger: el,
+        start: "top top",
+        end: "bottom top",
+        onUpdate: (self) => progress.set(self.progress),
+        onRefresh: (self) => progress.set(self.progress),
+      });
+      kill = () => st.kill();
+    })();
+    return () => {
+      cancelled = true;
+      kill?.();
+    };
+  }, [introRef, progress]);
+  return progress;
 }
 
 function ReducedStory({ reduced, fine }: { reduced: boolean; fine: boolean }) {
@@ -298,11 +334,7 @@ export default function HomeScrollHero() {
   const reduced = useReducedMotionSafe();
   const fine = useFinePointer();
   const introRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: introRef,
-    offset: ["start start", "end start"],
-  });
-  const progress = useCopiedProgress(scrollYProgress);
+  const progress = useIntroProgress(introRef);
   // Crossfade the intro backdrop out (and soften its bottom edge) so a second
   // sharp diagram never sits under a hard clipped seam. Progress 0 stays
   // fully opaque — the top of the page stays identical to /ai-agents.
