@@ -113,7 +113,7 @@ function IsoPad({ x, y, hw = 62, hh = 36, depth = 12, accent = PURPLE }: { x: nu
   );
 }
 
-function Node({ n, i, compact, fs: fsOverride, state = "on" }: { n: NodeDef; i: number; compact: boolean; fs?: number; state?: "on" | "off" | "current" }) {
+function Node({ n, i, compact, fs: fsOverride, state = "on", onSelect }: { n: NodeDef; i: number; compact: boolean; fs?: number; state?: "on" | "off" | "current"; onSelect?: () => void }) {
   const [x, y] = n.at;
   const accent = n.kind === "team" ? PURPLE : n.kind === "in" ? LILAC : PALE;
   const Icon = n.icon;
@@ -122,7 +122,15 @@ function Node({ n, i, compact, fs: fsOverride, state = "on" }: { n: NodeDef; i: 
   const fs = fsOverride ?? (compact ? 30 : 18);
   const dimmed = state === "off";
   return (
-    <g style={{ opacity: dimmed ? 0.28 : 1, transition: "opacity 0.4s ease" }}>
+    <g
+      style={{ opacity: dimmed ? 0.28 : 1, transition: "opacity 0.4s ease", cursor: onSelect ? "pointer" : undefined }}
+      onClick={onSelect}
+      onKeyDown={onSelect ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(); } } : undefined}
+      role={onSelect ? "button" : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      aria-label={onSelect ? n.label : undefined}
+    >
+      {onSelect && <ellipse cx={x} cy={y - 20} rx={100} ry={120} fill="transparent" />}
       <IsoPad x={x} y={y} accent={accent} />
       {state === "current" && <ellipse cx={x} cy={y} rx={74} ry={43} fill="none" stroke={PALE} strokeWidth={3} />}
       {/* soft pulse on receipt */}
@@ -256,6 +264,7 @@ export default function HeroArchitecture({
   variant = "agents",
   active = SERVICE_NODE_COUNT,
   paused = false,
+  onSelectService,
 }: {
   reduced: boolean;
   fine: boolean;
@@ -265,8 +274,10 @@ export default function HeroArchitecture({
   variant?: "agents" | "services";
   /** services only: index of the current service (-1 none yet, SERVICE_NODE_COUNT all lit). */
   active?: number;
-  /** Hold the SMIL animation (for example while the stage is blurred under a headline). */
+  /** Hold the SMIL animation (off-screen, reduced motion, or while the home hero is not playing). */
   paused?: boolean;
+  /** services only: the home hero jumps to this service when a node is clicked. */
+  onSelectService?: (index: number) => void;
 }) {
   const uid = useId().replace(/:/g, "");
   const gCore = `arch-core-glow-${uid}`;
@@ -341,10 +352,10 @@ export default function HeroArchitecture({
       ref={wrapRef}
       className={`relative h-full w-full overflow-hidden bg-[#0A0038] ${className}`}
       data-arch
-      role="img"
+      role={services ? "group" : "img"}
       aria-label={
         services
-          ? "How Cytron works: one Cytron cloud processor in the centre, with a separate workflow for each kind of business, running independently: office and admin, trade, wholesale, e-commerce, warehouse and fulfilment, and NDIS."
+          ? "How Cytron works: one Cytron cloud processor in the centre, with a separate workflow for each kind of business, running independently: office and admin, trade, wholesale, e-commerce, warehouse and fulfilment, and NDIS. Select a service to read how Cytron automation handles it."
           : "How Cytron works: website orders flow into the Cytron cloud processor, where the lead agent checks them and sends them to Starshipit and your systems, updates stock levels and warehouse organisation, and hands print orders, stock counts and repetitive tasks to each team."
       }
     >
@@ -407,6 +418,7 @@ export default function HeroArchitecture({
               compact={compact}
               fs={services ? (compact ? 36 : 20) : undefined}
               state={services ? (i > active ? "off" : i === active ? "current" : "on") : "on"}
+              onSelect={services && onSelectService ? () => onSelectService(i) : undefined}
             />
           ))}
 
