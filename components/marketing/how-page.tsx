@@ -141,7 +141,7 @@ export default function HowPage() {
       <PageIntro
         eyebrow="How it works"
         title={<>We map the work, build the workflow, and run it <Accent>on our servers</Accent>.</>}
-        lead="Cytron specialises in repetitive office tasks for trade, wholesale, <span className="whitespace-nowrap">e-commerce</span>, warehouse operations and NDIS providers. We sit with you, build the workflow, and run Cytron automation in the background on our own servers — each company's flows kept apart from the others."
+        lead={<>Cytron specialises in repetitive office tasks for trade, wholesale, <span className="whitespace-nowrap">e-commerce</span>, warehouse operations and NDIS providers. We sit with you, build the workflow, and run Cytron automation in the background on our own servers — each company&apos;s flows kept apart from the others.</>}
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What we automate</SecondaryLink></>}
       />
 
