@@ -85,7 +85,7 @@ export function SiteNav() {
     setShowBar(false);
     const hero = document.getElementById("hero");
     if (hero) {
-      const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting), { threshold: 0.2 });
+      const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting), { threshold: 0 });
       io.observe(hero);
       return () => io.disconnect();
     }
