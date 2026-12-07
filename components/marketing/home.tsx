@@ -12,6 +12,7 @@ import Walkthrough from "@/components/marketing/walkthrough";
 import BackofficeFlows from "@/components/marketing/backoffice-flows";
 import ProblemsSolved from "@/components/marketing/problems-solved";
 import { CtaBand, TextLink } from "@/components/marketing/page-kit";
+import ServiceCardGrid from "@/components/marketing/service-card";
 import { LEGACY_HASHES } from "@/lib/site-routes";
 
 const TOOLS = ["Xero", "MYOB", "Shopify", "HubSpot", "Google Workspace", "Microsoft 365", "Shipping", "Automation"];
@@ -147,6 +148,20 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Who it's for: one card per kind of business, each linking to its own page */}
+      <section id="who-its-for" className="bg-[#F6F4FA] py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Eyebrow>Who it&apos;s for</Eyebrow>
+              <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
+            </div>
+            <TextLink href="/how-it-works#services">All on How it works</TextLink>
+          </div>
+          <div className="mt-10"><ServiceCardGrid /></div>
         </div>
       </section>
 
