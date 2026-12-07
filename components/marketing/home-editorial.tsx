@@ -14,15 +14,15 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export const SERIF = "font-[family-name:var(--font-editorial)] font-normal italic tracking-[-0.01em]";
 
 export const STAGED_TITLE_CLASS =
-  "mx-auto max-w-5xl text-[2.35rem] font-extrabold leading-[1.0] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl xl:text-[5.4rem] 2xl:text-[6.4rem]";
+  "mx-auto max-w-5xl text-[2.35rem] font-extrabold leading-[1.0] tracking-[-0.035em] text-white sm:text-6xl lg:text-[3.9rem] xl:text-[4.35rem] 2xl:text-[5.4rem]";
 
 function Line({ children, i, reduced }: { children: React.ReactNode; i: number; reduced: boolean }) {
   return (
-    <span className="block overflow-hidden pb-[0.06em]">
+    <span className="block lg:whitespace-nowrap">
       <motion.span
         className="block"
-        initial={reduced ? false : { y: "105%" }}
-        animate={{ y: "0%" }}
+        initial={reduced ? false : { opacity: 0, y: "0.35em" }}
+        animate={{ opacity: 1, y: "0em" }}
         transition={reduced ? { duration: 0 } : { duration: 1, delay: 0.08 + i * 0.09, ease: EASE }}
       >
         {children}
