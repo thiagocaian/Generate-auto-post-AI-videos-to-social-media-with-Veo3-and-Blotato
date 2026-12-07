@@ -18,6 +18,8 @@ export type ServiceStep = { id: string; kicker: string; label: string; detail: s
 export type ServiceDetail = {
   slug: ServiceSlug;
   title: string;
+  /** Problem-led card: the pain in one line, plus one sentence. */
+  problem: { pain: string; detail: string };
   /** Short line on the "Who it's for" card. */
   cardCopy: string;
   alt: string;
@@ -47,6 +49,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: "office",
     title: "Office / admin",
+    problem: { pain: "Calls, messages and invoices pile up.", detail: "Cytron automation replies, books, reminds and invoices in the background, and holds anything unusual for a person." },
     cardCopy: "Missed calls and messages, bookings, reminders, invoices and lead capture — the repetitive office work, with anything unusual held for a person.",
     alt: "Two people reviewing documents together at an office desk",
     metaTitle: "Office / admin automation | How it works | CYTRON",
@@ -84,6 +87,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: "trade",
     title: "Trade",
+    problem: { pain: "You miss calls while you're on a job.", detail: "Callers get a text back with a link to book, and quotes and invoices follow up without you." },
     cardCopy: "The office work behind a trade business: missed calls, bookings, follow-up and invoices, connected to the tools you already use.",
     alt: "Two people at a warehouse desk, one on the phone, looking over a laptop",
     metaTitle: "Trade business automation | How it works | CYTRON",
@@ -121,6 +125,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: "wholesale",
     title: "Wholesale",
+    problem: { pain: "The same order details get typed twice.", detail: "Orders are read as they arrive, stock is checked, and unclear lines are held for a person." },
     cardCopy: "Repeat admin around stock, orders and invoices, so the team isn't re-typing the same details.",
     alt: "A person taking a carton from a rack in a wholesale warehouse",
     metaTitle: "Wholesale automation | How it works | CYTRON",
@@ -158,6 +163,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: "ecommerce",
     title: "E-commerce",
+    problem: { pain: "Order problems turn up at the packing bench.", detail: "Orders are checked before picking, and customers get status updates without asking." },
     cardCopy: "Order admin, invoices and dispatch paperwork, with unusual cases held for a person.",
     alt: "Two people in a packing area discussing a tablet next to cartons",
     metaTitle: "E-commerce automation | How it works | CYTRON",
@@ -195,6 +201,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: "warehouse",
     title: "Warehouse / fulfilment",
+    problem: { pain: "Paperwork is still being done after the shift starts.", detail: "Labels and dispatch paperwork are ready before the shift, with exceptions held for a person." },
     cardCopy: "Stock checks, order paperwork and dispatch admin, running in the background on our servers.",
     alt: "A warehouse worker scanning a carton, with a colleague checking stock",
     metaTitle: "Warehouse and fulfilment automation | How it works | CYTRON",
@@ -232,6 +239,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   {
     slug: "ndis",
     title: "NDIS",
+    problem: { pain: "Admin eats into time with participants.", detail: "Bookings, rostering reminders and invoices are taken care of in the background." },
     cardCopy: "For NDIS providers, Cytron automation can take care of repetitive admin such as bookings, rostering reminders and invoices. Anything unusual is held for a person.",
     alt: "A support worker sitting with a person at a kitchen table",
     metaTitle: "Admin automation for NDIS providers | How it works | CYTRON",
