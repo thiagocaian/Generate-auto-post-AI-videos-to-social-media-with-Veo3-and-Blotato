@@ -81,9 +81,12 @@ function useInView(ref: React.RefObject<HTMLElement | null>, margin = "0px") {
 }
 
 /**
- * 0 → 1 over the chapter track, smoothed by ScrollTrigger scrub (0.2 s). No
- * pin: the trigger only reads the scroll position. GSAP is imported after
- * hydration so it stays out of the first-load bundle.
+ * Camera progress over the chapter track, 0 → 1 (chapter k sits at k / 7).
+ * A GSAP ScrollTrigger (scrub 0.2, no pin) reads the raw scroll position;
+ * it is then mapped through the real chapter offsets, so a chapter taller
+ * than the screen (NDIS) holds the camera on its service while it is read,
+ * and the camera only travels during the last screen before the next one.
+ * GSAP is imported after hydration so it stays out of the first-load bundle.
  */
 function useTrackProgress(track: React.RefObject<HTMLElement | null>, enabled: boolean) {
   const progress = useRef(0);
@@ -91,19 +94,43 @@ function useTrackProgress(track: React.RefObject<HTMLElement | null>, enabled: b
     if (!enabled) return;
     let kill: (() => void) | undefined;
     let cancelled = false;
+    const m = { d: [] as number[], h: [] as number[], D: 1, vh: 1 };
+    const measure = () => {
+      const el = track.current;
+      if (!el) return;
+      const items = Array.from(el.querySelectorAll<HTMLElement>("[data-chapter]"));
+      const top0 = el.getBoundingClientRect().top;
+      m.d = items.map((i) => i.getBoundingClientRect().top - top0);
+      m.h = items.map((i) => i.offsetHeight);
+      m.vh = window.innerHeight;
+      m.D = Math.max(1, el.offsetHeight - m.vh);
+    };
+    const remap = (p: number) => {
+      const n = m.d.length;
+      if (n < 2) return p;
+      const y = p * m.D;
+      let k = 0;
+      for (let i = n - 1; i >= 0; i--) if (y >= m.d[i]) { k = i; break; }
+      if (k >= n - 1) return 1;
+      const holdEnd = m.d[k] + Math.max(0, m.h[k] - m.vh);
+      const next = Math.min(m.d[k + 1], m.D);
+      const frac = y <= holdEnd || next <= holdEnd ? 0 : Math.min(1, (y - holdEnd) / (next - holdEnd));
+      return (k + frac) / (n - 1);
+    };
     (async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       const el = track.current;
       if (cancelled || !el) return;
       gsap.registerPlugin(ScrollTrigger);
+      measure();
       const proxy = { p: 0 };
       const tween = gsap.to(proxy, {
         p: 1,
         ease: "none",
         onUpdate: () => {
-          progress.current = proxy.p;
+          progress.current = remap(proxy.p);
         },
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.2, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.2, invalidateOnRefresh: true, onRefresh: measure },
       });
       kill = () => {
         tween.scrollTrigger?.kill();
