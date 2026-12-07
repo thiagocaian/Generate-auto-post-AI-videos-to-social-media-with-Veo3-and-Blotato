@@ -159,6 +159,11 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         else if (def === "center" && ref.current) {
           ref.current.style.transform = "none";
           ref.current.style.boxShadow = "none";
+          const hash = window.location.hash.slice(1);
+          if (hash) {
+            const el = document.getElementById(decodeURIComponent(hash));
+            if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "auto", block: "start" }));
+          }
         }
       }}
       className="relative flex flex-1 flex-col"
