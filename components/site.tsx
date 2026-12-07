@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { activeNavHref, NAV_LINKS } from "@/lib/site-routes";
+import { activeNavHref, HEADER_LINKS, NAV_LINKS } from "@/lib/site-routes";
 
 export const ACCENT = "#3f37a2";
 export const LILAC = "#8f88d6";
@@ -117,7 +117,7 @@ export function SiteNav() {
             <span className="text-[15px] font-semibold tracking-wide text-[#0f1222]">CYTRON</span>
           </a>
           <nav className="hidden items-center gap-0.5 text-sm md:flex" aria-label="Primary">
-            {NAV_LINKS.map(({ label, href }) => {
+            {HEADER_LINKS.map(({ label, href }) => {
               const on = active === href;
               return (
                 <a
@@ -178,7 +178,7 @@ export function SiteNav() {
               exit={reduced ? undefined : { opacity: 0, y: -8 }}
               transition={ease}
             >
-              {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(({ label, href }) => {
+              {[{ label: "Home", href: "/" }, ...HEADER_LINKS].map(({ label, href }) => {
                 const on = href === "/" ? pathname === "/" : active === href;
                 return (
                   <a

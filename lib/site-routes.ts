@@ -11,6 +11,17 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/**
+ * Extra header-nav item: jumps to the six service cards on /how-it-works, which
+ * link on to /how-it-works/<service>. Kept out of NAV_LINKS so the sitemap,
+ * route list and active-state logic (which expect plain paths) stay unchanged.
+ * Not "Services": that label already points to /services (the six automations).
+ */
+export const WHO_LINK = { label: "Who it's for", href: "/how-it-works#services" } as const;
+
+/** Header items in order: WHO_LINK sits right after "How it works". */
+export const HEADER_LINKS: readonly { label: string; href: string }[] = NAV_LINKS.flatMap((l): { label: string; href: string }[] => (l.href === "/how-it-works" ? [l, WHO_LINK] : [l]));
+
 export const INDUSTRY_SLUGS = [] as const;
 
 /** Site pages that are public but not (yet) in the main nav. */
