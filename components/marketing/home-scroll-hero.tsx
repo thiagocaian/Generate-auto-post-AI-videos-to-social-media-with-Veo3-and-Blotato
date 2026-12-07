@@ -115,11 +115,13 @@ function HeroCopy({ reduced, center, headingId }: { reduced: boolean; center: bo
       <motion.h1
         id={headingId}
         {...rise(0)}
-        className="text-[clamp(2.25rem,8vw,3rem)] font-semibold leading-[1.05] tracking-tight text-white lg:text-[clamp(3rem,5vw,4.5rem)]"
+        className="max-w-[20.5em] text-[clamp(1.85rem,7vw,2.5rem)] font-semibold leading-[1.12] tracking-tight text-white lg:text-[3.35rem]"
       >
-        Specialists in automating
+        Ever thought about having{" "}
+        <br className="hidden lg:inline" />
+        more time for your business,{" "}
         <br />
-        repetitive office tasks.
+        and fewer repetitive tasks in the way?
       </motion.h1>
       <motion.p {...rise(0.06)} className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">
         Cytron specialises in automating repetitive office tasks for trade, wholesale, e-commerce and warehouse operations — in the background, on our own servers.
