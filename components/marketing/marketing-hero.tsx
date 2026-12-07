@@ -97,7 +97,7 @@ export default function MarketingHero({ artSrc }: { artSrc?: string | null }) {
           </motion.form>
 
           <motion.a
-            href="#walkthrough"
+            href="#service-boxes"
             initial={reduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18, duration: 0.4, ease: "easeOut" }}

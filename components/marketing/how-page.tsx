@@ -24,6 +24,18 @@ const PRINCIPLES = [
   { icon: Sparkles, t: "You own it", d: "Your workflows, your data, your accounts. No black box and no lock-in." },
 ];
 
+
+const STEPS = [
+  { n: "01", t: "Assess", d: "We map where your team's hours go." },
+  { n: "02", t: "Design", d: "Rules written the way your best person decides." },
+  { n: "03", t: "Build", d: "Connected to your tools, shadow-tested first." },
+  { n: "04", t: "Run", d: "Monitored daily, improved every month." },
+];
+
+const SECURITY_EXTRAS = [
+  { t: "Full logs and audit trail", d: "Every decision is recorded, so you can see what ran and why." },
+  { t: "Least-privilege access", d: "Automations only get the access they need to do the job." },
+];
 const FAQ = [
   { q: "Which one should I start with?", a: "It starts with the free assessment. We map the tasks that take the most time and you get the top three worth automating first." },
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
@@ -32,12 +44,12 @@ const FAQ = [
 
 export default function HowPage() {
   const reduced = useReducedMotionSafe();
-  // Honour /how-it-works#services from the Services nav (same-page or after a
-  // transition). scroll-mt on the section keeps it below the sticky header.
+  // Honour hash targets (same-page or after a transition). scroll-mt keeps
+  // the section below the sticky header.
   useEffect(() => {
     const go = () => {
-      if (window.location.hash !== "#services") return;
-      scrollToId("services");
+      const id = window.location.hash.slice(1);
+      if (id === "services" || id === "safe-by-design") scrollToId(id);
     };
     go();
     const t1 = window.setTimeout(go, 50);
@@ -58,7 +70,7 @@ export default function HowPage() {
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What we automate</SecondaryLink></>}
       />
 
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white pt-20 sm:pt-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <Eyebrow>On our servers</Eyebrow>
@@ -80,6 +92,40 @@ export default function HowPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Moved from the home page: the four-step process, plus the security
+          points that this page did not already cover. Isolated environments,
+          read-only-first and human approval already live in the server and
+          principles sections above and below. */}
+      <section id="safe-by-design" className="scroll-mt-28 bg-white pb-20 sm:pb-24">
+        <div className="mx-auto max-w-6xl border-t border-[#e7e6f0] px-5 pt-16 sm:pt-20">
+          <Eyebrow>Safe by design</Eyebrow>
+          <Heading>Safe by design, <Accent>live in weeks</Accent>.</Heading>
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((step) => (
+              <li key={step.n} className="rounded-xl border border-[#e7e6f0] bg-white p-6 shadow-sm">
+                <p className="text-sm font-semibold text-[#3f37a2]">{step.n}</p>
+                <h3 className="mt-2 text-lg font-semibold text-[#0f1222]">{step.t}</h3>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#4b5067]">{step.d}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#3f37a2]">Secure by design</p>
+            <h3 className="mt-3 max-w-2xl text-[22px] font-semibold tracking-tight text-[#0f1222] sm:text-[26px]">
+              Secure by design, built by a team with a cyber security practice.
+            </h3>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+              {SECURITY_EXTRAS.map((item) => (
+                <li key={item.t} className="rounded-xl border border-[#e7e6f0] bg-[#F6F4FA] p-6">
+                  <h4 className="text-[16px] font-semibold text-[#0f1222]">{item.t}</h4>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#4b5067]">{item.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
