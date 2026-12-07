@@ -9,7 +9,6 @@ import { BuildFlow, ProcessMap, RulesCard, RunStatus } from "@/components/market
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
 import { LiquidGlass } from "@/components/marketing/glass";
 import ServiceCardGrid from "@/components/marketing/service-card";
-import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
 
 const STEPS: ScrollStep[] = [
   {
@@ -47,22 +46,9 @@ const STEPS: ScrollStep[] = [
 ];
 
 const RUNS_ON_OUR_SERVERS = [
-  {
-    t: "Isolated by client",
-    d: "Each client runs in an isolated environment on our own servers, so one company's workflows stay apart from another's.",
-  },
-  {
-    t: "Runs in the background",
-    d: "Once a workflow is live, Cytron automation keeps it running in the background — your team doesn't have to start it each day.",
-  },
-  {
-    t: "Managed and monitored by Cytron",
-    d: "We watch the flows, report in plain English, and adjust the rules when something needs a change.",
-  },
-  {
-    t: "A person in the loop",
-    d: "If something is out of the ordinary, it's held for a person, with the reason written down.",
-  },
+  { t: "Separate for each company", d: "Each client runs in an isolated environment on our own servers, apart from every other company." },
+  { t: "Runs in the background", d: "Once live, Cytron automation keeps running without your team starting it each day." },
+  { t: "Monitored by Cytron", d: "We watch the flows, report in plain English and adjust the rules as needed. Anything unusual is held for a person." },
 ];
 
 const PRINCIPLES = [
@@ -76,9 +62,8 @@ const PRINCIPLES = [
 
 const FAQ = [
   { q: "Which one should I start with?", a: "It starts with the free assessment. We map the tasks that take the most time and you get the top three worth automating first." },
-  { q: "Can I combine them?", a: "Yes. The top three can cut across your business, and each one is switched on one step at a time." },
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
-  { q: "What does pricing look like?", a: "The assessment is free. Monthly plans start at $349, plus a setup fee from $990 (AUD). The full breakdown is on the pricing page." },
+  { q: "What does pricing look like?", a: "The assessment is free. Monthly plans start at $349, plus a setup fee from $990 (AUD). See the pricing page for the full breakdown." },
 ];
 
 export default function HowPage() {
@@ -88,7 +73,7 @@ export default function HowPage() {
       <PageIntro
         eyebrow="How it works"
         title={<>We map the work, build the workflow, and run it <Accent>on our servers</Accent>.</>}
-        lead={<>Cytron specialises in repetitive office tasks for trade, wholesale, <span className="whitespace-nowrap">e-commerce</span>, warehouse operations and NDIS providers. We sit with you, build the workflow, and run Cytron automation in the background on our own servers — each company&apos;s flows kept apart from the others.</>}
+        lead={<>Cytron automation takes repetitive office tasks off your team. We map the work, build the workflow and run it in the background on our own servers, separate for each company.</>}
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What we automate</SecondaryLink></>}
       />
 
@@ -100,9 +85,6 @@ export default function HowPage() {
           <div className="max-w-3xl">
             <Eyebrow dark>The process</Eyebrow>
             <Heading dark>Four steps, <Accent>one at a time</Accent>.</Heading>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#D9D4F0]">
-              From mapping a repetitive task to going live, we work with you at every step. Nothing acts on its own until you&apos;ve seen it work.
-            </p>
           </div>
         }
       />
@@ -111,9 +93,9 @@ export default function HowPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <Eyebrow>On our servers</Eyebrow>
-            <Heading>Each company&apos;s workflows run independently, <Accent>on our own servers</Accent>.</Heading>
+            <Heading>Separate for each company, <Accent>on our own servers</Accent>.</Heading>
             <p className="mt-4 text-[15px] leading-relaxed text-[#4b5067]">
-              Cytron automation runs in the background on our own servers. We manage and monitor each company&apos;s flows, kept apart from other clients.
+              We manage and monitor each company&apos;s flows for you.
             </p>
           </div>
           <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-px before:bg-[#e7e6f0]">
@@ -137,25 +119,10 @@ export default function HowPage() {
           <Eyebrow>Who it&apos;s for</Eyebrow>
           <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4b5067]">
-            Cytron automation handles the repetitive admin — enquiries, bookings, invoices and the like — for the kinds of operations below.
+            Pick the one closest to your business.
           </p>
           <div className="mt-12"><ServiceCardGrid /></div>
 
-          <h3 className="mt-16 text-[22px] font-semibold tracking-tight text-[#0f1222] sm:text-[26px]">Which of these sounds like your business?</h3>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_DETAILS.map((s) => (
-              <li key={s.slug}>
-                <a href={serviceHref(s.slug)} className="group flex h-full flex-col rounded-xl border border-[#e7e6f0] bg-white p-5 transition-colors hover:border-slate-300">
-                  <span className="text-[16px] font-semibold text-[#0f1222]">{s.problem.pain}</span>
-                  <span className="mt-1.5 flex-1 text-[14.5px] leading-relaxed text-[#4b5067]">{s.problem.detail}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#3f37a2] group-hover:text-[#352e8c]">
-                    {s.title}
-                    <ChevronRight size={15} aria-hidden="true" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

@@ -159,7 +159,6 @@ export default function Home() {
               <Eyebrow>Who it&apos;s for</Eyebrow>
               <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
             </div>
-            <TextLink href="/how-it-works#services">All on How it works</TextLink>
           </div>
           <div className="mt-10"><ServiceCardGrid /></div>
         </div>
