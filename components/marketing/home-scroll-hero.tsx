@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
@@ -232,7 +232,7 @@ function StoryStage({ reduced, fine }: { reduced: boolean; fine: boolean }) {
     <div
       ref={wrapRef}
       id="hero-story"
-      className="scroll-mt-28 flex flex-col gap-4"
+      className="scroll-mt-28 flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8"
       onMouseEnter={hold}
       onMouseLeave={release}
       onFocus={hold}
@@ -245,7 +245,7 @@ function StoryStage({ reduced, fine }: { reduced: boolean; fine: boolean }) {
       </p>
       <div
         data-arch-host
-        className="relative w-full shrink-0 overflow-hidden rounded-[22px] border border-white/10 lg:min-w-0 lg:flex-1"
+        className="relative w-full shrink-0 overflow-hidden rounded-[22px] border border-white/10 lg:w-[60%] lg:flex-none"
         style={{ aspectRatio: "1230 / 880" }}
       >
         <HeroArchitecture
@@ -263,7 +263,7 @@ function StoryStage({ reduced, fine }: { reduced: boolean; fine: boolean }) {
         step={displayStep}
         reduced={reduced}
         onJump={reduced ? undefined : setStep}
-        className="w-full"
+        className="w-full lg:w-[40%] lg:flex-none"
       />
     </div>
   );
@@ -303,6 +303,13 @@ export default function HomeScrollHero() {
     offset: ["start start", "end start"],
   });
   const progress = useCopiedProgress(scrollYProgress);
+  // Crossfade the intro backdrop out (and soften its bottom edge) so a second
+  // sharp diagram never sits under a hard clipped seam. Progress 0 stays
+  // fully opaque — the top of the page stays identical to /ai-agents.
+  const introOp = useTransform(progress, [0, 0.15, 0.5], [1, 1, 0]);
+  const bottomScrim = useTransform(progress, [0, 0.1, 0.35], [0, 1, 1]);
+  const storyOp = useTransform(progress, [0.28, 0.58], [0, 1]);
+  const storyPe = useTransform(progress, (v) => (v > 0.28 ? "auto" : "none"));
 
   return (
     <section id="hero" aria-labelledby="home-title" className="relative bg-[#0A0038]">
@@ -330,17 +337,26 @@ export default function HomeScrollHero() {
             />
           </div>
           <div ref={introRef} className="relative hidden h-[calc(100svh-4rem)] lg:block">
-            <AgentsHero
-              reduced={reduced}
-              fine={fine}
-              progress={progress}
-              headingId="home-title"
-              secondaryHref="#hero-story"
-              secondaryLabel="See what the agents do"
+            <motion.div className="h-full" style={{ opacity: introOp }}>
+              <AgentsHero
+                reduced={reduced}
+                fine={fine}
+                progress={progress}
+                headingId="home-title"
+                secondaryHref="#hero-story"
+                secondaryLabel="See what the agents do"
+              />
+            </motion.div>
+            <motion.div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[50%] bg-gradient-to-b from-transparent to-[#0A0038]"
+              style={{ opacity: bottomScrim }}
+              aria-hidden="true"
             />
           </div>
-          <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-4 lg:pt-6">
-            <StoryStage reduced={reduced} fine={fine} />
+          <div className="relative z-10 mx-auto max-w-6xl px-5 pb-20 pt-4 lg:pb-56 lg:pt-8">
+            <motion.div className="max-lg:!pointer-events-auto max-lg:!opacity-100" style={{ opacity: storyOp, pointerEvents: storyPe }}>
+              <StoryStage reduced={reduced} fine={fine} />
+            </motion.div>
           </div>
         </>
       )}
