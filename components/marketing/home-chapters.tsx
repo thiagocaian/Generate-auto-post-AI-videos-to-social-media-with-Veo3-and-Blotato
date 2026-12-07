@@ -291,15 +291,15 @@ export default function HomeChapters({ reduced, fine }: { reduced: boolean; fine
         {/* Scrims keep the large type readable: left on desktop, bottom on phones. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 hidden lg:block"
+          className="absolute inset-0 z-[6] hidden lg:block"
           style={{ background: `linear-gradient(90deg, ${tone} 0%, ${tone}f2 34%, ${tone}b3 46%, ${tone}00 64%)`, transition: "background 700ms" }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[62%] lg:hidden"
+          className="absolute inset-x-0 bottom-0 z-[6] h-[62%] lg:hidden"
           style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}d9 38%, ${tone} 70%)`, transition: "background 700ms" }}
         />
-        <div className="absolute left-4 right-4 top-4 flex justify-center lg:left-auto lg:right-8 lg:top-auto lg:bottom-8">
+        <div className="absolute left-4 right-4 top-4 z-[7] flex justify-center lg:left-auto lg:right-8 lg:top-auto lg:bottom-8">
           <ChapterNav active={active} onJump={jump} />
         </div>
       </div>

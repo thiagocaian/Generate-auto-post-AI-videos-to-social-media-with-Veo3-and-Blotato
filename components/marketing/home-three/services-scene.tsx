@@ -410,7 +410,7 @@ function ServiceTile({
             />
           )}
         </RoundedBox>
-        <Html position={[0, 0.95, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: onSelect ? "auto" : "none" }}>
+        <Html position={[0, 0.95, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: onSelect ? "auto" : "none" }}>
           <button
             type="button"
             tabIndex={-1}
