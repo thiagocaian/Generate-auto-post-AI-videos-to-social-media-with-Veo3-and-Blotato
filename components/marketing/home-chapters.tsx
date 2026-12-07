@@ -9,6 +9,7 @@ import { BTN_GHOST, BTN_LIGHT } from "@/components/marketing/agents-hero";
 import ServicesStage3D from "@/components/marketing/home-three/services-stage-3d";
 import { SERIF } from "@/components/marketing/home-editorial";
 import { STORY } from "@/components/marketing/home-story";
+import NdisPhoneStory from "@/components/marketing/ndis-phone-story";
 import Image from "next/image";
 import { serviceHref } from "@/lib/how-it-works-services";
 import { CHAPTER_MEDIA, chapterKey, type ChapterMedia } from "@/lib/home-chapter-media";
@@ -314,7 +315,14 @@ export default function HomeChapters({ reduced, fine }: { reduced: boolean; fine
             aria-label={c.eyebrow}
             className="flex min-h-[calc(100svh-4rem)] items-end px-5 pb-14 pt-24 sm:px-8 lg:items-center lg:px-[6vw] lg:pb-0 lg:pt-0"
           >
-            <ChapterText i={i} reduced={reduced} />
+            {c.slug === "ndis" ? (
+              <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
+                <ChapterText i={i} reduced={reduced} />
+                <NdisPhoneStory reduced={reduced} />
+              </div>
+            ) : (
+              <ChapterText i={i} reduced={reduced} />
+            )}
           </article>
         ))}
       </div>
