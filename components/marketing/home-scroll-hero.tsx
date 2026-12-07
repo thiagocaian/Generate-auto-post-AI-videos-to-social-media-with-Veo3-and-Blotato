@@ -1,22 +1,29 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronRight, Play } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from "framer-motion";
+import { ChevronRight } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
-import { useSiteNavigate } from "@/components/page-transition";
 import HeroArchitecture, { SERVICE_NODE_COUNT } from "@/components/marketing/ai-agents-architecture";
+import {
+  AgentsHero,
+  AgentsStaticHero,
+  BTN_GHOST,
+  BTN_LIGHT,
+  useFinePointer,
+} from "@/components/marketing/agents-hero";
 import { SERVICE_DETAILS, serviceHref, type ServiceSlug } from "@/lib/how-it-works-services";
 
 /*
- * Home hero: the /ai-agents 3D architecture, reused, without a scroll-pinned track.
- *
- * The page scrolls normally. Once the diagram is in view it autoplays: the
- * Cytron server first, then each of the six services, then all lit, then loop.
- * The side card (under the diagram on small screens) stays in sync. Hover,
+ * Home hero: the /ai-agents top is reused as-is (same component, same copy,
+ * buttons, SCROLL hint and blurred diagram). Progress is driven by the intro
+ * leaving the viewport — the page never pins or eats the wheel. Once the
+ * intro has scrolled away, the services diagram autoplays as before: Cytron
+ * server, then each of the six services, then all lit, then loop. Hover,
  * focus or a hidden tab pauses the loop; a click on a node or a progress bar
- * jumps to that step. Reduced motion: one static frame, everything lit, no loop.
+ * jumps to that step. Reduced motion: static centred typography, then a
+ * static all-lit diagram.
  *
  * Card copy leads with the client's pain, then what Cytron automation does.
  * No invented numbers, clients or guarantees.
@@ -27,11 +34,6 @@ const LAST_STEP = SERVICE_NODE_COUNT; // 6 = all lit
 const INTRO_MS = 4000;
 const SERVICE_MS = 3500;
 const END_MS = 4000;
-
-const BTN_LIGHT =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#F9D6F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-const BTN_GHOST =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 type StoryCard = {
   step: number;
@@ -109,17 +111,6 @@ function dwellMs(step: number) {
   return SERVICE_MS;
 }
 
-function useFinePointer() {
-  const [fine, setFine] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setFine(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return fine;
-}
 
 function useInView(ref: React.RefObject<HTMLElement | null>, threshold = 0.35) {
   const [inView, setInView] = useState(false);
@@ -155,79 +146,6 @@ function useStoryAutoplay(enabled: boolean) {
     return () => window.clearTimeout(t);
   }, [enabled, step]);
   return { step, setStep };
-}
-
-function HeroCopy({ reduced, center, headingId }: { reduced: boolean; center: boolean; headingId?: string }) {
-  const [email, setEmail] = useState("");
-  const navigate = useSiteNavigate();
-  const inputId = useId();
-  const rise = (delay: number) => ({
-    initial: reduced ? (false as const) : { opacity: 0, y: 12 },
-    animate: { opacity: 1, y: 0 },
-    transition: reduced ? { duration: 0 } : { duration: 0.6, delay, ease: EASE },
-  });
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    navigate(email ? `/contact?email=${encodeURIComponent(email)}` : "/contact");
-  };
-  const align = center ? "items-center text-center" : "items-start text-left";
-  return (
-    <div className={`flex flex-col ${align}`}>
-      <motion.p {...rise(0)} className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#E0C6F4]">
-        Specialists in repetitive office tasks
-      </motion.p>
-      <motion.h1
-        id={headingId}
-        {...rise(0)}
-        className="max-w-[20.5em] text-[clamp(1.85rem,7vw,2.5rem)] font-semibold leading-[1.12] tracking-tight text-white lg:text-[2.6rem] xl:text-[2.85rem]"
-      >
-        Ever thought about having{" "}
-        <br className="hidden lg:inline" />
-        more time for your business,{" "}
-        <br />
-        and fewer repetitive tasks in the way?
-      </motion.h1>
-      <motion.p {...rise(0.06)} className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">
-        Cytron specialises in automating repetitive office tasks for trade, wholesale, e-commerce and warehouse operations — in the background, on our own servers.
-      </motion.p>
-      <motion.form
-        onSubmit={onSubmit}
-        {...rise(0.12)}
-        className="mt-8 flex w-full max-w-md items-center rounded-full border border-[#e7e6f0] bg-white p-1.5 shadow-sm"
-      >
-        <label htmlFor={inputId} className="sr-only">
-          Work email
-        </label>
-        <input
-          id={inputId}
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          placeholder="Enter your work email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-[#0f1222] outline-none placeholder:text-[#4b5067] sm:px-4"
-        />
-        <button
-          type="submit"
-          className="shrink-0 rounded-full bg-[#3f37a2] px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#352e8c] sm:px-5 sm:text-sm"
-        >
-          Free Assessment
-        </button>
-      </motion.form>
-      <motion.a
-        href="#hero-story"
-        {...rise(0.18)}
-        className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#E0C6F4] transition-colors hover:text-white"
-      >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E0C6F4]/70 text-[#E0C6F4]">
-          <Play size={11} fill="currentColor" />
-        </span>
-        See Cytron in action
-      </motion.a>
-    </div>
-  );
 }
 
 function StoryCaption({
@@ -351,33 +269,81 @@ function StoryStage({ reduced, fine }: { reduced: boolean; fine: boolean }) {
   );
 }
 
+/** Copy useScroll into a MotionValue so Framer does not hand opacity/filter to a native scroll timeline. */
+function useCopiedProgress(source: MotionValue<number>) {
+  const copied = useMotionValue(source.get());
+  useMotionValueEvent(source, "change", (v) => copied.set(v));
+  return copied;
+}
+
+function ReducedStory({ reduced, fine }: { reduced: boolean; fine: boolean }) {
+  return (
+    <div className="mx-auto mt-10 max-w-6xl text-left">
+      <StoryStage reduced={reduced} fine={fine} />
+      <ul className="mt-6 space-y-3">
+        {STORY.filter((c) => c.slug).map((c) => (
+          <li key={c.slug}>
+            <a href={serviceHref(c.slug!)} className="block rounded-xl border border-white/10 bg-[#140a4a] px-4 py-3 text-white transition-colors hover:border-white/25">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E0C6F4]">{c.eyebrow}</span>
+              <span className="mt-1 block text-[15px] font-semibold leading-snug">{c.pain}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function HomeScrollHero() {
   const reduced = useReducedMotionSafe();
   const fine = useFinePointer();
+  const introRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: introRef,
+    offset: ["start start", "end start"],
+  });
+  const progress = useCopiedProgress(scrollYProgress);
 
   return (
-    <section id="hero" aria-labelledby="home-title" className="relative overflow-hidden bg-[#0A0038]">
-      <div className="cytron-hero-bg" aria-hidden="true" />
-      <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-10 px-5 pb-12 pt-14 xl:min-h-[calc(100svh-4rem)] xl:flex-row xl:items-center xl:gap-10 xl:py-12">
-        <div className="xl:w-[42%] xl:shrink-0">
-          <HeroCopy reduced={reduced} center={false} headingId="home-title" />
-        </div>
-        <div className="xl:min-w-0 xl:flex-1">
-          <StoryStage reduced={reduced} fine={fine} />
-          {reduced && (
-            <ul className="mt-6 space-y-3">
-              {STORY.filter((c) => c.slug).map((c) => (
-                <li key={c.slug}>
-                  <a href={serviceHref(c.slug!)} className="block rounded-xl border border-white/10 bg-[#140a4a] px-4 py-3 text-white transition-colors hover:border-white/25">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E0C6F4]">{c.eyebrow}</span>
-                    <span className="mt-1 block text-[15px] font-semibold leading-snug">{c.pain}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
+    <section id="hero" aria-labelledby="home-title" className="relative bg-[#0A0038]">
+      {reduced ? (
+        <AgentsStaticHero
+          reduced={reduced}
+          fine={fine}
+          headingId="home-title"
+          secondaryHref="#hero-story"
+          secondaryLabel="See what the agents do"
+          architecture={false}
+        >
+          <ReducedStory reduced={reduced} fine={fine} />
+        </AgentsStaticHero>
+      ) : (
+        <>
+          <div className="lg:hidden">
+            <AgentsStaticHero
+              reduced={reduced}
+              fine={fine}
+              headingId="home-title"
+              secondaryHref="#hero-story"
+              secondaryLabel="See what the agents do"
+              architecture={false}
+            />
+          </div>
+          <div ref={introRef} className="relative hidden h-[calc(100svh-4rem)] lg:block">
+            <AgentsHero
+              reduced={reduced}
+              fine={fine}
+              progress={progress}
+              headingId="home-title"
+              secondaryHref="#hero-story"
+              secondaryLabel="See what the agents do"
+            />
+          </div>
+          <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-4 lg:pt-6">
+            <StoryStage reduced={reduced} fine={fine} />
+          </div>
+        </>
+      )}
     </section>
   );
 }
