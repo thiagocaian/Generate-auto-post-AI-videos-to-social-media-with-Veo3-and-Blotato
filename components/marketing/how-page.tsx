@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Eye, Lock, MessageSquare, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
@@ -68,6 +68,13 @@ const FAQ = [
 
 export default function HowPage() {
   const reduced = useReducedMotionSafe();
+  // Arriving from another page via the "Services" nav link (/how-it-works#services):
+  // the page transition resets scroll, so jump to the section once it has settled.
+  useEffect(() => {
+    if (window.location.hash !== "#services") return;
+    const id = window.setTimeout(() => document.getElementById("services")?.scrollIntoView({ block: "start" }), 900);
+    return () => window.clearTimeout(id);
+  }, []);
   return (
     <div>
       <PageIntro
@@ -114,7 +121,7 @@ export default function HowPage() {
         </div>
       </section>
 
-      <section id="services" className="bg-[#F6F4FA] py-20 sm:py-24">
+      <section id="services" className="scroll-mt-20 bg-[#F6F4FA] py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Eyebrow>Who it&apos;s for</Eyebrow>
           <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
