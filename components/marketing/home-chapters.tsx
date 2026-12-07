@@ -9,7 +9,9 @@ import { BTN_GHOST, BTN_LIGHT } from "@/components/marketing/agents-hero";
 import ServicesStage3D from "@/components/marketing/home-three/services-stage-3d";
 import { SERIF } from "@/components/marketing/home-editorial";
 import { STORY } from "@/components/marketing/home-story";
+import Image from "next/image";
 import { serviceHref } from "@/lib/how-it-works-services";
+import { CHAPTER_MEDIA, chapterKey, type ChapterMedia } from "@/lib/home-chapter-media";
 import { editorialSerif } from "@/lib/fonts";
 
 /*
@@ -115,10 +117,31 @@ function useTrackProgress(track: React.RefObject<HTMLElement | null>, enabled: b
   return progress;
 }
 
+/** Swappable image slot (data in lib/home-chapter-media.ts): 21:9 strip on phones, 3:2 frame on desktop. */
+function ChapterImage({ media }: { media: ChapterMedia }) {
+  const style = {
+    "--focus-m": media.focus?.mobile ?? "50% 50%",
+    "--focus-d": media.focus?.desktop ?? "50% 50%",
+  } as React.CSSProperties;
+  return (
+    <figure className="relative mb-6 aspect-[21/9] w-full max-w-[26rem] overflow-hidden rounded-2xl border border-white/15 bg-white/5 lg:mb-7 lg:aspect-[3/2] lg:w-[16.5rem]" style={style}>
+      <Image
+        src={media.src}
+        alt={media.alt}
+        fill
+        sizes="(min-width: 1024px) 264px, (min-width: 640px) 416px, calc(100vw - 40px)"
+        className="object-cover object-[var(--focus-m)] lg:object-[var(--focus-d)]"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A0038]/35 to-transparent" />
+    </figure>
+  );
+}
+
 function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
   const c = CHAPTERS[i];
   const isService = c.step >= 0 && c.step < SERVICE_NODE_COUNT;
   const isLast = c.step >= SERVICE_NODE_COUNT;
+  const media = CHAPTER_MEDIA[chapterKey(c.step, c.slug)];
   const reveal = reduced
     ? {}
     : {
@@ -129,6 +152,7 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
       };
   return (
     <motion.div {...reveal} className="pointer-events-auto w-full max-w-[44rem]">
+      {media && <ChapterImage media={media} />}
       <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E0C6F4]">
         {isService ? (
           <>
