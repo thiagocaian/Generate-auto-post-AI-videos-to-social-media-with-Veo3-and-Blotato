@@ -130,10 +130,14 @@ function Chip({ activeRef }: { activeRef: React.MutableRefObject<number> }) {
     if (group.current) group.current.position.y = Math.sin(t * 0.9) * 0.04;
     // The chip itself is "lit" at the intro (-1) and when everything is on (6).
     const a = activeRef.current;
-    const focus = a < 0 || a >= SCENE_SERVICE_COUNT ? 1 : 0.35;
+    // While a service has the focus, the chip's label plate steps right back
+    // so it never competes with the chapter copy.
+    const focus = a < 0 || a >= SCENE_SERVICE_COUNT ? 1 : 0;
     if (plate.current) {
-      const target = 0.18 + focus * 0.22 + Math.sin(t * 2.2) * 0.04 * focus;
+      const target = 0.04 + focus * 0.36 + Math.sin(t * 2.2) * 0.04 * focus;
       plate.current.emissiveIntensity = THREE.MathUtils.damp(plate.current.emissiveIntensity, target, 4, dt);
+      const c = THREE.MathUtils.damp(plate.current.color.r, 0.35 + focus * 0.65, 4, dt);
+      plate.current.color.setRGB(c, c, c);
     }
   });
 
@@ -410,7 +414,7 @@ function ServiceTile({
             />
           )}
         </RoundedBox>
-        <Html position={[0, 0.95, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: onSelect ? "auto" : "none" }}>
+        <Html position={[0, 0.95, 0]} center zIndexRange={[5, 0]} className="scene-label" style={{ pointerEvents: onSelect ? "auto" : "none" }}>
           <button
             type="button"
             tabIndex={-1}
@@ -463,9 +467,10 @@ const CHAPTER_COUNT = SERVICES.length + 2; // intro + six + close
 function buildPaths(narrow: boolean) {
   const pos: THREE.Vector3[] = [new THREE.Vector3(0, 9.4, 10.6)];
   const look: THREE.Vector3[] = [new THREE.Vector3(0, 0, -0.2)];
+  const shift = narrow ? 0 : -0.7; // desktop: move the scene a little further right of the copy
   SERVICES.forEach(({ at: [x, z] }) => {
-    pos.push(new THREE.Vector3(x * 0.85, 4.3, z * 0.6 + 6.1));
-    look.push(new THREE.Vector3(x * 0.8, 0.25, z * 0.75));
+    pos.push(new THREE.Vector3(x * 0.85 + shift, 4.3, z * 0.6 + 6.1));
+    look.push(new THREE.Vector3(x * 0.8 + shift, 0.25, z * 0.75));
   });
   pos.push(new THREE.Vector3(0, 8.4, 9.8));
   look.push(new THREE.Vector3(0, 0, -0.2));
@@ -503,8 +508,19 @@ function CameraRig({
     cam.updateProjectionMatrix();
   }, [camera, size, narrow]);
 
+  const labelsHidden = useRef(false);
   useFrame((state, dt) => {
     const target = THREE.MathUtils.clamp(progress.current, 0, 1);
+    if (narrow) {
+      // Phones: fade the 3D labels out while travelling between chapters, so
+      // they never sit on the copy that is scrolling away.
+      const x = target * (CHAPTER_COUNT - 1);
+      const travelling = Math.abs(x - Math.round(x)) > 0.08;
+      if (travelling !== labelsHidden.current) {
+        labelsHidden.current = travelling;
+        state.gl.domElement.parentElement?.parentElement?.setAttribute("data-labels-hidden", String(travelling));
+      }
+    }
     const prev = t.current;
     t.current = THREE.MathUtils.damp(t.current, target, 5, dt);
     if (Math.abs(t.current - prev) > 0.0008) state.performance.regress(); // AdaptiveDpr: lower res while moving

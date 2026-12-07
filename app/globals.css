@@ -317,3 +317,7 @@ html {
 .cytron-page-intro h1 .text-\[\#3f37a2\] {
   color: #E0C6F4;
 }
+
+/* Home 3D scene: labels fade while the camera travels on phones (services-scene.tsx). */
+.scene-label { transition: opacity 250ms ease; }
+[data-labels-hidden="true"] .scene-label { opacity: 0; }
