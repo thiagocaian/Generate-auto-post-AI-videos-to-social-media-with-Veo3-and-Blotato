@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { activeNavHref, HEADER_LINKS, NAV_LINKS } from "@/lib/site-routes";
+import { HEADER_LINKS, headerActiveHref, NAV_LINKS } from "@/lib/site-routes";
 
 export const ACCENT = "#3f37a2";
 export const LILAC = "#8f88d6";
@@ -68,7 +68,7 @@ export function Accent({ children }: { children: React.ReactNode }) {
 
 export function SiteNav() {
   const pathname = usePathname() || "/";
-  const active = activeNavHref(pathname);
+  const active = headerActiveHref(pathname);
   const [open, setOpen] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const reduced = useReducedMotionSafe();
@@ -178,18 +178,18 @@ export function SiteNav() {
               exit={reduced ? undefined : { opacity: 0, y: -8 }}
               transition={ease}
             >
-              {[{ label: "Home", href: "/" }, ...HEADER_LINKS].map(({ label, href }) => {
-                const on = href === "/" ? pathname === "/" : active === href;
+              {HEADER_LINKS.map(({ label, href }) => {
+                const on = active === href;
                 return (
                   <a
                     key={href}
                     href={href}
                     aria-current={on ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between rounded-md px-2 py-3 text-[15px] font-medium hover:bg-[#f6f5ff] ${on ? "text-[#3f37a2]" : "text-[#1a1d33]"}`}
+                    className={`flex items-center justify-between rounded-md px-2 py-4 text-[22px] font-semibold tracking-tight hover:bg-[#f6f5ff] ${on ? "text-[#3f37a2]" : "text-[#0f1222]"}`}
                   >
                     {label}
-                    <ChevronRight size={16} className={on ? "text-[#3f37a2]" : "text-slate-400"} />
+                    <ChevronRight size={20} className={on ? "text-[#3f37a2]" : "text-slate-400"} />
                   </a>
                 );
               })}
@@ -200,7 +200,7 @@ export function SiteNav() {
               <a
                 href="/contact"
                 onClick={() => { track("lead_audit_started"); setOpen(false); }}
-                className={`${BTN_PRIMARY} mt-2 w-full`}
+                className={`${BTN_PRIMARY} mt-3 w-full py-3`}
               >
                 Free Automation Assessment
               </a>

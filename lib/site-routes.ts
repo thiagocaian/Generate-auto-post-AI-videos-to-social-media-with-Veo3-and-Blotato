@@ -12,15 +12,25 @@ export const NAV_LINKS = [
 ] as const;
 
 /**
- * Extra header-nav item: jumps to the six service cards on /how-it-works, which
- * link on to /how-it-works/<service>. Kept out of NAV_LINKS so the sitemap,
- * route list and active-state logic (which expect plain paths) stay unchanged.
- * Not "Services": that label already points to /services (the six automations).
+ * Header / mobile-menu items: four topics. "Services" jumps to the six service
+ * cards on /how-it-works, which link on to /how-it-works/<service>. NAV_LINKS
+ * stays as the full page list (footer, sitemap, route list), so /services and
+ * /use-cases remain live and linked from the footer.
  */
-export const WHO_LINK = { label: "Who it's for", href: "/how-it-works#services" } as const;
+export const SERVICES_OVERVIEW_HREF = "/how-it-works#services";
+export const HEADER_LINKS: readonly { label: string; href: string }[] = [
+  { label: "Services", href: SERVICES_OVERVIEW_HREF },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Contact", href: "/contact" },
+];
 
-/** Header items in order: WHO_LINK sits right after "How it works". */
-export const HEADER_LINKS: readonly { label: string; href: string }[] = NAV_LINKS.flatMap((l): { label: string; href: string }[] => (l.href === "/how-it-works" ? [l, WHO_LINK] : [l]));
+/** Which header item is active. Service pages (and /services) light up "Services". */
+export function headerActiveHref(pathname: string): string | null {
+  if (pathname.startsWith("/how-it-works/") || pathname === "/services") return SERVICES_OVERVIEW_HREF;
+  const hit = HEADER_LINKS.find((l) => !l.href.includes("#") && (pathname === l.href || pathname.startsWith(l.href + "/")));
+  return hit ? hit.href : null;
+}
 
 export const INDUSTRY_SLUGS = [] as const;
 
