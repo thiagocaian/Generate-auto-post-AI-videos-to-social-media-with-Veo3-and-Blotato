@@ -11,7 +11,7 @@ import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
  */
 export default function ServiceCardGrid() {
   return (
-    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICE_DETAILS.map((s) => (
         <li key={s.slug} className="flex flex-col overflow-hidden rounded-[22px] border border-[#e7e6f0] bg-white">
           <ServicePhoto slug={s.slug} alt={s.alt} className="block aspect-[3/2] w-full object-cover" />
