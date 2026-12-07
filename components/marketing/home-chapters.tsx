@@ -7,13 +7,13 @@ import { track } from "@vercel/analytics";
 import HeroArchitecture, { SERVICE_NODE_COUNT } from "@/components/marketing/ai-agents-architecture";
 import { BTN_GHOST, BTN_LIGHT } from "@/components/marketing/agents-hero";
 import ServicesStage3D from "@/components/marketing/home-three/services-stage-3d";
-import { SERIF } from "@/components/marketing/home-editorial";
+import { DISPLAY } from "@/components/marketing/home-editorial";
 import { STORY } from "@/components/marketing/home-story";
 import NdisPhoneStory from "@/components/marketing/ndis-phone-story";
 import Image from "next/image";
 import { serviceHref } from "@/lib/how-it-works-services";
 import { CHAPTER_MEDIA, chapterKey, type ChapterMedia } from "@/lib/home-chapter-media";
-import { editorialSerif } from "@/lib/fonts";
+import { displayFont } from "@/lib/fonts";
 
 /*
  * Home scroll story. Eight chapters (intro, six services, close), each one
@@ -166,11 +166,11 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
         )}
       </p>
       {isService && (
-        <p className={`${SERIF} mt-4 text-[3.1rem] leading-[0.95] text-[#E4B0EA] sm:text-7xl lg:text-[6.2rem]`}>{c.eyebrow}</p>
+        <p className={`${DISPLAY} mt-3 text-[3.4rem] font-extrabold leading-[0.9] tracking-[-0.005em] text-[#E4B0EA] sm:text-7xl lg:text-[6.4rem]`}>{c.eyebrow}</p>
       )}
       <h3
-        className={`mt-4 font-extrabold leading-[1.02] tracking-[-0.03em] text-white ${
-          isService ? "text-[1.85rem] sm:text-5xl lg:text-[3.6rem]" : "text-[2.4rem] sm:text-6xl lg:text-[5rem]"
+        className={`${DISPLAY} mt-4 font-bold leading-[0.95] tracking-[0.002em] text-white ${
+          isService ? "text-[2.15rem] sm:text-5xl lg:text-[3.7rem]" : "text-[2.9rem] sm:text-6xl lg:text-[5.4rem]"
         }`}
       >
         {c.pain}
@@ -251,7 +251,7 @@ export default function HomeChapters({ reduced, fine }: { reduced: boolean; fine
       ref={sectionRef}
       id="hero-story"
       aria-labelledby="story-title"
-      className={`relative scroll-mt-16 text-white transition-colors duration-700 ${editorialSerif.variable}`}
+      className={`relative scroll-mt-16 text-white transition-colors duration-700 ${displayFont.variable}`}
       style={{ backgroundColor: tone }}
       data-chapter-active={active}
     >

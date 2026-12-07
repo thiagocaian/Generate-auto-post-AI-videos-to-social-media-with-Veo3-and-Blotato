@@ -6,7 +6,7 @@ import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { AgentsHero, AgentsStaticHero, useFinePointer } from "@/components/marketing/agents-hero";
 import HomeChapters from "@/components/marketing/home-chapters";
 import { STAGED_TITLE_CLASS, StagedTitle } from "@/components/marketing/home-editorial";
-import { editorialSerif } from "@/lib/fonts";
+import { displayFont } from "@/lib/fonts";
 
 /*
  * Home top: the /ai-agents hero (same copy, buttons, SCROLL hint and blurred
@@ -67,7 +67,7 @@ export default function HomeScrollHero() {
 
   return (
     <>
-      <section id="hero" aria-labelledby="home-title" className={`relative bg-[#0A0038] ${editorialSerif.variable}`}>
+      <section id="hero" aria-labelledby="home-title" className={`relative bg-[#0A0038] ${displayFont.variable}`}>
         {reduced ? (
           <AgentsStaticHero {...heroProps} architecture={false} />
         ) : (

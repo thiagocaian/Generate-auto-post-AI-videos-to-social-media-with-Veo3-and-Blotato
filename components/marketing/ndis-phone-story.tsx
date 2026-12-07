@@ -93,7 +93,7 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E0C6F4]">Step {step + 1} of 4</p>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.p key={step} {...(reduced ? {} : enter)} className="text-[1.45rem] font-extrabold leading-tight tracking-tight text-white">
+              <motion.p key={step} {...(reduced ? {} : enter)} className="font-[family-name:var(--font-display)] text-[1.75rem] font-bold uppercase leading-[0.95] text-white">
                 {S.title}
               </motion.p>
             </AnimatePresence>

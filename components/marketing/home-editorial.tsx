@@ -5,16 +5,16 @@ import { motion } from "framer-motion";
 
 /*
  * Editorial staging of the home headline. Same words as HERO.title, set on
- * four lines with two accent words in the display serif. The serif comes
- * from lib/fonts (CSS variable --font-editorial, set on the home hero).
+ * four lines in the condensed display face (lib/fonts, CSS variable
+ * --font-display, set on the home sections), two accent words in lilac.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export const SERIF = "font-[family-name:var(--font-editorial)] font-normal italic tracking-[-0.01em]";
+export const DISPLAY = "font-[family-name:var(--font-display)] uppercase";
 
 export const STAGED_TITLE_CLASS =
-  "mx-auto max-w-5xl text-[2.35rem] font-extrabold leading-[1.0] tracking-[-0.035em] text-white sm:text-6xl lg:text-[3.9rem] xl:text-[4.35rem] 2xl:text-[5.4rem]";
+  "mx-auto max-w-5xl font-[family-name:var(--font-display)] text-[2.9rem] font-extrabold uppercase leading-[0.92] tracking-[-0.01em] text-white sm:text-7xl lg:text-[5.2rem] xl:text-[5.6rem] 2xl:text-[6.6rem]";
 
 function Line({ children, i, reduced }: { children: React.ReactNode; i: number; reduced: boolean }) {
   return (
@@ -32,7 +32,7 @@ function Line({ children, i, reduced }: { children: React.ReactNode; i: number; 
 }
 
 export function StagedTitle({ reduced }: { reduced: boolean }) {
-  const accent = `${SERIF} text-[1.06em] text-[#E4B0EA]`;
+  const accent = "text-[#E4B0EA]";
   return (
     <>
       <Line i={0} reduced={reduced}>Ever thought about having </Line>
