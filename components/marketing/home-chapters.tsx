@@ -292,7 +292,7 @@ export default function HomeChapters({ reduced, fine }: { reduced: boolean; fine
         <div
           aria-hidden="true"
           className="absolute inset-0 z-[6] hidden lg:block"
-          style={{ background: `linear-gradient(90deg, ${tone} 0%, ${tone}f2 34%, ${tone}b3 46%, ${tone}00 64%)`, transition: "background 700ms" }}
+          style={{ background: `linear-gradient(90deg, ${tone} 0%, ${tone}f5 40%, ${tone}a6 52%, ${tone}00 68%)`, transition: "background 700ms" }}
         />
         <div
           aria-hidden="true"
