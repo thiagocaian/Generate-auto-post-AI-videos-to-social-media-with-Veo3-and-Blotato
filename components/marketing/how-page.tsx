@@ -4,46 +4,9 @@ import React, { useEffect } from "react";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Eye, Lock, MessageSquare, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
-import ScrollSteps, { type ScrollStep } from "@/components/marketing/scroll-steps";
-import { BuildFlow, ProcessMap, RulesCard, RunStatus } from "@/components/marketing/ui-fragments-more";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
 import { LiquidGlass } from "@/components/marketing/glass";
 import ServiceCardGrid from "@/components/marketing/service-card";
-
-const STEPS: ScrollStep[] = [
-  {
-    id: "audit",
-    kicker: "Week 1",
-    label: "Assess",
-    detail:
-      "We sit with your team, in person on the Coast or online, and map the repetitive tasks that take the most time. You get the top three worth automating first.",
-    card: <ProcessMap />,
-  },
-  {
-    id: "design",
-    kicker: "Week 1–2",
-    label: "Design",
-    detail:
-      "We write down how your best person decides, so Cytron automation follows the same rules. You approve every rule and every message.",
-    card: <RulesCard />,
-  },
-  {
-    id: "build",
-    kicker: "Week 2–4",
-    label: "Build",
-    detail:
-      "We connect the workflow to the tools you already use, then run a read-only shadow test next to your team before anything goes live.",
-    card: <BuildFlow />,
-  },
-  {
-    id: "run",
-    kicker: "Ongoing",
-    label: "Run",
-    detail:
-      "Switched on one step at a time. Cytron automation runs in the background. We monitor it, report in plain English, and adjust the rules as needed.",
-    card: <RunStatus />,
-  },
-];
 
 const RUNS_ON_OUR_SERVERS = [
   { t: "Separate for each company", d: "Each client runs in an isolated environment on our own servers, apart from every other company." },
@@ -68,12 +31,22 @@ const FAQ = [
 
 export default function HowPage() {
   const reduced = useReducedMotionSafe();
-  // Arriving from another page via the "Services" nav link (/how-it-works#services):
-  // the page transition resets scroll, so jump to the section once it has settled.
+  // Honour /how-it-works#services from the Services nav (same-page or after a
+  // transition). scroll-mt on the section keeps it below the sticky header.
   useEffect(() => {
-    if (window.location.hash !== "#services") return;
-    const id = window.setTimeout(() => document.getElementById("services")?.scrollIntoView({ block: "start" }), 900);
-    return () => window.clearTimeout(id);
+    const go = () => {
+      if (window.location.hash !== "#services") return;
+      document.getElementById("services")?.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    go();
+    const t1 = window.setTimeout(go, 50);
+    const t2 = window.setTimeout(go, 500);
+    window.addEventListener("hashchange", go);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.removeEventListener("hashchange", go);
+    };
   }, []);
   return (
     <div>
@@ -82,18 +55,6 @@ export default function HowPage() {
         title={<>We map the work, build the workflow, and run it <Accent>on our servers</Accent>.</>}
         lead={<>Cytron automation takes repetitive office tasks off your team. We map the work, build the workflow and run it in the background on our own servers, separate for each company.</>}
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What we automate</SecondaryLink></>}
-      />
-
-      <ScrollSteps
-        id="process"
-        label="Assess, design, build, run"
-        steps={STEPS}
-        header={
-          <div className="max-w-3xl">
-            <Eyebrow dark>The process</Eyebrow>
-            <Heading dark>Four steps, <Accent>one at a time</Accent>.</Heading>
-          </div>
-        }
       />
 
       <section className="bg-white py-20 sm:py-24">
@@ -121,7 +82,7 @@ export default function HowPage() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-20 bg-[#F6F4FA] py-20 sm:py-24">
+      <section id="services" className="scroll-mt-28 bg-[#F6F4FA] py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Eyebrow>Who it&apos;s for</Eyebrow>
           <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
