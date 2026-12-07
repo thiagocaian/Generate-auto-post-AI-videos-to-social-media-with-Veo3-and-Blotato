@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { BarChart3, ClipboardList, LayoutGrid, Printer, Repeat, ShoppingCart, Truck, type LucideIcon } from "lucide-react";
+import { BarChart3, Boxes, Briefcase, ClipboardList, HeartHandshake, LayoutGrid, Printer, Repeat, ShoppingCart, Store, Truck, Wrench, type LucideIcon } from "lucide-react";
 
 /*
  * Isometric "Cytron cloud processor" architecture for the /ai-agents hero.
@@ -55,6 +55,22 @@ const NODES: NodeDef[] = [
   { id: "repeat", label: "Repetitive tasks", compact: false, at: [395, 215], from: AGENT, icon: Repeat, kind: "team" },
 ];
 
+/**
+ * Home page variant: the same Cytron server in the centre, one separate
+ * workflow per kind of business around it. Positions sit on the isometric axes
+ * from the processor ports, so each route is a clean circuit line. Order is
+ * the order the six services light up while scrolling.
+ */
+export const SERVICE_NODE_COUNT = 6;
+const SERVICE_NODES: NodeDef[] = [
+  { id: "office", label: "Office / admin", short: "Office / admin", compact: true, at: [413, 212], from: AGENT, icon: Briefcase, kind: "system" },
+  { id: "trade", label: "Trade", compact: true, at: [263, 380], from: PORT_IN, icon: Wrench, kind: "system" },
+  { id: "wholesale", label: "Wholesale", compact: true, at: [315, 710], from: PORT_IN, icon: Boxes, kind: "system" },
+  { id: "ecommerce", label: "E-commerce", compact: true, at: [1135, 710], from: PORT_RIGHT, icon: Store, kind: "system" },
+  { id: "warehouse", label: "Warehouse / fulfilment", short: "Warehouse", compact: true, at: [1187, 380], from: PORT_RIGHT, icon: Truck, kind: "system" },
+  { id: "ndis", label: "NDIS", compact: true, at: [1037, 212], from: AGENT, icon: HeartHandshake, kind: "system" },
+];
+
 const CYCLE = 6; // seconds per full loop
 const INBOUND_BEGINS = [0, 2, 4];
 const IN_TRAVEL = 0.32; // fraction of cycle an inbound packet travels
@@ -97,16 +113,18 @@ function IsoPad({ x, y, hw = 62, hh = 36, depth = 12, accent = PURPLE }: { x: nu
   );
 }
 
-function Node({ n, i, compact }: { n: NodeDef; i: number; compact: boolean }) {
+function Node({ n, i, compact, fs: fsOverride, state = "on" }: { n: NodeDef; i: number; compact: boolean; fs?: number; state?: "on" | "off" | "current" }) {
   const [x, y] = n.at;
   const accent = n.kind === "team" ? PURPLE : n.kind === "in" ? LILAC : PALE;
   const Icon = n.icon;
   const arrive = nodeArrival(n, i);
   const showLabel = !compact || n.compact;
-  const fs = compact ? 30 : 18;
+  const fs = fsOverride ?? (compact ? 30 : 18);
+  const dimmed = state === "off";
   return (
-    <g>
+    <g style={{ opacity: dimmed ? 0.28 : 1, transition: "opacity 0.4s ease" }}>
       <IsoPad x={x} y={y} accent={accent} />
+      {state === "current" && <ellipse cx={x} cy={y} rx={74} ry={43} fill="none" stroke={PALE} strokeWidth={3} />}
       {/* soft pulse on receipt */}
       <ellipse cx={x} cy={y} rx={62} ry={36} fill="none" stroke={accent} strokeWidth={2} opacity={0}>
         <animate
@@ -144,7 +162,7 @@ function Packet({ path, begin, travel, color, checked, mode }: { path: string; b
   );
 }
 
-function Processor() {
+function Processor({ ids }: { ids: { core: string; top: string; inner: string } }) {
   const [cx, cy] = CORE;
   const hw = 210;
   const hh = 121;
@@ -165,12 +183,12 @@ function Processor() {
   }
   return (
     <g>
-      <ellipse cx={cx} cy={cy + 40} rx={300} ry={170} fill="url(#arch-core-glow)" />
+      <ellipse cx={cx} cy={cy + 40} rx={300} ry={170} fill={`url(#${ids.core})`} />
       <path d={left} fill="#2a1677" />
       <path d={right} fill="#1c0e59" />
       {pins}
-      <path d={top} fill="url(#arch-top)" stroke={LILAC} strokeOpacity={0.5} />
-      <path d={inner} fill="url(#arch-inner)" stroke={PALE} strokeOpacity={0.45} />
+      <path d={top} fill={`url(#${ids.top})`} stroke={LILAC} strokeOpacity={0.5} />
+      <path d={inner} fill={`url(#${ids.inner})`} stroke={PALE} strokeOpacity={0.45} />
       {/* circuit traces on the die, drawn in the top-face plane */}
       <g transform={`matrix(0.866 0.5 -0.866 0.5 ${cx} ${cy})`} opacity={0.5}>
         {[-90, -54, -18, 18, 54, 90].map((v) => (
@@ -235,12 +253,23 @@ export default function HeroArchitecture({
   fine,
   compact = false,
   className = "",
+  variant = "agents",
+  active = SERVICE_NODE_COUNT,
 }: {
   reduced: boolean;
   fine: boolean;
   compact?: boolean;
   className?: string;
+  /** "agents" is the /ai-agents diagram; "services" is the home page one. */
+  variant?: "agents" | "services";
+  /** services only: index of the current service (-1 none yet, SERVICE_NODE_COUNT all lit). */
+  active?: number;
 }) {
+  const uid = useId().replace(/:/g, "");
+  const gCore = `arch-core-glow-${uid}`;
+  const gTop = `arch-top-${uid}`;
+  const gInner = `arch-inner-${uid}`;
+  const services = variant === "services";
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -294,7 +323,7 @@ export default function HeroArchitecture({
     };
   }, [fine, reduced, px, py]);
 
-  const nodes = NODES.map((n, i) => ({ n, i, path: n.kind === "in" ? isoRoute(n.at, n.from) : isoRoute(n.from, n.at) }));
+  const nodes = (services ? SERVICE_NODES : NODES).map((n, i) => ({ n, i, path: n.kind === "in" ? isoRoute(n.at, n.from) : isoRoute(n.from, n.at) }));
   const viewBox = compact ? "110 90 1230 880" : `0 0 ${VB_W} ${VB_H}`;
 
   return (
@@ -303,21 +332,25 @@ export default function HeroArchitecture({
       className={`relative h-full w-full overflow-hidden bg-[#0A0038] ${className}`}
       data-arch
       role="img"
-      aria-label="How Cytron works: website orders flow into the Cytron cloud processor, where the lead agent checks them and sends them to Starshipit and your systems, updates stock levels and warehouse organisation, and hands print orders, stock counts and repetitive tasks to each team."
+      aria-label={
+        services
+          ? "How Cytron works: one Cytron cloud processor in the centre, with a separate workflow for each kind of business, running independently: office and admin, trade, wholesale, e-commerce, warehouse and fulfilment, and NDIS."
+          : "How Cytron works: website orders flow into the Cytron cloud processor, where the lead agent checks them and sends them to Starshipit and your systems, updates stock levels and warehouse organisation, and hands print orders, stock counts and repetitive tasks to each team."
+      }
     >
       <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_45%,#24106a_0%,#0A0038_70%)]" aria-hidden="true" />
       <motion.div className="absolute inset-0" style={{ rotateX, rotateY, transformPerspective: 1400 }}>
         <svg ref={svgRef} viewBox={viewBox} preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true" focusable="false">
           <defs>
-            <radialGradient id="arch-core-glow" cx="50%" cy="50%" r="50%">
+            <radialGradient id={gCore} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor={PURPLE} stopOpacity={0.38} />
               <stop offset="100%" stopColor={PURPLE} stopOpacity={0} />
             </radialGradient>
-            <linearGradient id="arch-top" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={gTop} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#3a1f95" />
               <stop offset="100%" stopColor="#24116b" />
             </linearGradient>
-            <linearGradient id="arch-inner" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={gInner} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor={PURPLE} stopOpacity={0.9} />
               <stop offset="100%" stopColor="#4a2399" stopOpacity={0.9} />
             </linearGradient>
@@ -326,36 +359,50 @@ export default function HeroArchitecture({
           <Grid />
 
           {/* circuit routes with a slow flowing dash */}
-          {nodes.map(({ n, path }) => (
-            <g key={`r-${n.id}`}>
-              <path d={path} fill="none" stroke={n.kind === "team" ? PURPLE : LILAC} strokeOpacity={0.35} strokeWidth={2} />
-              <path d={path} fill="none" stroke={n.kind === "team" ? PURPLE : PALE} strokeOpacity={0.55} strokeWidth={2} strokeDasharray="6 22">
-                <animate attributeName="stroke-dashoffset" from="56" to="0" dur="1.6s" repeatCount="indefinite" />
-              </path>
-            </g>
-          ))}
+          {nodes.map(({ n, i, path }) => {
+            const off = services && i > active;
+            return (
+              <g key={`r-${n.id}`} style={{ opacity: off ? 0.25 : 1, transition: "opacity 0.4s ease" }}>
+                <path d={path} fill="none" stroke={n.kind === "team" ? PURPLE : LILAC} strokeOpacity={0.35} strokeWidth={2} />
+                <path d={path} fill="none" stroke={n.kind === "team" ? PURPLE : PALE} strokeOpacity={0.55} strokeWidth={2} strokeDasharray="6 22">
+                  <animate attributeName="stroke-dashoffset" from="56" to="0" dur="1.6s" repeatCount="indefinite" />
+                </path>
+              </g>
+            );
+          })}
 
-          <Processor />
+          <Processor ids={{ core: gCore, top: gTop, inner: gInner }} />
 
-          {/* inbound orders */}
-          {INBOUND_BEGINS.map((b) => (
-            <Packet key={`in-${b}`} path={nodes[0].path} begin={b} travel={IN_TRAVEL} color={LILAC} checked={false} mode="in" />
-          ))}
+          {/* inbound orders (the /ai-agents diagram only) */}
+          {!services &&
+            INBOUND_BEGINS.map((b) => (
+              <Packet key={`in-${b}`} path={nodes[0].path} begin={b} travel={IN_TRAVEL} color={LILAC} checked={false} mode="in" />
+            ))}
 
-          {/* outbound: checked orders to systems, tasks to teams */}
+          {/* outbound: checked orders to systems, tasks to teams. On the home page a
+              service's packets only run once that service has lit up. */}
           {nodes
             .filter(({ n }) => n.kind !== "in")
             .map(({ n, i, path }) => (
-              <Packet key={`out-${n.id}`} path={path} begin={outBegin(i)} travel={OUT_TRAVEL} color={n.kind === "team" ? PURPLE : PALE} checked={n.kind === "system"} mode="out" />
+              <g key={`out-${n.id}`} style={services ? { opacity: i <= active ? 1 : 0, transition: "opacity 0.4s ease" } : undefined}>
+                <Packet path={path} begin={outBegin(i)} travel={OUT_TRAVEL} color={n.kind === "team" ? PURPLE : PALE} checked={n.kind === "system"} mode="out" />
+              </g>
             ))}
 
           {nodes.map(({ n, i }) => (
-            <Node key={n.id} n={n} i={i} compact={compact} />
+            <Node
+              key={n.id}
+              n={n}
+              i={i}
+              compact={compact}
+              fs={services ? (compact ? 36 : 20) : undefined}
+              state={services ? (i > active ? "off" : i === active ? "current" : "on") : "on"}
+            />
           ))}
 
           <LeadAgent />
-          <Pill x={AGENT[0]} y={AGENT[1] - (compact ? 80 : 68)} text={compact ? "Lead agent" : "Cytron lead agent"} fontSize={compact ? 30 : 18} />
-          <Pill x={CORE[0]} y={CORE[1] + 121 + 58 + (compact ? 50 : 40)} text="Cytron cloud processor" fontSize={compact ? 30 : 18} />
+          <Pill x={AGENT[0]} y={AGENT[1] - (compact ? 80 : 68)} text={compact ? "Lead agent" : "Cytron lead agent"} fontSize={services ? (compact ? 36 : 20) : compact ? 30 : 18} />
+          <Pill x={CORE[0]} y={CORE[1] + 121 + 58 + (compact ? 50 : 40)} text="Cytron cloud processor" fontSize={services ? (compact ? 36 : 20) : compact ? 30 : 18} />
         </svg>
       </motion.div>
     </div>
