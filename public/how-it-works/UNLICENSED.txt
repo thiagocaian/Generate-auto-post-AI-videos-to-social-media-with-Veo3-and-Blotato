@@ -1,0 +1,6 @@
+UNLICENSED Magnific / Freepik preview stills — preview only.
+
+These images are unlicensed public preview files, used only on this
+preview deployment of /how-it-works. Do not publish to production
+until Thiago has downloaded the licensed free versions from Magnific
+(Freepik) and replaced the files in this folder.
