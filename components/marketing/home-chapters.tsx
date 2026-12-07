@@ -175,6 +175,7 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
         {c.pain}
       </h3>
       <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#D9D4F0] sm:text-lg">{c.line}</p>
+      {c.how && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/90 sm:text-[17px]">{c.how}</p>}
       {c.slug ? (
         <a
           href={serviceHref(c.slug)}
