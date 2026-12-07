@@ -36,10 +36,11 @@ const CAP_W = 380;
 const CAP_GAP = 32;
 
 // Scroll map (0..1 over the tall section).
-const SHRINK_FROM = 0.04;
-const SHRINK_TO = 0.18;
-const SERVICES_FROM = 0.22;
-const SERVICES_TO = 0.9;
+// Track is ~3 viewport heights. Shrink quickly, then give the six services most of the scroll.
+const SHRINK_FROM = 0.02;
+const SHRINK_TO = 0.12;
+const SERVICES_FROM = 0.14;
+const SERVICES_TO = 0.88;
 
 /** -1 = intro/server, 0..5 = that service is current, 6 = all lit (end). */
 function stepAt(p: number) {
@@ -154,7 +155,7 @@ function HeroCopy({ reduced, center, headingId }: { reduced: boolean; center: bo
         </button>
       </motion.form>
       <motion.a
-        href="#walkthrough"
+        href="#service-boxes"
         {...rise(0.18)}
         style={{ pointerEvents: "auto" }}
         className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#E0C6F4] transition-colors hover:text-white"
@@ -276,14 +277,14 @@ function DesktopStage({ progress, reduced, fine }: { progress: MotionValue<numbe
   // Blurred while the headline sits on top (as on /ai-agents), sharp once it is a card.
   const blur = useTransform(progress, k, [reduced ? 0 : 14, 0], { clamp: true });
   const filter = useTransform(blur, (b) => (b > 0.2 ? `blur(${b.toFixed(1)}px)` : "none"));
-  const textOp = useTransform(progress, [0, 0.1, 0.14], [1, 0.15, 0]);
-  const textY = useTransform(progress, [0, 0.14], [0, -16]);
-  const capOp = useTransform(progress, [0.12, 0.2], [0, 1]);
+  const textOp = useTransform(progress, [0, 0.06, 0.10], [1, 0.15, 0]);
+  const textY = useTransform(progress, [0, 0.10], [0, -16]);
+  const capOp = useTransform(progress, [0.08, 0.14], [0, 1]);
   const [textGone, setTextGone] = useState(false);
   const [blurred, setBlurred] = useState(true);
   const [step, setStep] = useState(reduced ? SERVICE_NODE_COUNT : -1);
   useMotionValueEvent(progress, "change", (v) => {
-    setTextGone(v >= 0.14);
+    setTextGone(v >= 0.10);
     setBlurred(v < SHRINK_TO);
     setStep(stepAt(v));
   });
@@ -385,7 +386,7 @@ export default function HomeScrollHero() {
   return (
     <section id="hero" className="relative bg-[#0A0038]">
       {/* Desktop: one tall section, a sticky stage inside it. */}
-      <div ref={deskRef} className="relative hidden lg:block lg:h-[500vh]">
+      <div ref={deskRef} className="relative hidden lg:block lg:h-[300vh]">
         <div className="sticky top-16">
           <DesktopStage progress={deskP} reduced={reduced} fine={fine} />
         </div>
@@ -399,7 +400,7 @@ export default function HomeScrollHero() {
             <HeroCopy reduced={reduced} center={false} headingId="home-title-mobile" />
           </div>
         </div>
-        <div ref={mobRef} className="relative h-[500vh]">
+        <div ref={mobRef} className="relative h-[300vh]">
           <MobileStory progress={mobP} reduced={reduced} fine={fine} />
         </div>
       </div>
