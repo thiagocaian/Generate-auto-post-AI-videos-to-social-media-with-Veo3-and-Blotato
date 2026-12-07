@@ -1,14 +1,15 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
-import { Eye, Lock, MessageSquare, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
-import { Accent, Eyebrow, Heading } from "@/components/site";
+import { ChevronRight, Eye, Lock, MessageSquare, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import { Accent, BTN_SECONDARY, Eyebrow, Heading } from "@/components/site";
 import ScrollSteps, { type ScrollStep } from "@/components/marketing/scroll-steps";
 import { BuildFlow, ProcessMap, RulesCard, RunStatus } from "@/components/marketing/ui-fragments-more";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
 import { LiquidGlass } from "@/components/marketing/glass";
+import ServicePhoto from "@/components/marketing/service-photo";
+import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
 
 const STEPS: ScrollStep[] = [
   {
@@ -73,67 +74,6 @@ const PRINCIPLES = [
   { icon: Sparkles, t: "You own it", d: "Your workflows, your data, your accounts. No black box and no lock-in." },
 ];
 
-/*
- * UNLICENSED Magnific / Freepik preview stills, for this preview deployment only.
- * Do not publish to production until Thiago has downloaded the licensed free
- * versions from Magnific (Freepik) and replaced the files in public/how-it-works/.
- */
-const SERVICES = [
-  {
-    slug: "office",
-    title: "Office / admin",
-    copy: "Missed calls and messages, bookings, reminders, invoices and lead capture — the repetitive office work, with anything unusual held for a person.",
-    alt: "Two people reviewing documents together at an office desk",
-  },
-  {
-    slug: "trade",
-    title: "Trade",
-    copy: "The office work behind a trade business: missed calls, bookings, follow-up and invoices, connected to the tools you already use.",
-    alt: "Two people at a warehouse desk, one on the phone, looking over a laptop",
-  },
-  {
-    slug: "wholesale",
-    title: "Wholesale",
-    copy: "Repeat admin around stock, orders and invoices, so the team isn't re-typing the same details.",
-    alt: "A person taking a carton from a rack in a wholesale warehouse",
-  },
-  {
-    slug: "ecommerce",
-    title: "E-commerce",
-    copy: "Order admin, invoices and dispatch paperwork, with unusual cases held for a person.",
-    alt: "Two people in a packing area discussing a tablet next to cartons",
-  },
-  {
-    slug: "warehouse",
-    title: "Warehouse / fulfilment",
-    copy: "Stock checks, order paperwork and dispatch admin, running in the background on our servers.",
-    alt: "A warehouse worker scanning a carton, with a colleague checking stock",
-  },
-  {
-    slug: "ndis",
-    title: "NDIS",
-    copy: "For NDIS providers, Cytron automation can take care of repetitive admin such as bookings, rostering reminders and invoices. Anything unusual is held for a person.",
-    alt: "A support worker sitting with a person at a kitchen table",
-  },
-] as const;
-
-function ServicePhoto({ slug, alt }: { slug: string; alt: string }) {
-  // Photos stay in document flow at opacity 1. No whileInView fade, so they
-  // are visible on first paint without depending on an IntersectionObserver.
-  // Companion AVIF files live next to the WebP sources in public/how-it-works/.
-  return (
-    <Image
-      src={`/how-it-works/${slug}.webp`}
-      alt={alt}
-      width={626}
-      height={417}
-      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-      className="block h-auto w-full object-cover"
-      loading="lazy"
-    />
-  );
-}
-
 export default function HowPage() {
   const reduced = useReducedMotionSafe();
   return (
@@ -193,12 +133,17 @@ export default function HowPage() {
             Cytron automation handles the repetitive admin — enquiries, bookings, invoices and the like — for the kinds of operations below.
           </p>
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
-              <li key={s.slug} className="overflow-hidden rounded-[22px] border border-[#e7e6f0] bg-white">
+            {SERVICE_DETAILS.map((s) => (
+              <li key={s.slug} className="flex flex-col overflow-hidden rounded-[22px] border border-[#e7e6f0] bg-white">
+                {/* UNLICENSED Magnific / Freepik preview stills: see components/marketing/service-photo.tsx */}
                 <ServicePhoto slug={s.slug} alt={s.alt} />
-                <div className="px-5 pb-6 pt-5">
+                <div className="flex flex-1 flex-col px-5 pb-6 pt-5">
                   <h3 className="text-lg font-semibold text-[#0f1222]"><span className="whitespace-nowrap">{s.title}</span></h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#4b5067]">{s.copy}</p>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#4b5067]">{s.cardCopy}</p>
+                  <a href={serviceHref(s.slug)} aria-label={`See how Cytron automation works for ${s.title}`} className={`${BTN_SECONDARY} mt-5 self-start`}>
+                    See how it works
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </a>
                 </div>
               </li>
             ))}
