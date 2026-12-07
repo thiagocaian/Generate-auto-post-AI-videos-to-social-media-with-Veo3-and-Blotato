@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
@@ -71,6 +71,8 @@ export function SiteNav() {
   const active = headerActiveHref(pathname);
   const [open, setOpen] = useState(false);
   const [showBar, setShowBar] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const [menuTop, setMenuTop] = useState(64);
   const reduced = useReducedMotionSafe();
   const ease = { duration: reduced ? 0 : 0.2, ease: "easeOut" as const };
   const onContact = pathname === "/contact";
@@ -93,6 +95,12 @@ export function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
+  // The announcement bar sits above the header at the top of the page, so place
+  // the menu panel just under the header's real bottom edge, not at a fixed 64px.
+  useEffect(() => {
+    if (open && headerRef.current) setMenuTop(Math.max(0, Math.round(headerRef.current.getBoundingClientRect().bottom)));
+  }, [open]);
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -110,7 +118,7 @@ export function SiteNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#e7e6f0] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-[#e7e6f0] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <a href="/" className="flex items-center gap-2.5" aria-label="Cytron home">
             <CytronLogo />
@@ -172,7 +180,8 @@ export function SiteNav() {
             <button type="button" className="absolute inset-0 bg-slate-900/30" aria-label="Close menu" onClick={() => setOpen(false)} />
             <motion.nav
               aria-label="Mobile"
-              className="absolute inset-x-0 top-16 border-b border-[#e7e6f0] bg-white p-4 shadow-sm"
+              style={{ top: menuTop }}
+              className="absolute inset-x-0 border-b border-[#e7e6f0] bg-white p-4 shadow-sm"
               initial={reduced ? false : { opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -8 }}
