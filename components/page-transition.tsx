@@ -18,6 +18,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, type Variants } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { isSiteRoute, SITE_ROUTES } from "@/lib/site-routes";
+import { scrollToId } from "@/lib/scroll-to-id";
 
 type Phase = "idle" | "exit";
 type Ctx = { phase: Phase; origin: string; navigate: (href: string) => void; onExitDone: () => void };
@@ -141,7 +142,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     const hash = window.location.hash.slice(1);
     if (animateIn && hash) {
       const el = document.getElementById(decodeURIComponent(hash));
-      if (el) window.setTimeout(() => el.scrollIntoView({ behavior: "auto", block: "start" }), 30);
+      if (el) window.setTimeout(() => scrollToId(decodeURIComponent(hash)), 30);
     }
   }, [animateIn]);
 
@@ -162,7 +163,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           const hash = window.location.hash.slice(1);
           if (hash) {
             const el = document.getElementById(decodeURIComponent(hash));
-            if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "auto", block: "start" }));
+            if (el) requestAnimationFrame(() => scrollToId(decodeURIComponent(hash)));
           }
         }
       }}

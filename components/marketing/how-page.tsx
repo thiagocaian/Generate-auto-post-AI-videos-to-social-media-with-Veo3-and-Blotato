@@ -7,6 +7,7 @@ import { Accent, Eyebrow, Heading } from "@/components/site";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
 import { LiquidGlass } from "@/components/marketing/glass";
 import ServiceCardGrid from "@/components/marketing/service-card";
+import { scrollToId } from "@/lib/scroll-to-id";
 
 const RUNS_ON_OUR_SERVERS = [
   { t: "Separate for each company", d: "Each client runs in an isolated environment on our own servers, apart from every other company." },
@@ -36,7 +37,7 @@ export default function HowPage() {
   useEffect(() => {
     const go = () => {
       if (window.location.hash !== "#services") return;
-      document.getElementById("services")?.scrollIntoView({ behavior: "auto", block: "start" });
+      scrollToId("services");
     };
     go();
     const t1 = window.setTimeout(go, 50);
