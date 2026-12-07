@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Briefcase, CalendarCheck, Check, ClipboardList, CreditCard, Eye, MessageSquare, Package, PhoneMissed, ShieldCheck, Truck, UserPlus } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
-import MarketingHero from "@/components/marketing/marketing-hero";
+import HomeScrollHero from "@/components/marketing/home-scroll-hero";
 import WeekMetrics from "@/components/marketing/week-metrics";
 import Walkthrough from "@/components/marketing/walkthrough";
 import BackofficeFlows from "@/components/marketing/backoffice-flows";
@@ -72,7 +72,20 @@ export default function Home() {
   return (
     <div className="text-[#0f1222]">
       <LegacyHashRedirect />
-      <MarketingHero />
+      <HomeScrollHero />
+
+      {/* Who it's for: one card per kind of business, each linking to its own page */}
+      <section id="service-boxes" className="scroll-mt-28 bg-[#F6F4FA] py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Eyebrow>Who it&apos;s for</Eyebrow>
+              <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
+            </div>
+          </div>
+          <div className="mt-10"><ServiceCardGrid /></div>
+        </div>
+      </section>
       <WeekMetrics />
 
       <section className="border-b border-[#e7e6f0] bg-white py-6">
@@ -148,19 +161,6 @@ export default function Home() {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      {/* Who it's for: one card per kind of business, each linking to its own page */}
-      <section id="who-its-for" className="bg-[#F6F4FA] py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow>Who it&apos;s for</Eyebrow>
-              <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
-            </div>
-          </div>
-          <div className="mt-10"><ServiceCardGrid /></div>
         </div>
       </section>
 

@@ -255,6 +255,7 @@ export default function HeroArchitecture({
   className = "",
   variant = "agents",
   active = SERVICE_NODE_COUNT,
+  paused = false,
 }: {
   reduced: boolean;
   fine: boolean;
@@ -264,6 +265,8 @@ export default function HeroArchitecture({
   variant?: "agents" | "services";
   /** services only: index of the current service (-1 none yet, SERVICE_NODE_COUNT all lit). */
   active?: number;
+  /** Hold the SMIL animation (for example while the stage is blurred under a headline). */
+  paused?: boolean;
 }) {
   const uid = useId().replace(/:/g, "");
   const gCore = `arch-core-glow-${uid}`;
@@ -285,11 +288,18 @@ export default function HeroArchitecture({
       } catch {}
       return;
     }
+    if (paused) {
+      svg.pauseAnimations();
+      try {
+        svg.setCurrentTime(3.05);
+      } catch {}
+      return;
+    }
     svg.unpauseAnimations();
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()), { threshold: 0 });
     io.observe(wrap);
     return () => io.disconnect();
-  }, [reduced]);
+  }, [reduced, paused]);
 
   // Gentle mouse tilt of the whole stage (fine pointer only).
   const px = useMotionValue(0);
