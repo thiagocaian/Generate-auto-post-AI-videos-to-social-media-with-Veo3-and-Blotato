@@ -1,3 +1,5 @@
+import { SERVICE_PATHS } from "@/lib/how-it-works-services";
+
 // Public marketing routes. Shared by the nav, the page transitions, the
 // background switch and the auth middleware so they never drift apart.
 
@@ -12,7 +14,7 @@ export const NAV_LINKS = [
 export const INDUSTRY_SLUGS = [] as const;
 
 /** Site pages that are public but not (yet) in the main nav. */
-export const EXTRA_SITE_PAGES = ["/ai-agents"] as const;
+export const EXTRA_SITE_PAGES = ["/ai-agents", ...SERVICE_PATHS] as const;
 
 /** Pages rendered inside app/(site): they share the header, footer and 3D transition. */
 export const SITE_ROUTES: string[] = ["/", ...NAV_LINKS.map((l) => l.href), ...INDUSTRY_SLUGS.map((s) => `/${s}`), ...EXTRA_SITE_PAGES];
