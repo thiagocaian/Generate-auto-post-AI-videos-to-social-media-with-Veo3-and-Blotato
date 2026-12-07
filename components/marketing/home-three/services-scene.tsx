@@ -1,17 +1,25 @@
 "use client";
 
 /*
- * Home hero — real-time 3D version of the services diagram (comparison
- * variant). One Cytron cloud processor chip in the centre, six service
- * tiles around it, animated data flowing chip → service. The lit service
- * pulses and the camera eases a little toward it; the mouse adds a gentle
- * parallax. Loaded lazily (next/dynamic, ssr:false) by ServicesStage3D,
- * which keeps the SVG diagram as the fallback.
+ * Home scroll story — real-time 3D services scene (comparison variant).
+ * One Cytron cloud processor chip in the centre and six glass service
+ * tiles around it. The camera travels a CatmullRom path, one stop per
+ * chapter, driven by the scrub-smoothed scroll progress and eased toward
+ * it every frame. Only the lit service's line carries data.
  *
- * No strong glow: no bloom/post-processing, emissive is kept low.
+ * Cost control:
+ *  - glass: MeshTransmissionMaterial fed by ONE shared 256 px buffer
+ *    (rendered once per frame for all six tiles), 4 samples;
+ *  - ContactShadows rendered once (frames=1);
+ *  - lines in one LineSegments and data particles in one Points — two
+ *    draw calls for all flows;
+ *  - AdaptiveDpr: resolution drops while the camera is moving;
+ *  - tier 1 (phones): opaque env-reflective tiles, no MSAA, fewer
+ *    particles, no bloom.
+ * No strong glow: emissive stays low; bloom (desktop only) is subtle.
  */
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { Suspense, lazy, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei/web/Html.js";
@@ -19,7 +27,13 @@ import { RoundedBox } from "@react-three/drei/core/RoundedBox.js";
 import { Environment } from "@react-three/drei/core/Environment.js";
 import { Lightformer } from "@react-three/drei/core/Lightformer.js";
 import { PerformanceMonitor } from "@react-three/drei/core/PerformanceMonitor.js";
+import { AdaptiveDpr } from "@react-three/drei/core/AdaptiveDpr.js";
+import { ContactShadows } from "@react-three/drei/core/ContactShadows.js";
+import { MeshTransmissionMaterial } from "@react-three/drei/core/MeshTransmissionMaterial.js";
+import { useFBO } from "@react-three/drei/core/Fbo.js";
 import { Boxes, Briefcase, HeartHandshake, Store, Truck, Wrench, type LucideIcon } from "lucide-react";
+
+const SceneEffects = lazy(() => import("./scene-effects"));
 
 const VIOLET = "#6d3ae0";
 const PURPLE = "#A444BC";
@@ -39,8 +53,7 @@ const SERVICES: Service[] = [
 ];
 export const SCENE_SERVICE_COUNT = SERVICES.length;
 
-const CAM_BASE = new THREE.Vector3(0, 7.3, 8.5);
-const PACKETS_PER_LINE = 3;
+type Tier = 1 | 2;
 
 /** Label texture for the chip's top plate (system font, no network). */
 function useChipTexture() {
@@ -146,75 +159,146 @@ function Chip({ activeRef }: { activeRef: React.MutableRefObject<number> }) {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Flows: lines (one LineSegments) + data particles (one Points).      */
+/* ------------------------------------------------------------------ */
+
 function curveFor(at: [number, number]) {
-  const end = new THREE.Vector3(at[0], 0.16, at[1]);
+  const end = new THREE.Vector3(at[0], 0.2, at[1]);
   const dir = end.clone().setY(0).normalize();
-  const start = dir.clone().multiplyScalar(1.35).setY(0.2);
+  const start = dir.clone().multiplyScalar(1.35).setY(0.24);
   const mid = start.clone().lerp(end, 0.5).setY(0.85);
   return new THREE.QuadraticBezierCurve3(start, mid, end);
 }
 
-/** Flow lines (plain THREE.Line, cheap) + travelling packets (one instanced mesh). */
-function Flows({ activeRef }: { activeRef: React.MutableRefObject<number> }) {
-  const curves = useMemo(() => SERVICES.map((s) => curveFor(s.at)), []);
-  const lines = useMemo(
-    () =>
-      curves.map((c) => {
-        const geo = new THREE.BufferGeometry().setFromPoints(c.getPoints(48));
-        const mat = new THREE.LineBasicMaterial({ color: LILAC, transparent: true, opacity: 0.22 });
-        return new THREE.Line(geo, mat);
-      }),
-    [curves],
-  );
-  const packets = useRef<THREE.InstancedMesh>(null);
-  const tmp = useMemo(() => new THREE.Object3D(), []);
-  const color = useMemo(() => new THREE.Color(), []);
-  const levels = useRef(SERVICES.map(() => 0.3));
+function useDotTexture() {
+  return useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const g = c.getContext("2d")!;
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "rgba(255,255,255,1)");
+    r.addColorStop(0.35, "rgba(255,255,255,0.75)");
+    r.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = r;
+    g.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+}
 
-  useEffect(() => () => lines.forEach((l) => { l.geometry.dispose(); (l.material as THREE.Material).dispose(); }), [lines]);
+const LINE_SEGS = 40;
+
+function Flows({ activeRef, perLine }: { activeRef: React.MutableRefObject<number>; perLine: number }) {
+  const curves = useMemo(() => SERVICES.map((s) => curveFor(s.at)), []);
+  const dot = useDotTexture();
+  const levels = useRef(SERVICES.map(() => 0));
+  const seeds = useMemo(() => Array.from({ length: SERVICES.length * perLine }, (_, i) => ((i * 0.618034) % 1) * 0.9), [perLine]);
+
+  const lineGeo = useMemo(() => {
+    const pos: number[] = [];
+    curves.forEach((c) => {
+      const pts = c.getPoints(LINE_SEGS);
+      for (let k = 0; k < LINE_SEGS; k++) pos.push(pts[k].x, pts[k].y, pts[k].z, pts[k + 1].x, pts[k + 1].y, pts[k + 1].z);
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(pos.length), 3));
+    return g;
+  }, [curves]);
+
+  const pointGeo = useMemo(() => {
+    const n = SERVICES.length * perLine;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
+    return g;
+  }, [perLine]);
+
+  useEffect(() => () => { lineGeo.dispose(); pointGeo.dispose(); dot.dispose(); }, [lineGeo, pointGeo, dot]);
+
+  const lilac = useMemo(() => new THREE.Color(LILAC), []);
+  const pale = useMemo(() => new THREE.Color(PALE), []);
+  const tmp = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
     const a = activeRef.current;
-    const m = packets.current;
+    const lc = lineGeo.getAttribute("color") as THREE.BufferAttribute;
+    const pp = pointGeo.getAttribute("position") as THREE.BufferAttribute;
+    const pc = pointGeo.getAttribute("color") as THREE.BufferAttribute;
     curves.forEach((c, i) => {
-      const on = a >= SCENE_SERVICE_COUNT || a === i;
-      const done = a > i;
-      const target = on ? 1 : done ? 0.45 : 0.18;
-      levels.current[i] = THREE.MathUtils.damp(levels.current[i], target, 5, dt);
+      // Only the current service's line is lit; all of them softly at the close.
+      const target = a === i ? 1 : a >= SCENE_SERVICE_COUNT ? 0.5 : 0;
+      levels.current[i] = THREE.MathUtils.damp(levels.current[i], target, 4, dt);
       const lv = levels.current[i];
-      (lines[i].material as THREE.LineBasicMaterial).opacity = 0.12 + lv * 0.6;
-      if (!m) return;
-      const speed = 0.18 + lv * 0.32;
-      for (let k = 0; k < PACKETS_PER_LINE; k++) {
-        const u = (t * speed + k / PACKETS_PER_LINE + i * 0.13) % 1;
-        c.getPointAt(u, tmp.position);
-        const s = 0.035 + lv * 0.045;
-        tmp.scale.setScalar(s * (0.6 + Math.sin(u * Math.PI) * 0.6));
-        tmp.updateMatrix();
-        const idx = i * PACKETS_PER_LINE + k;
-        m.setMatrixAt(idx, tmp.matrix);
-        color.set(PALE).multiplyScalar(0.35 + lv * 0.65);
-        m.setColorAt(idx, color);
+      const li = 0.1 + lv * 0.75;
+      for (let k = 0; k < LINE_SEGS * 2; k++) {
+        const idx = i * LINE_SEGS * 2 + k;
+        lc.setXYZ(idx, lilac.r * li, lilac.g * li, lilac.b * li);
+      }
+      const speed = 0.16 + lv * 0.22;
+      for (let k = 0; k < perLine; k++) {
+        const idx = i * perLine + k;
+        const u = (t * speed + k / perLine + seeds[idx] * 0.08) % 1;
+        c.getPointAt(u, tmp);
+        pp.setXYZ(idx, tmp.x, tmp.y, tmp.z);
+        // Fade in/out at the ends of the line; invisible when the line is off.
+        const f = lv * Math.sin(u * Math.PI) * (0.55 + seeds[idx] * 0.5);
+        pc.setXYZ(idx, pale.r * f, pale.g * f, pale.b * f);
       }
     });
-    if (m) {
-      m.instanceMatrix.needsUpdate = true;
-      if (m.instanceColor) m.instanceColor.needsUpdate = true;
-    }
+    lc.needsUpdate = true;
+    pp.needsUpdate = true;
+    pc.needsUpdate = true;
   });
 
   return (
     <group>
-      {lines.map((l, i) => (
-        <primitive key={i} object={l} />
-      ))}
-      <instancedMesh ref={packets} args={[undefined, undefined, SERVICES.length * PACKETS_PER_LINE]}>
-        <sphereGeometry args={[1, 12, 12]} />
-        <meshBasicMaterial toneMapped={false} />
-      </instancedMesh>
+      <lineSegments geometry={lineGeo}>
+        <lineBasicMaterial vertexColors transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      </lineSegments>
+      <points geometry={pointGeo} frustumCulled={false}>
+        <pointsMaterial
+          map={dot}
+          size={perLine > 20 ? 0.12 : 0.15}
+          sizeAttenuation
+          vertexColors
+          transparent
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </points>
     </group>
   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Glass: one shared low-res buffer for all six transmission tiles.    */
+/* ------------------------------------------------------------------ */
+
+type GlassRegistry = React.MutableRefObject<Set<THREE.Object3D>>;
+
+function useGlassBuffer(enabled: boolean, registry: GlassRegistry, toneRef: React.MutableRefObject<THREE.Color>) {
+  const fbo = useFBO(256, 256, { samples: 0 });
+  useFrame((state) => {
+    if (!enabled) return;
+    const { gl, scene, camera } = state;
+    const oldBg = scene.background;
+    const oldTone = gl.toneMapping;
+    registry.current.forEach((o) => (o.visible = false));
+    scene.background = toneRef.current;
+    gl.toneMapping = THREE.NoToneMapping;
+    gl.setRenderTarget(fbo);
+    gl.render(scene, camera);
+    gl.setRenderTarget(null);
+    gl.toneMapping = oldTone;
+    scene.background = oldBg;
+    registry.current.forEach((o) => (o.visible = true));
+  });
+  return fbo.texture;
 }
 
 function ServiceTile({
@@ -222,18 +306,26 @@ function ServiceTile({
   i,
   activeRef,
   active,
-  compactLabels,
+  narrow,
+  tier,
+  buffer,
+  registry,
   onSelect,
 }: {
   s: Service;
   i: number;
   activeRef: React.MutableRefObject<number>;
   active: number;
-  compactLabels: boolean;
+  narrow: boolean;
+  tier: Tier;
+  buffer: THREE.Texture;
+  registry: GlassRegistry;
   onSelect?: (i: number) => void;
 }) {
   const group = useRef<THREE.Group>(null);
-  const top = useRef<THREE.MeshPhysicalMaterial>(null);
+  const glassMesh = useRef<THREE.Mesh>(null);
+  const core = useRef<THREE.MeshStandardMaterial>(null);
+  const shell = useRef<THREE.MeshPhysicalMaterial>(null);
   const ring = useRef<THREE.Mesh>(null);
   const ringMat = useRef<THREE.MeshBasicMaterial>(null);
   const lift = useRef(0);
@@ -242,48 +334,82 @@ function ServiceTile({
   const isOn = active === i || active >= SCENE_SERVICE_COUNT;
   const isCurrent = active === i;
 
+  useEffect(() => {
+    const m = glassMesh.current;
+    if (!m || tier !== 2) return;
+    const reg = registry.current;
+    reg.add(m);
+    return () => void reg.delete(m);
+  }, [tier, registry]);
+
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
     const a = activeRef.current;
     const cur = a === i;
     const on = cur || a >= SCENE_SERVICE_COUNT;
-    lift.current = THREE.MathUtils.damp(lift.current, cur ? 0.22 : on ? 0.08 : 0, 5, dt);
-    glow.current = THREE.MathUtils.damp(glow.current, cur ? 1 : on ? 0.55 : a > i ? 0.2 : 0, 5, dt);
+    lift.current = THREE.MathUtils.damp(lift.current, cur ? 0.24 : on ? 0.08 : 0, 4, dt);
+    glow.current = THREE.MathUtils.damp(glow.current, cur ? 1 : on ? 0.5 : 0, 4, dt);
     if (group.current) {
-      group.current.position.y = lift.current + (cur ? Math.sin(t * 3) * 0.025 : 0);
-      const sc = 1 + (cur ? 0.04 + Math.sin(t * 3) * 0.025 : 0);
-      group.current.scale.setScalar(sc);
+      group.current.position.y = lift.current + (cur ? Math.sin(t * 1.6) * 0.02 : 0);
+      group.current.rotation.y = cur ? Math.sin(t * 0.5) * 0.06 : THREE.MathUtils.damp(group.current.rotation.y, 0, 3, dt);
     }
-    if (top.current) top.current.emissiveIntensity = 0.04 + glow.current * 0.2;
+    if (core.current) core.current.emissiveIntensity = 0.08 + glow.current * 0.45;
+    if (shell.current) shell.current.emissiveIntensity = 0.03 + glow.current * 0.22;
     if (ring.current && ringMat.current) {
-      const p = (t * 0.6) % 1;
-      ring.current.scale.setScalar(1 + p * 0.9);
-      ringMat.current.opacity = cur ? (1 - p) * 0.45 : 0;
+      const p = (t * 0.5) % 1;
+      ring.current.scale.setScalar(1 + p * 0.8);
+      ringMat.current.opacity = cur ? (1 - p) * 0.35 : 0;
     }
   });
 
-  const label = compactLabels && s.short ? s.short : s.label;
-  const showLabel = !compactLabels || isCurrent;
+  const label = narrow && s.short ? s.short : s.label;
+  const showLabel = !narrow || isCurrent;
 
   return (
     <group position={[s.at[0], 0, s.at[1]]}>
       <group ref={group}>
-        <RoundedBox args={[1.25, 0.26, 1.25]} radius={0.08} smoothness={3} position={[0, 0.13, 0]}>
-          <meshPhysicalMaterial
-            ref={top}
-            color="#20126a"
-            emissive={PURPLE}
-            emissiveIntensity={0.05}
-            metalness={0.55}
-            roughness={0.3}
-            clearcoat={0.8}
-            clearcoatRoughness={0.2}
-          />
+        {/* Inner core: what the glass refracts, and what lights up. */}
+        <RoundedBox args={[0.92, 0.12, 0.92]} radius={0.04} smoothness={2} position={[0, 0.16, 0]}>
+          <meshStandardMaterial ref={core} color="#2b157a" emissive={PURPLE} emissiveIntensity={0.1} roughness={0.4} metalness={0.3} />
         </RoundedBox>
-        <mesh position={[0, 0.268, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.36, 0.4, 48]} />
-          <meshBasicMaterial color={LILAC} transparent opacity={0.55} toneMapped={false} />
+        <mesh position={[0, 0.225, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.24, 0.28, 40]} />
+          <meshBasicMaterial color={LILAC} transparent opacity={0.6} toneMapped={false} />
         </mesh>
+        {/* Shell: glass on desktop, opaque env-reflective on phones. */}
+        <RoundedBox ref={glassMesh} args={[1.3, 0.36, 1.3]} radius={0.1} smoothness={tier === 2 ? 4 : 2} position={[0, 0.18, 0]}>
+          {tier === 2 ? (
+            <MeshTransmissionMaterial
+              buffer={buffer}
+              resolution={32}
+              samples={4}
+              transmission={1}
+              thickness={0.45}
+              roughness={0.1}
+              ior={1.32}
+              chromaticAberration={0.02}
+              anisotropicBlur={0.08}
+              distortion={0}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+              color="#efe6ff"
+              attenuationColor="#c7b2ff"
+              attenuationDistance={1.6}
+            />
+          ) : (
+            <meshPhysicalMaterial
+              ref={shell}
+              color="#24126e"
+              emissive={PURPLE}
+              emissiveIntensity={0.05}
+              metalness={0.55}
+              roughness={0.2}
+              clearcoat={1}
+              clearcoatRoughness={0.12}
+              envMapIntensity={1.3}
+            />
+          )}
+        </RoundedBox>
         <Html position={[0, 0.95, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: onSelect ? "auto" : "none" }}>
           <button
             type="button"
@@ -296,20 +422,20 @@ function ServiceTile({
             <span
               className="grid place-items-center rounded-full border transition-colors duration-300"
               style={{
-                width: compactLabels ? 30 : 42,
-                height: compactLabels ? 30 : 42,
-                background: isOn ? "rgba(43,21,122,0.92)" : "rgba(20,10,74,0.85)",
-                borderColor: isOn ? PALE : "rgba(228,176,234,0.45)",
+                width: narrow ? 30 : 40,
+                height: narrow ? 30 : 40,
+                background: isOn ? "rgba(43,21,122,0.92)" : "rgba(20,10,74,0.8)",
+                borderColor: isOn ? PALE : "rgba(228,176,234,0.4)",
               }}
             >
-              <Icon size={compactLabels ? 15 : 20} color={isOn ? PALE : LILAC} strokeWidth={1.8} />
+              <Icon size={narrow ? 15 : 19} color={isOn ? PALE : LILAC} strokeWidth={1.8} />
             </span>
             {showLabel && (
               <span
                 className="whitespace-nowrap rounded-full border px-2.5 py-0.5 font-medium transition-colors duration-300"
                 style={{
-                  fontSize: compactLabels ? 10 : 12.5,
-                  background: "rgba(20,10,74,0.88)",
+                  fontSize: narrow ? 10.5 : 12.5,
+                  background: "rgba(20,10,74,0.86)",
                   color: isOn ? "#ffffff" : "#D9D4F0",
                   borderColor: isOn ? "rgba(249,214,249,0.5)" : "rgba(255,255,255,0.14)",
                 }}
@@ -321,15 +447,83 @@ function ServiceTile({
         </Html>
       </group>
       <mesh ref={ring} position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.78, 0.82, 64]} />
+        <ringGeometry args={[0.8, 0.84, 64]} />
         <meshBasicMaterial ref={ringMat} color={LILAC} transparent opacity={0} toneMapped={false} depthWrite={false} />
       </mesh>
     </group>
   );
 }
 
-/** Low-end guard: if the first ~3 s of frames average under 24 fps, hand back to the SVG. */
-function FpsGuard({ onFail, enabled }: { onFail?: () => void; enabled: boolean }) {
+/* ------------------------------------------------------------------ */
+/* Camera: CatmullRom path, one stop per chapter.                      */
+/* ------------------------------------------------------------------ */
+
+const CHAPTER_COUNT = SERVICES.length + 2; // intro + six + close
+
+function buildPaths(narrow: boolean) {
+  const pos: THREE.Vector3[] = [new THREE.Vector3(0, 9.4, 10.6)];
+  const look: THREE.Vector3[] = [new THREE.Vector3(0, 0, -0.2)];
+  SERVICES.forEach(({ at: [x, z] }) => {
+    pos.push(new THREE.Vector3(x * 0.85, 4.3, z * 0.6 + 6.1));
+    look.push(new THREE.Vector3(x * 0.8, 0.25, z * 0.75));
+  });
+  pos.push(new THREE.Vector3(0, 8.4, 9.8));
+  look.push(new THREE.Vector3(0, 0, -0.2));
+  if (narrow) {
+    look.forEach((l) => (l.x *= 0.75));
+    pos.forEach((p, i) => p.sub(look[i]).multiplyScalar(1.55).add(look[i]));
+  }
+  return [new THREE.CatmullRomCurve3(pos, false, "centripetal"), new THREE.CatmullRomCurve3(look, false, "centripetal")] as const;
+}
+
+function CameraRig({
+  progress,
+  pointer,
+  narrow,
+}: {
+  progress: React.MutableRefObject<number>;
+  pointer: React.MutableRefObject<[number, number]>;
+  narrow: boolean;
+}) {
+  const { camera, size } = useThree();
+  const [posPath, lookPath] = useMemo(() => buildPaths(narrow), [narrow]);
+  const t = useRef(progress.current);
+  const p = useMemo(() => new THREE.Vector3(), []);
+  const l = useMemo(() => new THREE.Vector3(), []);
+  const look = useRef(new THREE.Vector3(0, 0, -0.2));
+
+  // Frame the scene beside the text: right of the copy on desktop, above it on phones.
+  useEffect(() => {
+    const cam = camera as THREE.PerspectiveCamera;
+    const w = size.width;
+    const h = size.height;
+    cam.fov = narrow ? 44 : 34;
+    if (narrow) cam.setViewOffset(w, h, 0, h * 0.24, w, h);
+    else cam.setViewOffset(w, h, -w * 0.19, 0, w, h);
+    cam.updateProjectionMatrix();
+  }, [camera, size, narrow]);
+
+  useFrame((state, dt) => {
+    const target = THREE.MathUtils.clamp(progress.current, 0, 1);
+    const prev = t.current;
+    t.current = THREE.MathUtils.damp(t.current, target, 5, dt);
+    if (Math.abs(t.current - prev) > 0.0008) state.performance.regress(); // AdaptiveDpr: lower res while moving
+    posPath.getPoint(t.current, p);
+    lookPath.getPoint(t.current, l);
+    const [px, py] = pointer.current;
+    p.x += px * 0.35;
+    p.y -= py * 0.2;
+    look.current.lerp(l, 1 - Math.exp(-8 * dt));
+    camera.position.copy(p);
+    camera.lookAt(look.current);
+  });
+  return null;
+}
+
+/* ------------------------------------------------------------------ */
+
+/** Low-end guard: if ~3 s of frames average under 24 fps, step down (re-armed per tier). */
+function FpsGuard({ onLow, enabled }: { onLow?: () => void; enabled: boolean }) {
   const acc = useRef({ t: 0, n: 0, done: false, skip: 20 });
   useFrame((_, dt) => {
     const a = acc.current;
@@ -342,148 +536,137 @@ function FpsGuard({ onFail, enabled }: { onFail?: () => void; enabled: boolean }
     a.n++;
     if (a.t >= 3) {
       a.done = true;
-      if (a.n / a.t < 24) onFail?.();
+      if (a.n / a.t < 24) onLow?.();
     }
-  });
-  return null;
-}
-
-/** Camera eases a little toward the lit service, plus mouse parallax. */
-function CameraRig({ activeRef, pointer }: { activeRef: React.MutableRefObject<number>; pointer: React.MutableRefObject<[number, number]> }) {
-  const { camera, size } = useThree();
-  const look = useMemo(() => new THREE.Vector3(0, 0, -0.3), []);
-  const want = useMemo(() => new THREE.Vector3(), []);
-  const wantLook = useMemo(() => new THREE.Vector3(), []);
-  const narrow = size.width < 640;
-  useFrame((_, dt) => {
-    const a = activeRef.current;
-    const s = a >= 0 && a < SCENE_SERVICE_COUNT ? SERVICES[a] : null;
-    const fx = s ? s.at[0] : 0;
-    const fz = s ? s.at[1] : 0;
-    const [px, py] = pointer.current;
-    const base = narrow ? 1.08 : 1;
-    want.set(CAM_BASE.x * base + fx * 0.16 * (narrow ? 0.5 : 1) + px * 0.55, CAM_BASE.y * base - py * 0.35, CAM_BASE.z * base + fz * 0.14);
-    const k = narrow ? 0.5 : 1;
-    wantLook.set(fx * 0.12 * k, 0, -0.3 + fz * 0.1 * k);
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, want.x, 2.2, dt);
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, want.y, 2.2, dt);
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, want.z, 2.2, dt);
-    look.x = THREE.MathUtils.damp(look.x, wantLook.x, 2.2, dt);
-    look.z = THREE.MathUtils.damp(look.z, wantLook.z, 2.2, dt);
-    camera.lookAt(look);
   });
   return null;
 }
 
 function Floor() {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
-      <circleGeometry args={[6.5, 64]} />
-      <meshStandardMaterial color="#120848" metalness={0.2} roughness={0.9} transparent opacity={0.55} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
+      <circleGeometry args={[7, 64]} />
+      <meshStandardMaterial color="#120848" metalness={0.2} roughness={0.9} transparent opacity={0.5} />
     </mesh>
   );
 }
 
 function Grid() {
   const g = useMemo(() => {
-    const grid = new THREE.GridHelper(14, 28, "#3a2a8a", "#2a1c70");
+    const grid = new THREE.GridHelper(16, 32, "#3a2a8a", "#2a1c70");
     const mats = Array.isArray(grid.material) ? grid.material : [grid.material];
     mats.forEach((m) => {
       m.transparent = true;
-      m.opacity = 0.22;
+      m.opacity = 0.18;
       m.depthWrite = false;
     });
     return grid;
   }, []);
-  return <primitive object={g} position={[0, 0, 0]} />;
+  return <primitive object={g} />;
 }
 
 function Scene({
   active,
-  compactLabels,
+  tone,
+  progress,
+  narrow,
+  tier,
   onSelect,
   pointer,
 }: {
   active: number;
-  compactLabels: boolean;
+  tone: string;
+  progress: React.MutableRefObject<number>;
+  narrow: boolean;
+  tier: Tier;
   onSelect?: (i: number) => void;
   pointer: React.MutableRefObject<[number, number]>;
 }) {
   const activeRef = useRef(active);
   activeRef.current = active;
+  const toneRef = useRef(new THREE.Color(tone));
+  const toneTarget = useMemo(() => new THREE.Color(tone), [tone]);
+  useFrame((_, dt) => toneRef.current.lerp(toneTarget, 1 - Math.exp(-3 * dt)));
+  const registry = useRef(new Set<THREE.Object3D>());
+  const buffer = useGlassBuffer(tier === 2, registry, toneRef);
+
   return (
     <>
       <ambientLight intensity={0.35} />
       <directionalLight position={[4, 8, 5]} intensity={1.1} color="#f2e8ff" />
       <pointLight position={[-5, 3, -3]} intensity={9} color={PURPLE} distance={14} />
       <Environment resolution={64} frames={1}>
-        <Lightformer form="rect" intensity={2.2} color="#c9b6ff" position={[0, 5, 2]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} />
+        <Lightformer form="rect" intensity={2.4} color="#d8c9ff" position={[0, 5, 2]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} />
         <Lightformer form="rect" intensity={1.4} color="#E4B0EA" position={[-5, 2, 1]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />
         <Lightformer form="rect" intensity={0.8} color="#6d3ae0" position={[5, 1, -2]} rotation-y={-Math.PI / 2} scale={[6, 2, 1]} />
       </Environment>
       <Floor />
       <Grid />
+      <ContactShadows position={[0, 0.003, 0]} scale={15} resolution={tier === 2 ? 512 : 256} blur={2.4} far={2.6} opacity={0.6} frames={1} color="#04001a" />
       <Chip activeRef={activeRef} />
-      <Flows activeRef={activeRef} />
+      <Flows key={tier} activeRef={activeRef} perLine={tier === 2 ? 30 : 12} />
       {SERVICES.map((s, i) => (
-        <ServiceTile key={s.id} s={s} i={i} activeRef={activeRef} active={active} compactLabels={compactLabels} onSelect={onSelect} />
+        <ServiceTile key={s.id} s={s} i={i} activeRef={activeRef} active={active} narrow={narrow} tier={tier} buffer={buffer} registry={registry} onSelect={onSelect} />
       ))}
-      <CameraRig activeRef={activeRef} pointer={pointer} />
+      <CameraRig progress={progress} pointer={pointer} narrow={narrow} />
     </>
   );
 }
 
 export default function ServicesScene({
   active,
+  tone,
+  progress,
   playing,
   fine,
-  compactLabels,
+  narrow,
+  tier,
+  antialias,
   onSelect,
   onReady,
-  onFail,
+  onDegrade,
   guard = true,
 }: {
   active: number;
-  /** Run the low-fps guard (off with ?three=1 for testing). */
-  guard?: boolean;
+  tone: string;
+  progress: React.MutableRefObject<number>;
   /** false = off-screen / hidden tab: the render loop stops. */
   playing: boolean;
   fine: boolean;
-  compactLabels: boolean;
+  narrow: boolean;
+  tier: Tier;
+  /** Fixed at creation (WebGL context attribute). */
+  antialias: boolean;
+  reduced?: boolean;
   onSelect?: (i: number) => void;
   onReady?: () => void;
-  /** Called if the device can't hold a steady frame rate. */
-  onFail?: () => void;
+  /** Called when frames stay slow: the stage steps the tier down, then falls back to the SVG. */
+  onDegrade?: () => void;
+  /** Run the slow-frame guards (off with ?three=1 / ?q=). */
+  guard?: boolean;
 }) {
   const pointer = useRef<[number, number]>([0, 0]);
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!fine) return;
-    const el = host.current;
-    if (!el) return;
     const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      const y = ((e.clientY - r.top) / r.height) * 2 - 1;
-      pointer.current = [Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, y))];
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = (e.clientY / window.innerHeight) * 2 - 1;
+      pointer.current = [x, y];
     };
-    const onLeave = () => (pointer.current = [0, 0]);
     window.addEventListener("pointermove", onMove, { passive: true });
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-    };
+    return () => window.removeEventListener("pointermove", onMove);
   }, [fine]);
 
   return (
-    <div ref={host} className="absolute inset-0">
+    <div ref={host} className="absolute inset-0" aria-hidden="true">
       <Canvas
         frameloop={playing ? "always" : "never"}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "default", failIfMajorPerformanceCaveat: true }}
-        camera={{ fov: 34, position: CAM_BASE.toArray() as [number, number, number], near: 0.1, far: 60 }}
+        dpr={tier === 2 ? [1, 1.5] : [1, 1.25]}
+        performance={{ min: 0.6, debounce: 250 }}
+        gl={{ antialias, alpha: true, powerPreference: "default", failIfMajorPerformanceCaveat: true }}
+        camera={{ fov: 34, position: [0, 9.4, 10.6], near: 0.1, far: 80 }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -491,10 +674,16 @@ export default function ServicesScene({
         }}
         style={{ touchAction: "pan-y" }}
       >
-        <PerformanceMonitor flipflops={3} onFallback={() => guard && onFail?.()}>
-          <Scene active={active} compactLabels={compactLabels} onSelect={onSelect} pointer={pointer} />
-          <FpsGuard enabled={guard} onFail={onFail} />
+        <AdaptiveDpr />
+        <PerformanceMonitor flipflops={3} onFallback={() => guard && onDegrade?.()} onDecline={() => guard && tier === 2 && onDegrade?.()}>
+          <Scene active={active} tone={tone} progress={progress} narrow={narrow} tier={tier} onSelect={onSelect} pointer={pointer} />
+          <FpsGuard key={tier} enabled={guard} onLow={onDegrade} />
         </PerformanceMonitor>
+        {tier === 2 && !narrow && (
+          <Suspense fallback={null}>
+            <SceneEffects />
+          </Suspense>
+        )}
       </Canvas>
     </div>
   );

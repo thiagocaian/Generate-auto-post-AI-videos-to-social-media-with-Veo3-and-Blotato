@@ -8,7 +8,16 @@
  * ≤2 GB memory, Save-Data, or under 24 fps in the first seconds) and
  * ?three=0. The three.js bundle is only fetched once the stage is near the
  * viewport, and the render loop stops when it is off-screen or the tab is
- * hidden. ?three=1 forces the 3D scene (skips the device checks).
+ * hidden. ?three=1 forces the 3D scene (skips the device checks and the
+ * automatic step-downs).
+ *
+ * Quality tiers, stepped down before giving up on 3D:
+ *   2 — desktop: glass tiles (MeshTransmissionMaterial, one shared low-res
+ *       buffer), MSAA, more particles, subtle bloom.
+ *   1 — phones / coarse pointers / after a slow spell on tier 2: opaque
+ *       env-reflective tiles, no antialias, fewer particles, no bloom.
+ *   SVG — after a slow spell on tier 1.
+ * ?q=1 / ?q=2 pins a tier for testing.
  */
 
 import React, { Component, useEffect, useRef, useState, type ReactNode } from "react";
@@ -38,6 +47,11 @@ function lowEndDevice() {
   return false;
 }
 
+function forcedTier(): 1 | 2 | null {
+  const v = new URLSearchParams(window.location.search).get("q");
+  return v === "1" ? 1 : v === "2" ? 2 : null;
+}
+
 function forced(): "1" | "0" | null {
   const v = new URLSearchParams(window.location.search).get("three");
   return v === "1" || v === "0" ? v : null;
@@ -60,13 +74,20 @@ export default function ServicesStage3D({
   reduced,
   fine,
   active,
+  tone,
+  progress,
   visible,
   onSelect,
   fallback,
 }: {
   reduced: boolean;
   fine: boolean;
+  /** -1 intro, 0–5 service, 6 all lit. */
   active: number;
+  /** Current chapter background tone. */
+  tone: string;
+  /** 0–1 scroll progress over the chapter track (already scrub-smoothed). */
+  progress: React.MutableRefObject<number>;
   /** Stage is on-screen and the tab is visible. */
   visible: boolean;
   onSelect?: (i: number) => void;
@@ -79,9 +100,18 @@ export default function ServicesStage3D({
   const [svgGone, setSvgGone] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const [guard, setGuard] = useState(true);
+  const [tier, setTier] = useState<1 | 2>(2);
+  const [antialias, setAntialias] = useState(true);
+  const [pinnedTier, setPinnedTier] = useState(false);
 
   // Capability checks run once on the client.
   useEffect(() => {
+    const phone = window.matchMedia("(max-width: 767px)").matches || !window.matchMedia("(pointer: fine)").matches;
+    const ft = forcedTier();
+    const t = ft ?? (phone ? 1 : 2);
+    setTier(t);
+    setAntialias(t === 2);
+    setPinnedTier(ft !== null);
     if (reduced) {
       setMode("svg");
       return;
@@ -110,7 +140,7 @@ export default function ServicesStage3D({
   useEffect(() => {
     const el = hostRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setNarrow(e.contentRect.width < 560));
+    const ro = new ResizeObserver(([e]) => setNarrow(e.contentRect.width < 768));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -128,44 +158,42 @@ export default function ServicesStage3D({
     setSvgGone(false);
   };
 
+  /** Slow frames: step glass/particles down first, then hand back to the SVG. */
+  const degrade = () => {
+    if (!guard || pinnedTier) return;
+    if (tier === 2) setTier(1);
+    else fail();
+  };
+
   const show3d = mode === "3d" && near;
 
   return (
-    <div ref={hostRef} className="absolute inset-0" data-stage-mode={show3d && ready ? "3d" : "svg"}>
+    <div ref={hostRef} className="absolute inset-0" data-stage-mode={show3d && ready ? "3d" : "svg"} data-tier={show3d && ready ? tier : 0}>
       {show3d && (
-        <div
-          className="absolute inset-0 overflow-hidden bg-[#0A0038] transition-opacity duration-700"
-          style={{ opacity: ready ? 1 : 0 }}
-          role={onSelect ? "group" : "img"}
-          aria-label="How Cytron works: one Cytron cloud processor in the centre, with a separate workflow for each kind of business, running independently: office and admin, trade, wholesale, e-commerce, warehouse and fulfilment, and NDIS."
-        >
+        <div className="absolute inset-0 overflow-hidden transition-opacity duration-700" style={{ opacity: ready ? 1 : 0 }}>
           {/* Free Magnific/Freepik textures, kept subtle (credits on /credits). */}
+          <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-[0.22]" style={{ backgroundImage: "url(/home-three/grain-gradient.webp)" }} />
+          <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-[0.18] mix-blend-screen" style={{ backgroundImage: "url(/home-three/plexus.webp)" }} />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-center opacity-[0.32]"
-            style={{ backgroundImage: "url(/home-three/grain-gradient.webp)" }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-center opacity-[0.28] mix-blend-screen"
-            style={{ backgroundImage: "url(/home-three/plexus.webp)" }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -right-[8%] -top-[18%] h-[62%] w-[46%] bg-contain bg-center bg-no-repeat opacity-[0.16] mix-blend-screen blur-2xl"
+            className="absolute -right-[8%] -top-[18%] h-[62%] w-[46%] bg-contain bg-center bg-no-repeat opacity-[0.14] mix-blend-screen blur-2xl"
             style={{ backgroundImage: "url(/home-three/prism.webp)" }}
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_50%,rgba(36,16,106,0.55)_0%,rgba(10,0,56,0)_70%)]" />
           <SceneBoundary onError={fail}>
             <ServicesScene
               active={active}
+              tone={tone}
+              progress={progress}
               playing={visible}
               fine={fine}
-              compactLabels={narrow}
+              narrow={narrow}
+              tier={tier}
+              antialias={antialias}
+              reduced={reduced}
               onSelect={onSelect}
               onReady={() => window.requestAnimationFrame(() => setReady(true))}
-              onFail={fail}
-              guard={guard}
+              onDegrade={degrade}
+              guard={guard && !pinnedTier}
             />
           </SceneBoundary>
         </div>
