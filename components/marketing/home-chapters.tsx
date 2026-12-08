@@ -4,9 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { track } from "@vercel/analytics";
-import HeroArchitecture, { SERVICE_NODE_COUNT } from "@/components/marketing/ai-agents-architecture";
+import { SERVICE_NODE_COUNT } from "@/components/marketing/ai-agents-architecture";
 import { BTN_BRAND, BTN_GHOST } from "@/components/marketing/agents-hero";
-import ServicesStage3D from "@/components/marketing/home-three/services-stage-3d";
+import ContourBackdrop from "@/components/marketing/contour-backdrop";
 import { DISPLAY } from "@/components/marketing/home-editorial";
 import { STORY } from "@/components/marketing/home-story";
 import NdisPhoneStory from "@/components/marketing/ndis-phone-story";
@@ -14,19 +14,18 @@ import Image from "next/image";
 import { serviceHref } from "@/lib/how-it-works-services";
 import { CHAPTER_MEDIA, chapterKey, type ChapterMedia } from "@/lib/home-chapter-media";
 import { displayFont } from "@/lib/fonts";
+import { LOGO_SOFT } from "@/lib/brand";
 
 /*
  * Home scroll story. Eight chapters (intro, six services, close), each one
- * screen tall and led by the client's pain in very large type. The 3D stage
- * (or the SVG diagram) sits in a sticky backdrop behind the text: the page
- * scrolls natively the whole time — no pin, no scroll-jacking, no wheel
- * handling. The chapter crossing the middle of the viewport sets the lit
- * service and the background tone; a GSAP ScrollTrigger (scrub 0.2) feeds a
- * 0–1 progress value that moves the camera along its path.
+ * screen tall and led by the client's pain in very large type. Behind them a
+ * sticky backdrop of slowly drifting contour lines (ContourBackdrop) in the
+ * logo colours; the page scrolls natively the whole time — no pin, no
+ * scroll-jacking, no wheel handling. The chapter crossing the middle of the
+ * viewport sets the background tone and the highlighted jump button.
  *
  * Six native buttons (keyboard accessible) jump to each service chapter.
- * Reduced motion: no camera path or text animation; the SVG diagram follows
- * the chapter in view.
+ * Reduced motion: still contour frame, no text animation.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -35,17 +34,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export const CHAPTER_TONES = ["#0A0038", "#140a52", "#1b0c5a", "#0f1150", "#200f52", "#0c1352", "#1a0a4c", "#0A0038"];
 
 const CHAPTERS = STORY; // step -1 … 6, in order
-
-function useHiddenTab() {
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    const onVis = () => setHidden(document.visibilityState === "hidden");
-    onVis();
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-  return hidden;
-}
 
 /** Index of the chapter that crosses the vertical middle of the viewport. */
 function useActiveChapter(root: React.RefObject<HTMLElement | null>) {
@@ -68,96 +56,24 @@ function useActiveChapter(root: React.RefObject<HTMLElement | null>) {
   return active;
 }
 
-function useInView(ref: React.RefObject<HTMLElement | null>, margin = "0px") {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: margin });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref, margin]);
-  return inView;
-}
-
-/**
- * Camera progress over the chapter track, 0 → 1 (chapter k sits at k / 7).
- * A GSAP ScrollTrigger (scrub 0.2, no pin) reads the raw scroll position;
- * it is then mapped through the real chapter offsets, so a chapter taller
- * than the screen (NDIS) holds the camera on its service while it is read,
- * and the camera only travels during the last screen before the next one.
- * GSAP is imported after hydration so it stays out of the first-load bundle.
- */
-function useTrackProgress(track: React.RefObject<HTMLElement | null>, enabled: boolean) {
-  const progress = useRef(0);
-  useEffect(() => {
-    if (!enabled) return;
-    let kill: (() => void) | undefined;
-    let cancelled = false;
-    const m = { d: [] as number[], h: [] as number[], D: 1, vh: 1 };
-    const measure = () => {
-      const el = track.current;
-      if (!el) return;
-      const items = Array.from(el.querySelectorAll<HTMLElement>("[data-chapter]"));
-      const top0 = el.getBoundingClientRect().top;
-      m.d = items.map((i) => i.getBoundingClientRect().top - top0);
-      m.h = items.map((i) => i.offsetHeight);
-      m.vh = window.innerHeight;
-      m.D = Math.max(1, el.offsetHeight - m.vh);
-    };
-    const remap = (p: number) => {
-      const n = m.d.length;
-      if (n < 2) return p;
-      const y = p * m.D;
-      let k = 0;
-      for (let i = n - 1; i >= 0; i--) if (y >= m.d[i]) { k = i; break; }
-      if (k >= n - 1) return 1;
-      const holdEnd = m.d[k] + Math.max(0, m.h[k] - m.vh);
-      const next = Math.min(m.d[k + 1], m.D);
-      const frac = y <= holdEnd || next <= holdEnd ? 0 : Math.min(1, (y - holdEnd) / (next - holdEnd));
-      return (k + frac) / (n - 1);
-    };
-    (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
-      const el = track.current;
-      if (cancelled || !el) return;
-      gsap.registerPlugin(ScrollTrigger);
-      measure();
-      const proxy = { p: 0 };
-      const tween = gsap.to(proxy, {
-        p: 1,
-        ease: "none",
-        onUpdate: () => {
-          progress.current = remap(proxy.p);
-        },
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.2, invalidateOnRefresh: true, onRefresh: measure },
-      });
-      kill = () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    })();
-    return () => {
-      cancelled = true;
-      kill?.();
-    };
-  }, [track, enabled]);
-  return progress;
-}
-
 /** Swappable image slot (data in lib/home-chapter-media.ts): 21:9 strip on phones, 3:2 frame on desktop. */
-function ChapterImage({ media }: { media: ChapterMedia }) {
+function ChapterImage({ media, large = false }: { media: ChapterMedia; large?: boolean }) {
   const style = {
     "--focus-m": media.focus?.mobile ?? "50% 50%",
     "--focus-d": media.focus?.desktop ?? "50% 50%",
   } as React.CSSProperties;
   return (
-    <figure className="relative mb-6 aspect-[21/9] w-full max-w-[26rem] overflow-hidden rounded-2xl border border-white/15 bg-white/5 lg:mb-7 lg:aspect-[3/2] lg:w-[16.5rem]" style={style}>
+    <figure
+      className={`relative aspect-[21/9] w-full max-w-[26rem] overflow-hidden rounded-2xl border border-white/15 bg-white/5 ${
+        large ? "lg:order-2 lg:aspect-[4/3] lg:w-[min(34vw,30rem)] lg:max-w-none" : "mb-6 lg:mb-7 lg:aspect-[3/2] lg:w-[16.5rem]"
+      }`}
+      style={style}
+    >
       <Image
         src={media.src}
         alt={media.alt}
         fill
-        sizes="(min-width: 1024px) 264px, (min-width: 640px) 416px, calc(100vw - 40px)"
+        sizes={large ? "(min-width: 1024px) 34vw, calc(100vw - 40px)" : "(min-width: 1024px) 264px, calc(100vw - 40px)"}
         className="object-cover object-[var(--focus-m)] lg:object-[var(--focus-d)]"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A0038]/35 to-transparent" />
@@ -165,7 +81,7 @@ function ChapterImage({ media }: { media: ChapterMedia }) {
   );
 }
 
-function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
+function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: boolean; inlineImage?: boolean }) {
   const c = CHAPTERS[i];
   const isService = c.step >= 0 && c.step < SERVICE_NODE_COUNT;
   const isLast = c.step >= SERVICE_NODE_COUNT;
@@ -179,8 +95,8 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
         transition: { duration: 0.9, ease: EASE },
       };
   return (
-    <motion.div {...reveal} className="pointer-events-auto w-full max-w-[44rem]">
-      {media && <ChapterImage media={media} />}
+    <motion.div {...reveal} className="pointer-events-auto w-full max-w-[44rem] lg:w-auto">
+      {inlineImage && media && <ChapterImage media={media} />}
       <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A5A6FF]">
         {isService ? (
           <>
@@ -231,7 +147,7 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
 function ChapterNav({ active, onJump }: { active: number; onJump: (chapter: number) => void }) {
   return (
     <nav aria-label="Service chapters" className="pointer-events-auto">
-      <ol className="flex gap-1 rounded-full border border-white/10 bg-[#0A0038]/70 p-1 backdrop-blur-md lg:gap-1.5">
+      <ol className="flex gap-1 rounded-full border border-white/10 bg-[#0A0038]/95 p-1 backdrop-blur-md lg:gap-1.5">
         {CHAPTERS.map((c, i) => {
           if (c.step < 0 || c.step >= SERVICE_NODE_COUNT) return null;
           const current = active === i;
@@ -257,21 +173,16 @@ function ChapterNav({ active, onJump }: { active: number; onJump: (chapter: numb
   );
 }
 
-export default function HomeChapters({ reduced, fine }: { reduced: boolean; fine: boolean }) {
+export default function HomeChapters({ reduced }: { reduced: boolean; fine?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const active = useActiveChapter(trackRef);
-  const near = useInView(sectionRef, "200px 0px");
-  const tabHidden = useHiddenTab();
-  const progress = useTrackProgress(trackRef, !reduced);
-  const step = CHAPTERS[active]?.step ?? -1;
   const tone = CHAPTER_TONES[active] ?? CHAPTER_TONES[0];
 
   const jump = (chapter: number) => {
     const el = trackRef.current?.querySelector<HTMLElement>(`[data-chapter="${chapter}"]`);
     el?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   };
-  const onSelectService = (serviceIndex: number) => jump(CHAPTERS.findIndex((c) => c.step === serviceIndex));
 
   return (
     <section
@@ -289,69 +200,38 @@ export default function HomeChapters({ reduced, fine }: { reduced: boolean; fine
         {CHAPTERS[active]?.eyebrow}
       </p>
 
-      {/* Sticky backdrop: stays in view while the chapters scroll over it. Native scroll only. */}
+      {/* Sticky backdrop: contour lines stay in view while the chapters scroll over them. Native scroll only. */}
       <div className="pointer-events-none sticky top-16 z-0 h-[calc(100svh-4rem)] overflow-hidden">
-        <div className="pointer-events-auto absolute inset-0">
-          <ServicesStage3D
-            reduced={reduced}
-            fine={fine}
-            active={step}
-            tone={tone}
-            progress={progress}
-            visible={near && !tabHidden}
-            onSelect={onSelectService}
-            fallback={
-              <div className="absolute inset-x-3 top-[9%] aspect-[1230/880] overflow-hidden rounded-[22px] border border-white/10 lg:inset-x-auto lg:right-[4%] lg:top-1/2 lg:w-[50%] lg:-translate-y-1/2">
-                <HeroArchitecture
-                  reduced={reduced}
-                  fine={fine}
-                  compact
-                  variant="services"
-                  active={step}
-                  paused={reduced || !near}
-                  onSelectService={onSelectService}
-                  className="absolute inset-0"
-                />
-              </div>
-            }
-          />
-        </div>
-        {/* Scrims keep the large type readable: left on desktop, bottom on phones. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-[6] hidden lg:block"
-          style={{ background: `linear-gradient(90deg, ${tone} 0%, ${tone}f5 40%, ${tone}a6 52%, ${tone}00 68%)`, transition: "background 700ms" }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 z-[6] h-[62%] lg:hidden"
-          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}d9 38%, ${tone} 70%)`, transition: "background 700ms" }}
-        />
-        <div className="absolute left-4 right-4 top-4 z-[7] flex justify-center lg:left-auto lg:right-8 lg:top-auto lg:bottom-8">
+        <ContourBackdrop tone={tone} line={LOGO_SOFT} reduced={reduced} scrollRef={sectionRef} />
+      </div>
+      {/* Chapter nav lives above the text so copy never runs over it. */}
+      <div className="pointer-events-none sticky top-16 z-20 h-0">
+        <div className="pointer-events-auto absolute left-4 right-4 top-3 flex justify-center lg:left-auto lg:right-8 lg:top-[calc(100svh-4rem-4.25rem)]">
           <ChapterNav active={active} onJump={jump} />
         </div>
       </div>
 
       {/* The chapters scroll over the backdrop. */}
       <div ref={trackRef} className="pointer-events-none relative z-10 -mt-[calc(100svh-4rem)]">
-        {CHAPTERS.map((c, i) => (
-          <article
-            key={c.step}
-            id={c.slug ? `chapter-${c.slug}` : undefined}
-            data-chapter={i}
-            aria-label={c.eyebrow}
-            className="flex min-h-[calc(100svh-4rem)] items-end px-5 pb-14 pt-24 sm:px-8 lg:items-center lg:px-[6vw] lg:pb-0 lg:pt-0"
-          >
-            {c.slug === "ndis" ? (
-              <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
-                <ChapterText i={i} reduced={reduced} />
-                <NdisPhoneStory reduced={reduced} />
+        {CHAPTERS.map((c, i) => {
+          const media = CHAPTER_MEDIA[chapterKey(c.step, c.slug)];
+          const isNdis = c.slug === "ndis";
+          return (
+            <article
+              key={c.step}
+              id={c.slug ? `chapter-${c.slug}` : undefined}
+              data-chapter={i}
+              aria-label={c.eyebrow}
+              className="flex min-h-[calc(100svh-4rem)] items-end px-5 pb-14 pt-24 sm:px-8 lg:items-center lg:px-[6vw] lg:pb-0 lg:pt-0"
+            >
+              <div className="pointer-events-none flex w-full flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
+                {!isNdis && media && <ChapterImage media={media} large />}
+                <ChapterText i={i} reduced={reduced} inlineImage={isNdis} />
+                {isNdis && <NdisPhoneStory reduced={reduced} />}
               </div>
-            ) : (
-              <ChapterText i={i} reduced={reduced} />
-            )}
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

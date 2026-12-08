@@ -268,10 +268,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-xs text-[#9a9db8]">
-          <p>© {new Date().getFullYear()} Cytron · Gold Coast, Queensland, Australia</p>
-          <a href="/credits" className="transition-colors hover:text-white">Image credits</a>
-        </div>
+        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-[#9a9db8]">© {new Date().getFullYear()} Cytron · Gold Coast, Queensland, Australia</p>
       </div>
     </footer>
   );
