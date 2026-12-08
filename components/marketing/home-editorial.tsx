@@ -32,7 +32,7 @@ function Line({ children, i, reduced }: { children: React.ReactNode; i: number; 
 }
 
 export function StagedTitle({ reduced }: { reduced: boolean }) {
-  const accent = "text-[#E4B0EA]";
+  const accent = "text-[#C9CAFF]";
   return (
     <>
       <Line i={0} reduced={reduced}>Ever thought about having </Line>

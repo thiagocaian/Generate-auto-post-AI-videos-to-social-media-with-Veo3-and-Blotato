@@ -32,6 +32,9 @@ const NAV_H = 64;
 
 export const BTN_LIGHT =
   "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#F9D6F9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+/** Home variant of BTN_LIGHT: logo ink on white, logo periwinkle on hover (lib/brand.ts). */
+export const BTN_BRAND =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-semibold text-[#0B1020] transition-colors hover:bg-[#C9CAFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 export const BTN_GHOST =
   "inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
@@ -103,6 +106,8 @@ export function AgentsHero({
   secondaryLabel = "See what the agents do",
   title,
   titleClassName,
+  eyebrowClassName = "text-[#E0C6F4]",
+  primaryClassName = BTN_LIGHT,
 }: {
   reduced: boolean;
   fine: boolean;
@@ -113,6 +118,8 @@ export function AgentsHero({
   /** Optional staged rendering of HERO.title (same words). */
   title?: React.ReactNode;
   titleClassName?: string;
+  eyebrowClassName?: string;
+  primaryClassName?: string;
 }) {
   const [vw, setVw] = useState(1440);
   const [vh, setVh] = useState(900);
@@ -194,7 +201,7 @@ export function AgentsHero({
       >
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[32rem] -translate-y-1/2 bg-[radial-gradient(55%_70%_at_50%_50%,rgba(10,0,56,0.88)_0%,rgba(10,0,56,0.55)_42%,rgba(10,0,56,0)_75%)]" aria-hidden="true" />
         <div className="relative">
-          <motion.p {...rise(0)} className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E0C6F4]">
+          <motion.p {...rise(0)} className={`mb-5 text-xs font-semibold uppercase tracking-[0.18em] ${eyebrowClassName}`}>
             {HERO.eyebrow}
           </motion.p>
           <motion.h1
@@ -208,7 +215,7 @@ export function AgentsHero({
             <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">{HERO.lead}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3" style={{ pointerEvents: "auto" }}>
               <Magnetic enabled={fine && !reduced}>
-                <AssessmentLink className={BTN_LIGHT}>Free Automation Assessment</AssessmentLink>
+                <AssessmentLink className={primaryClassName}>Free Automation Assessment</AssessmentLink>
               </Magnetic>
               <Magnetic enabled={fine && !reduced}>
                 <a href={secondaryHref} className={BTN_GHOST}>
@@ -247,9 +254,13 @@ export function AgentsStaticHero({
   children,
   title,
   titleClassName,
+  eyebrowClassName = "text-[#E0C6F4]",
+  primaryClassName = BTN_LIGHT,
 }: {
   title?: React.ReactNode;
   titleClassName?: string;
+  eyebrowClassName?: string;
+  primaryClassName?: string;
   reduced: boolean;
   fine: boolean;
   headingId?: string;
@@ -267,7 +278,7 @@ export function AgentsStaticHero({
   });
   return (
     <div className="bg-[#0A0038] px-5 pb-12 pt-14 text-center lg:mx-auto lg:max-w-5xl lg:pt-20 lg:pb-16">
-      <motion.p {...rise(0)} className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E0C6F4]">
+      <motion.p {...rise(0)} className={`mb-5 text-xs font-semibold uppercase tracking-[0.18em] ${eyebrowClassName}`}>
         {HERO.eyebrow}
       </motion.p>
       <motion.h1
@@ -281,7 +292,7 @@ export function AgentsStaticHero({
         <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0]">{HERO.lead}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Magnetic enabled={fine && !reduced}>
-            <AssessmentLink className={BTN_LIGHT}>Free Automation Assessment</AssessmentLink>
+            <AssessmentLink className={primaryClassName}>Free Automation Assessment</AssessmentLink>
           </Magnetic>
           <Magnetic enabled={fine && !reduced}>
             <a href={secondaryHref} className={BTN_GHOST}>

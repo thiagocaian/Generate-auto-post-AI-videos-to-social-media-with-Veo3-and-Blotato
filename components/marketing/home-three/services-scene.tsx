@@ -37,8 +37,8 @@ const SceneEffects = lazy(() => import("./scene-effects"));
 
 const VIOLET = "#6d3ae0";
 const PURPLE = "#A444BC";
-const LILAC = "#E4B0EA";
-const PALE = "#F9D6F9";
+const LILAC = "#C9CAFF"; // logo periwinkle (lib/brand.ts)
+const PALE = "#FFFFFF"; // logo white
 
 type Service = { id: string; label: string; short?: string; icon: LucideIcon; at: [number, number] };
 

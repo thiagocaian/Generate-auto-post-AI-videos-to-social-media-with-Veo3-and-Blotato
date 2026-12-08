@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
-import { AgentsHero, AgentsStaticHero, useFinePointer } from "@/components/marketing/agents-hero";
+import { AgentsHero, AgentsStaticHero, BTN_BRAND, useFinePointer } from "@/components/marketing/agents-hero";
 import HomeChapters from "@/components/marketing/home-chapters";
 import { STAGED_TITLE_CLASS, StagedTitle } from "@/components/marketing/home-editorial";
 import { displayFont } from "@/lib/fonts";
@@ -63,6 +63,8 @@ export default function HomeScrollHero() {
     secondaryLabel: "See what the agents do",
     title: <StagedTitle reduced={reduced} />,
     titleClassName: STAGED_TITLE_CLASS,
+    eyebrowClassName: "text-[#A5A6FF]",
+    primaryClassName: BTN_BRAND,
   };
 
   return (

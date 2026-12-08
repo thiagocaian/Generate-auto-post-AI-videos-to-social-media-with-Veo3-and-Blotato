@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { track } from "@vercel/analytics";
 import HeroArchitecture, { SERVICE_NODE_COUNT } from "@/components/marketing/ai-agents-architecture";
-import { BTN_GHOST, BTN_LIGHT } from "@/components/marketing/agents-hero";
+import { BTN_BRAND, BTN_GHOST } from "@/components/marketing/agents-hero";
 import ServicesStage3D from "@/components/marketing/home-three/services-stage-3d";
 import { DISPLAY } from "@/components/marketing/home-editorial";
 import { STORY } from "@/components/marketing/home-story";
@@ -181,11 +181,11 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
   return (
     <motion.div {...reveal} className="pointer-events-auto w-full max-w-[44rem]">
       {media && <ChapterImage media={media} />}
-      <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E0C6F4]">
+      <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A5A6FF]">
         {isService ? (
           <>
             <span className="tabular-nums text-white">{String(c.step + 1).padStart(2, "0")}</span>
-            <span className="h-px w-8 bg-[#E0C6F4]/50" aria-hidden="true" />
+            <span className="h-px w-8 bg-[#A5A6FF]/50" aria-hidden="true" />
             <span>of 06</span>
           </>
         ) : (
@@ -193,7 +193,7 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
         )}
       </p>
       {isService && (
-        <p className={`${DISPLAY} mt-3 text-[3.4rem] font-extrabold leading-[0.9] tracking-[-0.005em] text-[#E4B0EA] sm:text-7xl lg:text-[6.4rem]`}>{c.eyebrow}</p>
+        <p className={`${DISPLAY} mt-3 text-[3.4rem] font-extrabold leading-[0.9] tracking-[-0.005em] text-[#C9CAFF] sm:text-7xl lg:text-[6.4rem]`}>{c.eyebrow}</p>
       )}
       <h3
         className={`${DISPLAY} mt-4 font-bold leading-[0.95] tracking-[0.002em] text-white ${
@@ -215,7 +215,7 @@ function ChapterText({ i, reduced }: { i: number; reduced: boolean }) {
         </a>
       ) : isLast ? (
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="/contact" onClick={() => track("lead_audit_started")} className={BTN_LIGHT}>
+          <a href="/contact" onClick={() => track("lead_audit_started")} className={BTN_BRAND}>
             Free Assessment
             <ChevronRight size={16} aria-hidden="true" />
           </a>
@@ -243,7 +243,7 @@ function ChapterNav({ active, onJump }: { active: number; onJump: (chapter: numb
                 aria-current={current ? "step" : undefined}
                 aria-label={`${String(c.step + 1).padStart(2, "0")} ${c.eyebrow}`}
                 className={`group flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] font-semibold tabular-nums tracking-[0.12em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                  current ? "border-[#F9D6F9]/70 bg-white/10 text-white" : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
+                  current ? "border-[#C9CAFF]/70 bg-white/10 text-white" : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
                 }`}
               >
                 <span>{String(c.step + 1).padStart(2, "0")}</span>

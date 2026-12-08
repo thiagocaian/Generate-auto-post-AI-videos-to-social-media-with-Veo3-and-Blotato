@@ -32,7 +32,7 @@ function Waveform({ live }: { live: boolean }) {
       {bars.map((h, i) => (
         <motion.span
           key={i}
-          className="w-[3px] rounded-full bg-[#F9D6F9]"
+          className="w-[3px] rounded-full bg-[#C9CAFF]"
           initial={false}
           animate={live ? { scaleY: [h * 0.4, h, h * 0.55, h * 0.9, h * 0.4] } : { scaleY: h * 0.7 }}
           transition={live ? { duration: 1.1, repeat: Infinity, delay: i * 0.06, ease: "easeInOut" } : { duration: 0.3 }}
@@ -87,11 +87,11 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
       <div aria-hidden="true">
         {/* One idea per step, in large type */}
         <div className="mb-4 flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#F9D6F9]/50 bg-white/10">
-            <Icon size={19} color="#F9D6F9" strokeWidth={2} />
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#C9CAFF]/50 bg-white/10">
+            <Icon size={19} color="#C9CAFF" strokeWidth={2} />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E0C6F4]">Step {step + 1} of 4</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A5A6FF]">Step {step + 1} of 4</p>
             <AnimatePresence mode="wait" initial={false}>
               <motion.p key={step} {...(reduced ? {} : enter)} className="font-[family-name:var(--font-display)] text-[1.75rem] font-bold uppercase leading-[0.95] text-white">
                 {S.title}
@@ -109,7 +109,7 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
               {/* 1. Voice note */}
               <div className={`${card} flex items-center gap-3`}>
                 <motion.span
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#F9D6F9] text-[#1b0c5c]"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#C9CAFF] text-[#0B1020]"
                   animate={!reduced && step === 0 ? { scale: [1, 1.08, 1] } : { scale: 1 }}
                   transition={{ duration: 1.1, repeat: !reduced && step === 0 ? Infinity : 0 }}
                 >
@@ -127,13 +127,13 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
                   <motion.div key="note" {...(reduced ? {} : enter)} className={card}>
                     <div className="flex items-center justify-between">
                       <p className="text-[15px] font-bold text-white">Progress note</p>
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${step >= 2 ? "bg-emerald-400/20 text-emerald-300" : "bg-[#F9D6F9]/15 text-[#F9D6F9]"}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${step >= 2 ? "bg-emerald-400/20 text-emerald-300" : "bg-[#C9CAFF]/15 text-[#C9CAFF]"}`}>
                         {step >= 2 ? "Approved" : "Draft"}
                       </span>
                     </div>
                     <p className="mt-1.5 min-h-[3.9rem] text-[13.5px] leading-snug text-[#D9D4F0]">
                       {typed}
-                      {step === 1 && !reduced && <span className="ml-0.5 inline-block h-3.5 w-[2px] translate-y-0.5 animate-pulse bg-[#F9D6F9]" />}
+                      {step === 1 && !reduced && <span className="ml-0.5 inline-block h-3.5 w-[2px] translate-y-0.5 animate-pulse bg-[#C9CAFF]" />}
                     </p>
                   </motion.div>
                 )}
@@ -164,11 +164,11 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.6, ease: EASE }}
-                    className={`${card} border-[#F9D6F9]/40`}
+                    className={`${card} border-[#C9CAFF]/40`}
                   >
                     <div className="flex items-center justify-between">
                       <p className="text-[15px] font-bold text-white">Invoice</p>
-                      <span className="rounded-full bg-[#F9D6F9]/15 px-2 py-0.5 text-[11px] font-bold text-[#F9D6F9]">Draft, ready to check</span>
+                      <span className="rounded-full bg-[#C9CAFF]/15 px-2 py-0.5 text-[11px] font-bold text-[#C9CAFF]">Draft, ready to check</span>
                     </div>
                     <div className="mt-2.5 space-y-1.5">
                       {["Support item", "Hours", "Shift date"].map((l) => (
@@ -187,7 +187,7 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
         {/* Step dots */}
         <div className="mt-4 flex justify-center gap-1.5">
           {STEPS.map((s, i) => (
-            <span key={s.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === step ? "w-6 bg-white" : i < step ? "w-1.5 bg-[#E0C6F4]" : "w-1.5 bg-white/25"}`} />
+            <span key={s.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === step ? "w-6 bg-white" : i < step ? "w-1.5 bg-[#A5A6FF]" : "w-1.5 bg-white/25"}`} />
           ))}
         </div>
       </div>
