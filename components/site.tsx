@@ -6,7 +6,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { HEADER_LINKS, headerActiveHref, NAV_LINKS } from "@/lib/site-routes";
+import { HEADER_LINKS, headerActiveHref, NAV_LINKS, SERVICES_OVERVIEW_HREF } from "@/lib/site-routes";
+import { TRUST, trustHasFooterDetails } from "@/lib/trust-config";
 
 export const ACCENT = "#3f37a2";
 export const LILAC = "#8f88d6";
@@ -24,6 +25,8 @@ export const INTRO_WASH =
 export const CARD = "rounded-xl border border-[#e7e6f0] bg-white shadow-[0_1px_2px_rgba(15,18,34,0.04),0_10px_28px_-14px_rgba(63,55,162,0.14)]";
 export const BTN_PRIMARY =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-[#3f37a2] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#352e8c]";
+export const BTN_ON_DARK =
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1020] transition-colors hover:bg-[#C9CAFF]";
 export const BTN_SECONDARY =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-[#eeedf7] px-5 py-2.5 text-sm font-semibold text-[#0f1222] transition-colors hover:bg-[#e3e1f2]";
 
@@ -76,6 +79,8 @@ export function SiteNav() {
   const reduced = useReducedMotionSafe();
   const ease = { duration: reduced ? 0 : 0.2, ease: "easeOut" as const };
   const onContact = pathname === "/contact";
+  // The home page is dark editorial from the first pixel, so its header is too.
+  const dark = pathname === "/";
 
   // Close the menu whenever the route changes.
   useEffect(() => setOpen(false), [pathname]);
@@ -118,11 +123,16 @@ export function SiteNav() {
 
   return (
     <>
-      <header ref={headerRef} className="sticky top-0 z-50 border-b border-[#e7e6f0] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-50 border-b backdrop-blur ${
+          dark ? "border-white/10 bg-[#0A0038]/95 supports-[backdrop-filter]:bg-[#0A0038]/85" : "border-[#e7e6f0] bg-white/95 supports-[backdrop-filter]:bg-white/85"
+        }`}
+      >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <a href="/" className="flex items-center gap-2.5" aria-label="Cytron home">
+          <a href="/" className="flex min-h-11 items-center gap-2.5" aria-label="CYTRON home">
             <CytronLogo />
-            <span className="text-[15px] font-semibold tracking-wide text-[#0f1222]">CYTRON</span>
+            <span className={`text-[15px] font-semibold tracking-wide ${dark ? "text-white" : "text-[#0f1222]"}`}>CYTRON</span>
           </a>
           <nav className="hidden items-center gap-0.5 text-sm md:flex" aria-label="Primary">
             {HEADER_LINKS.map(({ label, href }) => {
@@ -132,13 +142,17 @@ export function SiteNav() {
                   key={href}
                   href={href}
                   aria-current={on ? "page" : undefined}
-                  className={`relative rounded-md px-3 py-1.5 transition-colors ${on ? "font-semibold text-[#0f1222]" : "text-[#4b5067] hover:bg-[#f6f5ff] hover:text-[#0f1222]"}`}
+                  className={`relative inline-flex min-h-11 items-center rounded-md px-3 transition-colors ${
+                    dark
+                      ? on ? "font-semibold text-white" : "text-white/80 hover:bg-white/10 hover:text-white"
+                      : on ? "font-semibold text-[#0f1222]" : "text-[#4b5067] hover:bg-[#f6f5ff] hover:text-[#0f1222]"
+                  }`}
                 >
                   {label}
                   {on && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-3 -bottom-[17px] h-[2px] rounded-full bg-[#3f37a2]"
+                      className={`absolute inset-x-3 -bottom-[10px] h-[2px] rounded-full ${dark ? "bg-[#C9CAFF]" : "bg-[#3f37a2]"}`}
                       transition={{ duration: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
@@ -147,15 +161,15 @@ export function SiteNav() {
             })}
           </nav>
           <div className="flex items-center gap-2">
-            <a href="/login" className="hidden rounded-md px-3 py-1.5 text-sm text-[#4b5067] transition-colors hover:text-[#0f1222] lg:inline-flex">
+            <a href="/login" className={`hidden min-h-11 items-center rounded-md px-3 text-sm transition-colors lg:inline-flex ${dark ? "text-white/80 hover:text-white" : "text-[#4b5067] hover:text-[#0f1222]"}`}>
               Client login
             </a>
-            <a href="/contact" onClick={() => track("lead_audit_started")} className={`hidden sm:inline-flex ${BTN_PRIMARY} !px-4 !py-2`}>
-              Free Assessment
+            <a href="/contact" onClick={() => track("lead_audit_started")} className={`hidden min-h-11 sm:inline-flex ${dark ? BTN_ON_DARK : BTN_PRIMARY} !px-4 !py-2.5`}>
+              Free Automation Assessment
             </a>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#e7e6f0] bg-white text-[#1a1d33] md:hidden"
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-md border md:hidden ${dark ? "border-white/20 bg-white/10 text-white" : "border-[#e7e6f0] bg-white text-[#1a1d33]"}`}
               aria-expanded={open}
               aria-controls="site-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -240,18 +254,19 @@ export function SiteNav() {
 
 export function SiteFooter() {
   const col = "mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#9a9db8]";
-  const link = "block py-1 text-sm text-[#c9cbe0] transition-colors hover:text-white";
+  const link = "flex min-h-11 items-center text-sm text-[#c9cbe0] transition-colors hover:text-white";
   return (
     <footer className="bg-[#0A0038] pb-24 text-white md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><CytronLogo size={28} /><span className="font-semibold">CYTRON</span></div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">Specialists in automating repetitive office tasks for trade, wholesale, e-commerce and warehouse operations. Run on our own servers. Gold Coast.</p>
-          <a href="/contact" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:underline">Free Automation Assessment <ChevronRight size={16} /></a>
+          <a href="/contact" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white hover:underline">Free Automation Assessment <ChevronRight size={16} /></a>
         </div>
         <div>
           <p className={col}>Company</p>
-          {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(({ label, href }) => <a key={href} href={href} className={link}>{label}</a>)}
+          {/* Services goes where the header sends it, so both always agree. */}
+          {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(({ label, href }) => <a key={href} href={label === "Services" ? SERVICES_OVERVIEW_HREF : href} className={link}>{label}</a>)}
         </div>
         <div>
           <p className={col}>Office tasks</p>
@@ -268,7 +283,17 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-[#9a9db8]">© {new Date().getFullYear()} Cytron · Gold Coast, Queensland, Australia</p>
+        <div className="mx-auto max-w-6xl px-5 py-6 text-xs text-[#9a9db8]">
+          <p>© {new Date().getFullYear()} Cytron · Gold Coast, Queensland, Australia</p>
+          {trustHasFooterDetails() && (
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[#c9cbe0]" aria-label="Business details">
+              {TRUST.abn && <li>ABN {TRUST.abn}</li>}
+              {TRUST.email && <li><a href={`mailto:${TRUST.email}`} className="inline-flex min-h-11 items-center hover:text-white">{TRUST.email}</a></li>}
+              {TRUST.phone && <li><a href={`tel:${TRUST.phoneHref ?? TRUST.phone.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-11 items-center hover:text-white">{TRUST.phone}</a></li>}
+              {TRUST.founderName && <li>Founder: {TRUST.founderName}</li>}
+            </ul>
+          )}
+        </div>
       </div>
     </footer>
   );
