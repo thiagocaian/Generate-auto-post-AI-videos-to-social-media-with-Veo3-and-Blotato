@@ -126,7 +126,7 @@ export function SiteNav() {
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 border-b backdrop-blur ${
-          dark ? "border-white/10 bg-[#0A0038]/95 supports-[backdrop-filter]:bg-[#0A0038]/85" : "border-[#e7e6f0] bg-white/95 supports-[backdrop-filter]:bg-white/85"
+          dark ? "border-white/10 bg-[#0A0038]" : "border-[#e7e6f0] bg-white/95 supports-[backdrop-filter]:bg-white/85"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">

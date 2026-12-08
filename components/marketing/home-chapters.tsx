@@ -222,7 +222,7 @@ export default function HomeChapters({ reduced }: { reduced: boolean; fine?: boo
     >
       <a
         href="#service-boxes"
-        className="absolute left-4 top-4 z-30 -translate-y-24 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-[#0B1020] focus:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-[#0B1020] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         Skip the service chapters
       </a>
