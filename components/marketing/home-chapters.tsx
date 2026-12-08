@@ -126,8 +126,8 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
       {c.slug ? (
         <a
           href={serviceHref(c.slug)}
-          aria-label={`See how Cytron automation works for ${c.eyebrow}`}
-          className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+          aria-label={`See how it works: ${c.eyebrow}`}
+          className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
         >
           See how it works
           <ChevronRight size={16} aria-hidden="true" />
@@ -135,7 +135,7 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
       ) : isLast ? (
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="/contact" onClick={() => track("lead_audit_started")} className={BTN_BRAND}>
-            Free Assessment
+            Free Automation Assessment
             <ChevronRight size={16} aria-hidden="true" />
           </a>
           <a href="#service-boxes" className={BTN_GHOST}>
@@ -143,13 +143,36 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
           </a>
         </div>
       ) : null}
+      {/* A booking CTA after every second service chapter (02, 04, 06). */}
+      {isService && c.step % 2 === 1 && (
+        <div className="mt-3">
+          <a href="/contact" onClick={() => track("lead_audit_started")} className={BTN_BRAND}>
+            Free Automation Assessment
+            <ChevronRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      )}
     </motion.div>
   );
 }
 
-function ChapterNav({ active, onJump }: { active: number; onJump: (chapter: number) => void }) {
+/** True while the chapter zone covers the middle of the viewport (so the pill bar is only live there). */
+function useInZone(root: React.RefObject<HTMLElement | null>) {
+  const [inZone, setInZone] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInZone(e.isIntersecting), { rootMargin: "-35% 0px -35% 0px", threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [root]);
+  return inZone;
+}
+
+function ChapterNav({ active, onJump, inZone }: { active: number; onJump: (chapter: number) => void; inZone: boolean }) {
   return (
-    <nav aria-label="Service chapters" className="pointer-events-auto">
+    // visibility:hidden outside the zone removes the pills from view and from the tab order together.
+    <nav aria-label="Service chapters" className={`pointer-events-auto transition-opacity duration-300 ${inZone ? "opacity-100" : "invisible opacity-0"}`}>
       <ol className="flex gap-1 rounded-full border border-white/10 bg-[#0A0038]/95 p-1 backdrop-blur-md lg:gap-1.5">
         {CHAPTERS.map((c, i) => {
           if (c.step < 0 || c.step >= SERVICE_NODE_COUNT) return null;
@@ -161,7 +184,7 @@ function ChapterNav({ active, onJump }: { active: number; onJump: (chapter: numb
                 onClick={() => onJump(i)}
                 aria-current={current ? "step" : undefined}
                 aria-label={`${String(c.step + 1).padStart(2, "0")} ${c.eyebrow}`}
-                className={`group flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums tracking-[0.12em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                className={`group flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 text-xs font-semibold tabular-nums tracking-[0.12em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   current ? "border-[#C9CAFF]/70 bg-white/10 text-white" : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
                 }`}
               >
@@ -180,6 +203,7 @@ export default function HomeChapters({ reduced }: { reduced: boolean; fine?: boo
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const active = useActiveChapter(trackRef);
+  const inZone = useInZone(sectionRef);
   const tone = CHAPTER_TONES[active] ?? CHAPTER_TONES[0];
 
   const jump = (chapter: number) => {
@@ -196,6 +220,12 @@ export default function HomeChapters({ reduced }: { reduced: boolean; fine?: boo
       style={{ backgroundColor: tone }}
       data-chapter-active={active}
     >
+      <a
+        href="#service-boxes"
+        className="absolute left-4 top-4 z-30 -translate-y-24 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-[#0B1020] focus:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        Skip the service chapters
+      </a>
       <h2 id="story-title" className="sr-only">
         What Cytron automation takes off your plate, one kind of business at a time
       </h2>
@@ -208,9 +238,10 @@ export default function HomeChapters({ reduced }: { reduced: boolean; fine?: boo
         <ContourBackdrop tone={tone} line={LOGO_SOFT} reduced={reduced} scrollRef={sectionRef} />
       </div>
       {/* Chapter nav lives above the text so copy never runs over it. */}
-      <div className="pointer-events-none sticky top-16 z-20 h-0">
-        <div className="pointer-events-auto absolute left-4 right-4 top-3 flex justify-center lg:left-auto lg:right-8 lg:top-[calc(100svh-4rem-4.25rem)]">
-          <ChapterNav active={active} onJump={jump} />
+      {/* Desktop only: on phones the bar would cover the copy, so the chapters and the skip link do the job there. */}
+      <div className="pointer-events-none sticky top-16 z-20 hidden h-0 lg:block">
+        <div className="pointer-events-auto absolute right-8 top-4 flex justify-end">
+          <ChapterNav active={active} onJump={jump} inZone={inZone} />
         </div>
       </div>
 
