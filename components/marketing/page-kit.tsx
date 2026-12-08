@@ -54,9 +54,9 @@ export function PageIntro({
 // On the deep-indigo CTA band the buttons invert: white with indigo text, and a
 // translucent white secondary.
 const BTN_PRIMARY_ON_DARK =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#F9D6F9]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#F9D6F9]";
 const BTN_SECONDARY_ON_DARK =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20";
 
 export function PrimaryLink({ href, children, onDark = false }: { href: string; children: React.ReactNode; onDark?: boolean }) {
   return (
@@ -73,7 +73,7 @@ export function SecondaryLink({ href, children, onDark = false }: { href: string
 
 export function TextLink({ href, children, onDark = false }: { href: string; children: React.ReactNode; onDark?: boolean }) {
   return (
-    <a href={href} className={`inline-flex items-center gap-1 text-sm font-semibold transition-colors ${onDark ? "text-[#E0C6F4] hover:text-white" : "text-[#3f37a2] hover:text-[#352e8c]"}`}>
+    <a href={href} className={`inline-flex min-h-11 items-center gap-1 text-sm font-semibold transition-colors ${onDark ? "text-[#E0C6F4] hover:text-white" : "text-[#3f37a2] hover:text-[#352e8c]"}`}>
       {children}
       <ChevronRight size={15} />
     </a>

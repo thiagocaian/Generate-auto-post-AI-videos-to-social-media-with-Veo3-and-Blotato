@@ -23,7 +23,7 @@ function Chip({
       initial={reduced ? false : { opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: reduced ? 0 : delay, duration: reduced ? 0 : 0.35, ease: "easeOut" }}
-      className={`inline-flex items-center gap-1.5 text-[11px] font-medium leading-none sm:text-xs ${className ?? ""}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-medium leading-none sm:text-xs ${className ?? ""}`}
     >
       {children}
     </motion.span>

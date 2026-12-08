@@ -100,7 +100,7 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
   return (
     <motion.div {...reveal} className="pointer-events-auto w-full max-w-[44rem] lg:w-auto">
       {inlineImage && media && <ChapterImage media={media} />}
-      <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A5A6FF]">
+      <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#A5A6FF]">
         {isService ? (
           <>
             <span className="tabular-nums text-white">{String(c.step + 1).padStart(2, "0")}</span>
@@ -161,7 +161,7 @@ function ChapterNav({ active, onJump }: { active: number; onJump: (chapter: numb
                 onClick={() => onJump(i)}
                 aria-current={current ? "step" : undefined}
                 aria-label={`${String(c.step + 1).padStart(2, "0")} ${c.eyebrow}`}
-                className={`group flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11px] font-semibold tabular-nums tracking-[0.12em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                className={`group flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums tracking-[0.12em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   current ? "border-[#C9CAFF]/70 bg-white/10 text-white" : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
                 }`}
               >

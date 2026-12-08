@@ -91,7 +91,7 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
             <Icon size={19} color="#C9CAFF" strokeWidth={2} />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A5A6FF]">Step {step + 1} of 4</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A5A6FF]">Step {step + 1} of 4</p>
             <AnimatePresence mode="wait" initial={false}>
               <motion.p key={step} {...(reduced ? {} : enter)} className="font-[family-name:var(--font-display)] text-[1.75rem] font-bold uppercase leading-[0.95] text-white">
                 {S.title}
@@ -104,7 +104,7 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
         <div className="relative rounded-[2.6rem] border border-white/20 bg-[#0d0640] p-2.5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
           <div className="relative h-[30rem] overflow-hidden rounded-[2.1rem] bg-gradient-to-b from-[#1b0c5c] to-[#120848] px-3.5 pb-4 pt-8">
             <div className="absolute left-1/2 top-2.5 h-4 w-20 -translate-x-1/2 rounded-full bg-black/60" />
-            <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">After the shift</p>
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white/60">After the shift</p>
             <div className="flex flex-col gap-2.5">
               {/* 1. Voice note */}
               <div className={`${card} flex items-center gap-3`}>
@@ -127,7 +127,7 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
                   <motion.div key="note" {...(reduced ? {} : enter)} className={card}>
                     <div className="flex items-center justify-between">
                       <p className="text-[15px] font-bold text-white">Progress note</p>
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${step >= 2 ? "bg-emerald-400/20 text-emerald-300" : "bg-[#C9CAFF]/15 text-[#C9CAFF]"}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${step >= 2 ? "bg-emerald-400/20 text-emerald-300" : "bg-[#C9CAFF]/15 text-[#C9CAFF]"}`}>
                         {step >= 2 ? "Approved" : "Draft"}
                       </span>
                     </div>
@@ -168,7 +168,7 @@ export default function NdisPhoneStory({ reduced }: { reduced: boolean }) {
                   >
                     <div className="flex items-center justify-between">
                       <p className="text-[15px] font-bold text-white">Invoice</p>
-                      <span className="rounded-full bg-[#C9CAFF]/15 px-2 py-0.5 text-[11px] font-bold text-[#C9CAFF]">Draft, ready to check</span>
+                      <span className="rounded-full bg-[#C9CAFF]/15 px-2 py-0.5 text-xs font-bold text-[#C9CAFF]">Draft, ready to check</span>
                     </div>
                     <div className="mt-2.5 space-y-1.5">
                       {["Support item", "Hours", "Shift date"].map((l) => (

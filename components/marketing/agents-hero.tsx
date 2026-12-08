@@ -237,7 +237,7 @@ export function AgentsHero({
         </div>
         <motion.p
           {...rise(0.3)}
-          className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70"
+          className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.22em] text-white/70"
           aria-hidden="true"
         >
           <motion.span

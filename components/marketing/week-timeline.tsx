@@ -40,7 +40,7 @@ export default function WeekTimeline() {
               {...fade(0.1)}
               className={`max-w-md rounded-lg border border-[#e7e6f0] bg-white px-4 py-3 text-[14.5px] leading-relaxed text-[#1a1d33]`}
             >
-              <span className="mb-0.5 block text-[11px] font-semibold text-[#4b5067]">{w.from}</span>
+              <span className="mb-0.5 block text-xs font-semibold text-[#4b5067]">{w.from}</span>
               {w.msg}
             </motion.div>
             {w.reply && (
@@ -48,7 +48,7 @@ export default function WeekTimeline() {
                 {...fade(0.5)}
                 className="ml-auto max-w-sm rounded-lg bg-[#3f37a2] px-4 py-3 text-[14.5px] leading-relaxed text-white sm:ml-12"
               >
-                <span className="mb-0.5 block text-[11px] font-semibold text-white/85">Auto-reply · 40s later</span>
+                <span className="mb-0.5 block text-xs font-semibold text-white/85">Auto-reply · 40s later</span>
                 {w.reply}
               </motion.div>
             )}

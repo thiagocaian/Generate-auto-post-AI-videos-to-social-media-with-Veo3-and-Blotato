@@ -18,7 +18,7 @@ export default function ServiceCardGrid() {
           <div className="flex flex-1 flex-col px-5 pb-6 pt-5">
             <h3 className="text-lg font-semibold text-[#0f1222]"><span className="whitespace-nowrap">{s.title}</span></h3>
             <p className="mt-1.5 flex-1 text-[15px] leading-relaxed text-[#4b5067]">{s.line}</p>
-            <a href={serviceHref(s.slug)} aria-label={`See how Cytron automation works for ${s.title}`} className={`${BTN_SECONDARY} mt-5 self-start`}>
+            <a href={serviceHref(s.slug)} aria-label={`See how it works: ${s.title}`} className={`${BTN_SECONDARY} mt-5 min-h-11 self-start`}>
               See how it works
               <ChevronRight size={16} aria-hidden="true" />
             </a>

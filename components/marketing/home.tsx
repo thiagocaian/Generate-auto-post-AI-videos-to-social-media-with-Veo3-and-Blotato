@@ -8,6 +8,7 @@ import HomeScrollHero from "@/components/marketing/home-scroll-hero";
 import WeekMetrics from "@/components/marketing/week-metrics";
 import { CtaBand, TextLink } from "@/components/marketing/page-kit";
 import ServiceCardGrid from "@/components/marketing/service-card";
+import TrustSection from "@/components/marketing/trust-section";
 import { LEGACY_HASHES } from "@/lib/site-routes";
 
 const TOOLS = ["Xero", "MYOB", "Shopify", "HubSpot", "Google Workspace", "Microsoft 365", "Shipping", "Automation"];
@@ -56,14 +57,19 @@ export default function Home() {
             <Eyebrow dark>Pricing</Eyebrow>
             <p className="text-[22px] font-semibold tracking-tight text-white sm:text-[26px]">Office tasks. Pay for what works.</p>
           </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-[#D9D4F0]">
-            {["Starter $349/mo", "Growth $649/mo", "Business $999/mo", "Enterprise $1,499+/mo"].map((t) => (
-              <li key={t} className="flex items-center gap-2"><Check size={16} className="text-emerald-400" />{t}</li>
-            ))}
-          </ul>
-          <TextLink href="/pricing" onDark>See pricing</TextLink>
+          <div>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-[#D9D4F0]">
+              {["Starter $349/mo", "Growth $649/mo", "Business $999/mo", "Enterprise $1,499+/mo", "+ setup from $990"].map((t) => (
+                <li key={t} className="flex items-center gap-2"><Check size={16} className="text-emerald-400" aria-hidden="true" />{t}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-[#C9CAFF]">Prices in AUD, ex GST where applicable.</p>
+          </div>
+          <div className="shrink-0 whitespace-nowrap"><TextLink href="/pricing" onDark>See pricing</TextLink></div>
         </div>
       </section>
+
+      <TrustSection />
 
       <CtaBand secondary={{ href: "/how-it-works", label: "How it works" }} />
     </div>
