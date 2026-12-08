@@ -7,6 +7,14 @@ import { AgentsHero, AgentsStaticHero, BTN_BRAND, useFinePointer } from "@/compo
 import HomeChapters from "@/components/marketing/home-chapters";
 import { STAGED_TITLE_CLASS, StagedTitle } from "@/components/marketing/home-editorial";
 import { displayFont } from "@/lib/fonts";
+import { HERO } from "@/components/marketing/agents-hero";
+
+/** Home hero copy: what Cytron does, for whom, where. Every claim is already on the site (pricing, services, footer, JSON-LD). */
+export const HOME_HERO = {
+  eyebrow: "Cytron automation, Gold Coast",
+  lead: "Cytron automation uses AI to take repetitive office and admin tasks off small businesses on the Gold Coast: trade, wholesale, e-commerce, warehouse and NDIS providers. Start with a free assessment.",
+  secondaryLabel: "See who it helps",
+};
 
 /*
  * Home top: the /ai-agents hero (same copy, buttons, SCROLL hint and blurred
@@ -60,7 +68,10 @@ export default function HomeScrollHero() {
     fine,
     headingId: "home-title",
     secondaryHref: "#hero-story",
-    secondaryLabel: "See what the agents do",
+    secondaryLabel: HOME_HERO.secondaryLabel,
+    eyebrow: HOME_HERO.eyebrow,
+    lead: HOME_HERO.lead,
+    decorativeHeading: true,
     title: <StagedTitle reduced={reduced} />,
     titleClassName: STAGED_TITLE_CLASS,
     eyebrowClassName: "text-[#A5A6FF]",
@@ -70,12 +81,14 @@ export default function HomeScrollHero() {
   return (
     <>
       <section id="hero" aria-labelledby="home-title" className={`relative bg-[#0A0038] ${displayFont.variable}`}>
+        {/* The page's one H1. The two staged copies below are decorative (aria-hidden), whichever one is shown. */}
+        <h1 id="home-title" className="sr-only">{HERO.title}</h1>
         {reduced ? (
-          <AgentsStaticHero {...heroProps} architecture={false} />
+          <AgentsStaticHero {...heroProps} architecture={false} still />
         ) : (
           <>
             <div className="lg:hidden">
-              <AgentsStaticHero {...heroProps} architecture={false} />
+              <AgentsStaticHero {...heroProps} title={<StagedTitle reduced />} architecture={false} still />
             </div>
             <div ref={introRef} className="relative hidden h-[calc(100svh-4rem)] lg:block">
               <motion.div className="h-full" style={{ opacity: introOp }}>

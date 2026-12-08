@@ -108,10 +108,17 @@ export function AgentsHero({
   titleClassName,
   eyebrowClassName = "text-[#E0C6F4]",
   primaryClassName = BTN_LIGHT,
+  eyebrow = HERO.eyebrow,
+  lead = HERO.lead,
+  decorativeHeading = false,
 }: {
   reduced: boolean;
   fine: boolean;
   progress: MotionValue<number>;
+  eyebrow?: string;
+  lead?: React.ReactNode;
+  /** Render the title as an aria-hidden div, so the page keeps a single H1 elsewhere. */
+  decorativeHeading?: boolean;
   headingId?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
@@ -162,6 +169,7 @@ export function AgentsHero({
     animate: { opacity: 1, y: 0 },
     transition: reduced ? { duration: 0 } : { duration: 0.9, delay, ease: EASE },
   });
+  const Title = decorativeHeading ? motion.div : motion.h1;
 
   return (
     <div data-arch-host className="relative isolate h-[calc(100svh-4rem)] overflow-hidden lg:h-[calc(100svh-4rem)]">
@@ -202,17 +210,19 @@ export function AgentsHero({
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[32rem] -translate-y-1/2 bg-[radial-gradient(55%_70%_at_50%_50%,rgba(10,0,56,0.88)_0%,rgba(10,0,56,0.55)_42%,rgba(10,0,56,0)_75%)]" aria-hidden="true" />
         <div className="relative">
           <motion.p {...rise(0)} className={`mb-5 text-xs font-semibold uppercase tracking-[0.18em] ${eyebrowClassName}`}>
-            {HERO.eyebrow}
+            {eyebrow}
           </motion.p>
-          <motion.h1
-            id={headingId}
+          <Title
+            id={decorativeHeading ? undefined : headingId}
+            aria-hidden={decorativeHeading ? true : undefined}
             {...rise(0)}
             className={titleClassName ?? "max-w-4xl text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"}
           >
             {title ?? HERO.title}
-          </motion.h1>
-          <motion.div {...rise(0.15)} className="mt-6">
-            <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">{HERO.lead}</p>
+          </Title>
+          {/* The lead is plain text, never animated in: it is the first thing read and the LCP candidate. */}
+          <div className="mt-6">
+            <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">{lead}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3" style={{ pointerEvents: "auto" }}>
               <Magnetic enabled={fine && !reduced}>
                 <AssessmentLink className={primaryClassName}>Free Automation Assessment</AssessmentLink>
@@ -223,7 +233,7 @@ export function AgentsHero({
                 </a>
               </Magnetic>
             </div>
-          </motion.div>
+          </div>
         </div>
         <motion.p
           {...rise(0.3)}
@@ -256,7 +266,16 @@ export function AgentsStaticHero({
   titleClassName,
   eyebrowClassName = "text-[#E0C6F4]",
   primaryClassName = BTN_LIGHT,
+  eyebrow = HERO.eyebrow,
+  lead = HERO.lead,
+  decorativeHeading = false,
+  still = false,
 }: {
+  eyebrow?: string;
+  lead?: React.ReactNode;
+  decorativeHeading?: boolean;
+  /** No entrance animation at all: all copy is painted on first render (mobile LCP). */
+  still?: boolean;
   title?: React.ReactNode;
   titleClassName?: string;
   eyebrowClassName?: string;
@@ -272,24 +291,26 @@ export function AgentsStaticHero({
 }) {
   const lg = useIsLg();
   const rise = (delay: number) => ({
-    initial: reduced ? (false as const) : { opacity: 0, y: 26 },
+    initial: reduced || still ? (false as const) : { opacity: 0, y: 26 },
     animate: { opacity: 1, y: 0 },
-    transition: reduced ? { duration: 0 } : { duration: 0.9, delay, ease: EASE },
+    transition: reduced || still ? { duration: 0 } : { duration: 0.9, delay, ease: EASE },
   });
+  const Title = decorativeHeading ? motion.div : motion.h1;
   return (
     <div className="bg-[#0A0038] px-5 pb-12 pt-14 text-center lg:mx-auto lg:max-w-5xl lg:pt-20 lg:pb-16">
       <motion.p {...rise(0)} className={`mb-5 text-xs font-semibold uppercase tracking-[0.18em] ${eyebrowClassName}`}>
-        {HERO.eyebrow}
+        {eyebrow}
       </motion.p>
-      <motion.h1
-        id={headingId}
+      <Title
+        id={decorativeHeading ? undefined : headingId}
+        aria-hidden={decorativeHeading ? true : undefined}
         {...rise(0)}
         className={titleClassName ?? "text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl"}
       >
         {title ?? HERO.title}
-      </motion.h1>
+      </Title>
       <motion.div {...rise(0.15)}>
-        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0]">{HERO.lead}</p>
+        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0]">{lead}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Magnetic enabled={fine && !reduced}>
             <AssessmentLink className={primaryClassName}>Free Automation Assessment</AssessmentLink>
