@@ -86,8 +86,11 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
   const isService = c.step >= 0 && c.step < SERVICE_NODE_COUNT;
   const isLast = c.step >= SERVICE_NODE_COUNT;
   const media = CHAPTER_MEDIA[chapterKey(c.step, c.slug)];
+  // Reduced motion must end visible with no transform. The first (server) render does not know the
+  // preference, so the hidden start state is already in the DOM: animate to visible instantly instead
+  // of dropping the props, otherwise the text stays at opacity 0 / translateY(40px).
   const reveal = reduced
-    ? {}
+    ? { initial: false as const, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
     : {
         initial: { opacity: 0, y: 40 },
         whileInView: { opacity: 1, y: 0 },
