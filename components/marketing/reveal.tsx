@@ -33,7 +33,13 @@ export function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced || typeof IntersectionObserver === "undefined") return;
+    // Reduced motion can be detected after the first effect run (the hook stays
+    // false through hydration): always put the block back in the visible state.
+    if (reduced) {
+      setPhase("visible");
+      return;
+    }
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.92) return; // already in view or above: leave it alone
     setPhase("waiting");
@@ -50,7 +56,7 @@ export function Reveal({
     return () => io.disconnect();
   }, [reduced]);
 
-  const hidden = phase === "waiting";
+  const hidden = phase === "waiting" && !reduced;
   return (
     <Tag
       ref={ref}
@@ -59,7 +65,7 @@ export function Reveal({
       style={{
         opacity: hidden ? 0 : 1,
         transform: hidden ? "translate3d(0, 12px, 0)" : "none",
-        transition: phase === "shown" ? `opacity 0.5s ease-out ${delay}s, transform 0.5s ease-out ${delay}s` : "none",
+        transition: phase === "shown" && !reduced ? `opacity 0.5s ease-out ${delay}s, transform 0.5s ease-out ${delay}s` : "none",
       }}
     >
       {children}

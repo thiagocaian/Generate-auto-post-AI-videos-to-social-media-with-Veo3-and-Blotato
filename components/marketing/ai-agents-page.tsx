@@ -155,21 +155,26 @@ function useShift(v: MotionValue<number>, px: number) {
 }
 
 function reveal(reduced: boolean, delay = 0, y = 14) {
+  // `reduced` is only known after hydration, so `initial` below has already been
+  // rendered hidden by then: under reduced motion we animate straight to visible
+  // (zero duration) instead of waiting for the block to scroll into view.
+  if (reduced) return { initial: false as const, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } };
   return {
-    initial: reduced ? (false as const) : { opacity: 0, y },
+    initial: { opacity: 0, y },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.2 },
-    transition: reduced ? { duration: 0 } : { duration: 0.5, delay, ease: EASE },
+    transition: { duration: 0.5, delay, ease: EASE },
   };
 }
 
 /** Photos stay painted even if whileInView is late or missed (iOS Safari). */
 function revealMedia(reduced: boolean, delay = 0.08, y = 14) {
+  if (reduced) return { initial: false as const, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } };
   return {
-    initial: reduced ? (false as const) : { opacity: 1, y },
+    initial: { opacity: 1, y },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.05, margin: "80px 0px 80px 0px" },
-    transition: reduced ? { duration: 0 } : { duration: 0.5, delay, ease: EASE },
+    transition: { duration: 0.5, delay, ease: EASE },
   };
 }
 
