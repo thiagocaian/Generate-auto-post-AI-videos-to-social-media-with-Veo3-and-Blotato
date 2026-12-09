@@ -4,7 +4,7 @@
 // Wording rule: only tasks, tools and claims already on the public site. No
 // numbers, client names, certifications or NDIS registration claims.
 //
-// Photos live in public/how-it-works/: licensed Magnific photos, except office (still an unlicensed preview).
+// Photos live in public/how-it-works/ (licensed Magnific downloads; see lib/home-chapter-media.ts).
 // Preview only: Thiago must download the licensed free versions and replace
 // the files before any production publish.
 
@@ -39,7 +39,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     slug: "office",
     title: "Office / admin",
     line: "Calls, messages and invoices pile up.",
-    alt: "Two people reviewing documents together at an office desk",
+    alt: "A small business owner in glasses reading a report beside an open laptop at a table",
     metaTitle: "Office / admin automation | How it works | CYTRON",
     metaDescription: "How Cytron automation handles repetitive office and admin work: missed calls and messages, bookings, reminders, invoices and lead capture.",
     headline: "Office and admin work that",

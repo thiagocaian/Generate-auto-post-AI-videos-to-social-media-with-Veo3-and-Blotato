@@ -23,8 +23,8 @@
  * Closing chapter: licensed Magnific premium download 289246390 (150 credits,
  * approved by Thiago on 2026-12-09), 1600 px WebP export.
  *
- * STILL UNLICENSED (preview only, replace before any production publish):
- * office uses the /how-it-works office still (see public/how-it-works/UNLICENSED.txt).
+ * Office chapter: licensed Magnific download 25777121 (free-photo, 40 credits,
+ * approved by Thiago on 2026-12-09), 1600 px WebP export.
  */
 
 import type { ServiceSlug } from "@/lib/how-it-works-services";
@@ -37,18 +37,18 @@ export type ChapterMedia = {
   height: number;
   alt: string;
   focus?: { desktop?: string; mobile?: string };
-  licence: "client" | "licensed" | "unlicensed-preview";
+  licence: "client" | "licensed";
 };
 
 export const CHAPTER_MEDIA: Record<ChapterKey, ChapterMedia | null> = {
   intro: null,
   office: {
-    src: "/how-it-works/office.webp",
-    width: 626,
-    height: 417,
-    alt: "Two people reviewing documents together at an office desk",
-    focus: { desktop: "50% 50%", mobile: "50% 40%" },
-    licence: "unlicensed-preview",
+    src: "/home-chapters/office-25777121.webp",
+    width: 1600,
+    height: 1067,
+    alt: "A small business owner in glasses reading a report beside an open laptop at a table",
+    focus: { desktop: "60% 50%", mobile: "60% 45%" },
+    licence: "licensed",
   },
   trade: {
     src: "/home-chapters/trade-32846371.webp",

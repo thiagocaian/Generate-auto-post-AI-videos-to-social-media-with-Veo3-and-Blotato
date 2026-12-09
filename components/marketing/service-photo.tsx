@@ -1,11 +1,9 @@
 import Image from "next/image";
 
 /*
- * Photos in public/how-it-works/: trade, wholesale, ecommerce, warehouse and
- * ndis are 1600 px exports of licensed Magnific downloads (ids 32846371,
- * 25855882, 27999657, 45327626, 26383133). office is still an UNLICENSED
- * Magnific / Freepik preview still (see public/how-it-works/UNLICENSED.txt):
- * preview only, replace it before any production publish.
+ * Photos in public/how-it-works/ are 1600 px exports of licensed Magnific
+ * downloads (ids 25777121 office, 32846371 trade, 25855882 wholesale,
+ * 27999657 ecommerce, 45327626 warehouse, 26383133 ndis).
  *
  * Photos stay in document flow at opacity 1. No whileInView fade, so they are
  * visible on first paint without depending on an IntersectionObserver (same

@@ -1,7 +1,0 @@
-Only office.webp / office.avif in this folder are still UNLICENSED
-Magnific / Freepik preview stills — preview only. Do not publish to
-production until Thiago picks and downloads a licensed office photo.
-
-trade, wholesale, ecommerce, warehouse and ndis (webp + avif, 1600 px)
-are exports of licensed Magnific downloads (ids 32846371, 25855882,
-27999657, 45327626, 26383133), replaced 2026-12-09.
