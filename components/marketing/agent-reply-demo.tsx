@@ -81,7 +81,7 @@ export default function AgentReplyDemo({ reduced }: { reduced: boolean }) {
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${done || on ? "border-[#C9CAFF]/60 bg-[#5B5CF6] text-white" : "border-white/20 text-[#C9CAFF]"}`}>
                     {done && !on ? <Check size={16} strokeWidth={2.6} aria-hidden="true" /> : <s.icon size={16} aria-hidden="true" />}
                   </span>
-                  <span className="font-[family-name:var(--font-display)] text-[1.6rem] font-bold uppercase leading-none text-white">{s.title}</span>
+                  <span className="font-[family-name:var(--font-display)] text-[1.4rem] font-bold uppercase leading-none text-white sm:text-[1.6rem]">{s.title}</span>
                 </li>
               );
             })}
