@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { isProtectedAppPath } from '@/lib/security/protected-routes'
+import { isRetiredAppPath } from '@/lib/security/retired-routes'
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname
@@ -58,6 +59,15 @@ export async function middleware(request: NextRequest) {
     // Already logged in → redirect away from login
     if (isLoginPage) {
       return NextResponse.redirect(new URL('/dashboard', request.url))
+    }
+
+    // Old field-service screens stay in the repo but are not part of the portal.
+    if (isRetiredAppPath(pathname)) {
+      const redirect = NextResponse.redirect(new URL('/dashboard', request.url))
+      response.cookies.getAll().forEach(cookie => {
+        redirect.cookies.set(cookie.name, cookie.value)
+      })
+      return redirect
     }
 
     return response

@@ -13,6 +13,7 @@ export default defineConfig({
   test: {
     include: [
       'lib/security/**/*.test.ts',
+      'lib/portal/**/*.test.ts',
       'lib/validation/**/*.test.ts',
       'lib/inbound/**/*.test.ts',
       'lib/notify.test.ts',
