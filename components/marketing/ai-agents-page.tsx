@@ -274,7 +274,7 @@ function Features({ reduced }: { reduced: boolean }) {
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   };
   return (
-    <section id="how-agents-work" className="cytron-contours scroll-mt-24 py-4 sm:py-8" style={{ "--contour-alpha": 0.16, "--contour-x": "30%" } as React.CSSProperties} aria-label="What the agents do">
+    <section id="how-agents-work" className="scroll-mt-24 bg-[#0A0038] py-4 sm:py-8" aria-label="What the agents do">
       <div className="mx-auto max-w-[1536px] lg:grid lg:grid-cols-12 lg:pr-16">
         <nav
           aria-label="Agent features"
