@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
+import { Reveal } from "@/components/marketing/reveal";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { LiquidGlass } from "@/components/marketing/glass";
 import { Accent, Eyebrow } from "@/components/site";
@@ -21,11 +22,11 @@ function formatStat(n: number, prefix: string, suffix: string) {
 function CountUp({ target, prefix, suffix, start, reduced }: { target: number; prefix: string; suffix: string; start: boolean; reduced: boolean }) {
   const [n, setN] = useState(reduced ? target : 0);
   useEffect(() => {
-    if (!start) return;
     if (reduced) {
-      setN(target);
+      setN(target); // reduced motion: show the real number straight away
       return;
     }
+    if (!start) return;
     let raf = 0;
     const duration = 1400;
     let t0 = 0;
@@ -48,24 +49,18 @@ export default function StatsSection() {
   const reduced = useReducedMotionSafe();
 
   return (
-    <section id="numbers" ref={ref} className="cytron-band-navy px-5 py-20 sm:py-24">
+    <section id="numbers" ref={ref} className="cytron-band-navy cytron-contours cytron-inner-dark px-5 py-20 sm:py-24" style={{ "--contour-alpha": 0.26, "--contour-x": "75%" } as React.CSSProperties}>
       <div className="mx-auto max-w-6xl">
-      <Eyebrow dark>Why it matters</Eyebrow>
+      <Eyebrow dark soft>Why it matters</Eyebrow>
       <h2 className="max-w-3xl text-[28px] font-semibold leading-snug tracking-tight text-white sm:text-[36px]">
         Busy operations, <Accent>big expectations</Accent>.
       </h2>
-      <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#D9D4F0]">
+      <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#C9CAFF]">
         Customers expect fast replies and easy payments. Trade, wholesale and fulfilment teams still handle a lot of that by hand. That gap is where automation pays for itself.
       </p>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {STATS.map((s, i) => (
-          <motion.div
-            key={s.link}
-            initial={reduced ? false : { opacity: 0, y: 8 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ delay: reduced ? 0 : i * 0.08, duration: 0.35, ease: "easeOut" }}
-            className="h-full"
-          >
+          <Reveal key={s.link} delay={i * 0.08} className="h-full">
             <LiquidGlass reduced={reduced} lite fill panelClassName="p-6" sheenDelay={`${i * 0.9 + 0.7}s`}>
               <div className="flex h-full flex-col">
                 <p className="text-4xl font-semibold tracking-tight text-[#0f1222]">
@@ -78,10 +73,10 @@ export default function StatsSection() {
                 </a>
               </div>
             </LiquidGlass>
-          </motion.div>
+          </Reveal>
         ))}
       </div>
-      <p className="mt-6 text-sm text-[#D9D4F0]">On the Coast, health care employment grew 18.5% and construction 12.9% in the year to August 2025 (<a href="https://www.jobsandskills.gov.au/sites/default/files/2025-10/Industry%20Profile%20Gold%20Coast.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-white underline underline-offset-2">Jobs and Skills Australia</a>). The office work behind that demand is still repetitive.</p>
+      <p className="mt-6 text-sm text-[#C9CAFF]">On the Coast, health care employment grew 18.5% and construction 12.9% in the year to August 2025 (<a href="https://www.jobsandskills.gov.au/sites/default/files/2025-10/Industry%20Profile%20Gold%20Coast.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-white underline underline-offset-2">Jobs and Skills Australia</a>). The office work behind that demand is still repetitive.</p>
       </div>
     </section>
   );
