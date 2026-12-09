@@ -34,7 +34,7 @@ export function PageIntro({
     transition: reduced ? { duration: 0 } : { delay: d, duration: 0.4, ease: "easeOut" as const },
   });
   return (
-    <section className="cytron-page-intro cytron-contours relative overflow-hidden" style={{ "--contour-alpha": 0.3 } as React.CSSProperties}>
+    <section className="cytron-page-intro relative overflow-hidden">
       <div className={`relative z-10 mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-14 sm:pb-20 sm:pt-20 ${aside ? "lg:grid-cols-[1.1fr_0.9fr] lg:items-center" : ""}`}>
         <div>
           {crumb && <div className="mb-6">{crumb}</div>}
@@ -91,9 +91,9 @@ export function CtaBand({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="py-16 sm:py-20">
       <Reveal className="mx-auto max-w-6xl px-5">
-        <div className="cytron-contours cytron-inner-dark flex flex-col items-start justify-between gap-8 overflow-hidden rounded-2xl border border-white/15 p-8 sm:p-10 lg:flex-row lg:items-center" style={{ "--contour-alpha": 0.32, "--contour-x": "20%" } as React.CSSProperties}>
+        <div className="cytron-inner-dark flex flex-col items-start justify-between gap-8 overflow-hidden rounded-2xl border border-white/15 p-8 sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#A5A6FF]">Free Automation Assessment</p>
             <h2 className="text-[26px] font-semibold leading-snug tracking-tight text-white sm:text-[32px]">{title}</h2>

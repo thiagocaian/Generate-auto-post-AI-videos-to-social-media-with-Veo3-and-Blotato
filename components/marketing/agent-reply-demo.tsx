@@ -63,7 +63,7 @@ export default function AgentReplyDemo({ reduced }: { reduced: boolean }) {
   const bubble = "rounded-2xl border border-white/12 bg-white/[0.06] px-3.5 py-3 text-[13.5px] leading-snug text-[#C9CAFF]";
 
   return (
-    <section ref={ref} className="cytron-contours py-16 sm:py-24" aria-labelledby="agent-demo-title" style={{ "--contour-alpha": 0.2, "--contour-x": "70%" } as React.CSSProperties}>
+    <section ref={ref} className="py-16 sm:py-24" aria-labelledby="agent-demo-title">
       <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 lg:grid-cols-[1fr_auto] lg:gap-20">
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#A5A6FF]">Example</p>

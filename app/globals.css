@@ -321,26 +321,19 @@ html {
 /* Inner pages: the home's contour lines, drawn once and not moving
  * (public/home-contours.svg, #A5A6FF). Sits under the content of its
  * section; softened toward the left where the copy is. No JS, no GPU. */
-.cytron-contours {
-  position: relative;
-  isolation: isolate;
-  background-color: #0A0038;
+/* Inner pages: the moving contour backdrop is one fixed layer behind the page
+ * (components/marketing/inner-contours.tsx), so sections have no fill of their own. */
+.cytron-inner-backdrop > div { position: absolute; inset: 0; }
+
+/* Copy that sits straight on the moving lines (not inside a card) uses the logo
+ * palette: white headings, #C9CAFF body and accents, #A5A6FF small caps. */
+.cytron-on-dark :is(h2, h3, h4, summary):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *)) {
+  color: #FFFFFF;
 }
-.cytron-contours::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  /* The lines are a mask over a flat logo colour, not a background image: a
-   * background image this large would count as the page's LCP element and wait
-   * on the SVG download. The colour fades toward the left, where the copy is. */
-  background: linear-gradient(90deg, rgba(165, 166, 255, 0.35) 0%, #A5A6FF 65%);
-  -webkit-mask: url("/home-contours.svg") var(--contour-x, 50%) var(--contour-y, 50%) / cover no-repeat;
-  mask: url("/home-contours.svg") var(--contour-x, 50%) var(--contour-y, 50%) / cover no-repeat;
-  opacity: var(--contour-alpha, 0.3);
+.cytron-on-dark :is(p, li, dt, dd, span, a):not([class*="bg-white"]):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *, [class*="bg-white"] *)):is([class*="text-[#0f1222]"], [class*="text-[#1a1d33]"], [class*="text-[#2e3248]"], [class*="text-[#4b5067]"], [class*="text-[#3f37a2]"], [class*="text-[#352e8c]"]) {
+  color: #C9CAFF;
 }
-/* Inner-page dark bands: highlight words in the logo periwinkle. */
+.cytron-on-dark h2 .text-\[\#3f37a2\],
 .cytron-inner-dark h2 .text-\[\#3f37a2\] {
   color: #C9CAFF;
 }

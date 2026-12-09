@@ -19,7 +19,7 @@ export default function ContactPage() {
   const reduced = useReducedMotionSafe();
   return (
     <div>
-      <section id="audit" className="cytron-page-intro cytron-contours relative overflow-hidden" style={{ "--contour-alpha": 0.28 } as React.CSSProperties}>
+      <section id="audit" className="cytron-page-intro relative overflow-hidden">
         <div className="relative z-10 mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#A5A6FF]">Contact · Free Automation Assessment</p>

@@ -49,7 +49,7 @@ export default function StatsSection() {
   const reduced = useReducedMotionSafe();
 
   return (
-    <section id="numbers" ref={ref} className="cytron-band-navy cytron-contours cytron-inner-dark px-5 py-20 sm:py-24" style={{ "--contour-alpha": 0.26, "--contour-x": "75%" } as React.CSSProperties}>
+    <section id="numbers" ref={ref} className="cytron-on-dark px-5 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl">
       <Eyebrow dark soft>Why it matters</Eyebrow>
       <h2 className="max-w-3xl text-[28px] font-semibold leading-snug tracking-tight text-white sm:text-[36px]">

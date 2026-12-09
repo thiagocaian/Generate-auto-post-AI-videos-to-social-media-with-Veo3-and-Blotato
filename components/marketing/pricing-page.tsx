@@ -91,7 +91,7 @@ export default function PricingPage() {
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="#faq">Read the FAQ</SecondaryLink></>}
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="cytron-on-dark py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {PLANS.map((p, i) => (
@@ -140,7 +140,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section id="faq" className="cytron-band-navy cytron-contours cytron-inner-dark scroll-mt-20 py-20 sm:py-24">
+      <section id="faq" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <Reveal className="mx-auto max-w-3xl px-5">
           <Eyebrow dark soft>FAQ</Eyebrow>
           <Heading dark>Questions we hear a lot.</Heading>

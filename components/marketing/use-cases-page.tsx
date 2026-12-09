@@ -84,7 +84,7 @@ export default function UseCasesPage() {
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">All services</SecondaryLink></>}
       />
 
-      <nav aria-label="Office tasks" className="border-b border-[#e7e6f0] bg-white">
+      <nav aria-label="Office tasks" className="cytron-on-dark border-b border-white/10">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 text-[13px]">
           {CASES.map((c) => (
             <a key={c.id} href={`#${c.id}`} className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e7e6f0] px-3 py-1.5 font-medium text-[#2e3248] transition-colors hover:border-slate-300 hover:text-[#0f1222]">
@@ -142,12 +142,12 @@ export default function UseCasesPage() {
             </LiquidGlass>
           </Reveal>
         ))}
-        <p className="text-xs text-[#4b5067]">Examples of the office work, not client results. Every operation gets its own rules, tone and tools.</p>
+        <p className="text-xs text-[#C9CAFF]">Examples of the office work, not client results. Every operation gets its own rules, tone and tools.</p>
       </div>
 
       <StatsSection />
 
-      <section id="case" className="scroll-mt-20 bg-white py-20 sm:py-24">
+      <section id="case" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2">
           <Reveal>
             <Eyebrow>Case study · Australian online retailer</Eyebrow>
@@ -166,7 +166,7 @@ export default function UseCasesPage() {
         </div>
       </section>
 
-      <section id="week" className="cytron-band-navy cytron-contours cytron-inner-dark scroll-mt-20 py-20 sm:py-24">
+      <section id="week" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <Reveal className="mx-auto max-w-3xl px-5">
           <Eyebrow dark soft>A week with Cytron</Eyebrow>
           <Heading dark>The same week, <Accent>without the admin</Accent>.</Heading>
@@ -175,7 +175,7 @@ export default function UseCasesPage() {
         </Reveal>
       </section>
 
-      <section className="bg-white pt-16">
+      <section className="cytron-on-dark pt-16">
         <div className="mx-auto max-w-6xl px-5">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#4b5067]">Office tasks</p>
           <div className="flex flex-wrap gap-2.5">

@@ -72,7 +72,7 @@ export default function HowPage() {
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What we automate</SecondaryLink></>}
       />
 
-      <section className="bg-white pt-20 sm:pt-24">
+      <section className="cytron-on-dark pt-20 sm:pt-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <Eyebrow>On our servers</Eyebrow>
@@ -101,7 +101,7 @@ export default function HowPage() {
           points that this page did not already cover. Isolated environments,
           read-only-first and human approval already live in the server and
           principles sections above and below. */}
-      <section id="safe-by-design" className="scroll-mt-28 bg-white pb-20 sm:pb-24">
+      <section id="safe-by-design" className="cytron-on-dark scroll-mt-28 pb-20 sm:pb-24">
         <div className="mx-auto max-w-6xl border-t border-[#e7e6f0] px-5 pt-16 sm:pt-20">
           <Reveal>
             <Eyebrow>Safe by design</Eyebrow>
@@ -125,7 +125,7 @@ export default function HowPage() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-28 bg-[#F6F4FA] py-20 sm:py-24">
+      <section id="services" className="cytron-on-dark scroll-mt-28 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
           <Eyebrow>Who it&apos;s for</Eyebrow>
@@ -139,7 +139,7 @@ export default function HowPage() {
         </div>
       </section>
 
-      <section id="faq" className="bg-white py-20 sm:py-24">
+      <section id="faq" className="cytron-on-dark py-20 sm:py-24">
         <Reveal className="mx-auto max-w-3xl px-5">
           <Eyebrow>Questions</Eyebrow>
           <Heading>Before you start.</Heading>
@@ -158,7 +158,7 @@ export default function HowPage() {
         </Reveal>
       </section>
 
-      <section className="cytron-band-navy cytron-contours cytron-inner-dark py-20 pb-28 sm:py-24">
+      <section className="cytron-on-dark py-20 pb-28 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <Eyebrow dark soft>Our principles</Eyebrow>

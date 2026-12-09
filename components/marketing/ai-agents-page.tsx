@@ -280,7 +280,7 @@ function Features({ reduced }: { reduced: boolean }) {
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   };
   return (
-    <section id="how-agents-work" className="scroll-mt-24 bg-[#0A0038] py-4 sm:py-8" aria-label="What the agents do">
+    <section id="how-agents-work" className="scroll-mt-24 py-4 sm:py-8" aria-label="What the agents do">
       <div className="mx-auto max-w-[1536px] lg:grid lg:grid-cols-12 lg:pr-16">
         <nav
           aria-label="Agent features"
@@ -338,7 +338,7 @@ function Features({ reduced }: { reduced: boolean }) {
 
 function Essentials({ reduced }: { reduced: boolean }) {
   return (
-    <section className="cytron-contours py-20 sm:py-28" aria-labelledby="essentials-title" style={{ "--contour-alpha": 0.22, "--contour-x": "60%" } as React.CSSProperties}>
+    <section className="py-20 sm:py-28" aria-labelledby="essentials-title">
       <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
         <motion.div {...reveal(reduced)} className="mx-auto max-w-[52ch] text-center">
           <h2 id="essentials-title" className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
@@ -370,7 +370,7 @@ function Essentials({ reduced }: { reduced: boolean }) {
 
 function Split({ reduced }: { reduced: boolean }) {
   return (
-    <section className="cytron-contours py-20 sm:py-28" aria-labelledby="split-title" style={{ "--contour-alpha": 0.2, "--contour-x": "15%", "--contour-y": "30%" } as React.CSSProperties}>
+    <section className="py-20 sm:py-28" aria-labelledby="split-title">
       <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
         <motion.h2
           id="split-title"
@@ -413,7 +413,7 @@ function Split({ reduced }: { reduced: boolean }) {
 
 function Closing({ reduced, fine }: { reduced: boolean; fine: boolean }) {
   return (
-    <section id="ai-agents-cta" className="cytron-contours py-16 sm:py-24" style={{ "--contour-alpha": 0.24, "--contour-x": "80%" } as React.CSSProperties} aria-labelledby="closing-title">
+    <section id="ai-agents-cta" className="py-16 sm:py-24" aria-labelledby="closing-title">
       <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
         <div className="relative overflow-hidden rounded-2xl">
           <picture>
@@ -449,7 +449,7 @@ function Closing({ reduced, fine }: { reduced: boolean; fine: boolean }) {
 function Faq({ reduced }: { reduced: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="cytron-contours py-20 sm:py-28" aria-labelledby="faq-title" style={{ "--contour-alpha": 0.16, "--contour-x": "40%", "--contour-y": "70%" } as React.CSSProperties}>
+    <section className="py-20 sm:py-28" aria-labelledby="faq-title">
       <div className="mx-auto max-w-[770px] px-5">
         <motion.h2 id="faq-title" {...reveal(reduced)} className="text-center text-3xl font-semibold tracking-tight text-white sm:text-5xl">
           Answers to your top questions
@@ -516,7 +516,7 @@ export default function AiAgentsPage() {
   const progress = reduced ? settled : scrollYProgress;
 
   return (
-    <div className="bg-[#0A0038] text-white">
+    <div className="text-white">
       <section
         ref={heroRef}
         id="hero"
@@ -530,7 +530,7 @@ export default function AiAgentsPage() {
           <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading plainTitle eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
         ) : (
           <>
-            <div className="cytron-contours lg:hidden [&>div]:!bg-transparent" style={{ "--contour-alpha": 0.2, "--contour-x": "60%" } as React.CSSProperties}>
+            <div className="lg:hidden">
               <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading plainTitle eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
             </div>
             <div className="hidden lg:block lg:sticky lg:top-16">

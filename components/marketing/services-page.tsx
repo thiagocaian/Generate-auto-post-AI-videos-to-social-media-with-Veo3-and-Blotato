@@ -85,7 +85,7 @@ export default function ServicesPage() {
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/pricing">See pricing</SecondaryLink></>}
       />
 
-      <nav aria-label="Services on this page" className="border-b border-[#e7e6f0] bg-white">
+      <nav aria-label="Services on this page" className="cytron-on-dark border-b border-white/10">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 text-[13px]">
           {SERVICES.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full border border-[#e7e6f0] px-3 py-1.5 font-medium text-[#2e3248] transition-colors hover:border-slate-300 hover:text-[#0f1222]">
@@ -122,7 +122,7 @@ export default function ServicesPage() {
         ))}
       </div>
 
-      <section id="agents" className="cytron-band-navy cytron-contours cytron-inner-dark scroll-mt-20 py-20 sm:py-24">
+      <section id="agents" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="max-w-3xl">
             <Eyebrow dark soft>Cytron automation</Eyebrow>

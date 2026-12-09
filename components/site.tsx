@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { HEADER_LINKS, headerActiveHref, NAV_LINKS, SERVICES_OVERVIEW_HREF } from "@/lib/site-routes";
+import { HEADER_LINKS, isSiteRoute, headerActiveHref, NAV_LINKS, SERVICES_OVERVIEW_HREF } from "@/lib/site-routes";
 import { TRUST, trustHasFooterDetails } from "@/lib/trust-config";
 
 export const ACCENT = "#3f37a2";
@@ -80,7 +80,8 @@ export function SiteNav() {
   const ease = { duration: reduced ? 0 : 0.2, ease: "easeOut" as const };
   const onContact = pathname === "/contact";
   // The home page is dark editorial from the first pixel, so its header is too.
-  const dark = pathname === "/";
+  // Inner site pages share the home's dark moving-lines backdrop, so their header is dark too.
+  const dark = pathname === "/" || isSiteRoute(pathname);
 
   // Close the menu whenever the route changes.
   useEffect(() => setOpen(false), [pathname]);
@@ -253,10 +254,13 @@ export function SiteNav() {
 }
 
 export function SiteFooter() {
+  const pathname = usePathname() || "/";
+  // Inner site pages: the moving-lines backdrop shows through the footer.
+  const innerLines = pathname !== "/" && isSiteRoute(pathname);
   const col = "mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#9a9db8]";
   const link = "flex min-h-11 items-center text-sm text-[#c9cbe0] transition-colors hover:text-white";
   return (
-    <footer className="bg-[#0A0038] pb-24 text-white md:pb-0">
+    <footer className={`${innerLines ? "" : "bg-[#0A0038] "}pb-24 text-white md:pb-0`}>
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><CytronLogo size={28} /><span className="font-semibold">CYTRON</span></div>

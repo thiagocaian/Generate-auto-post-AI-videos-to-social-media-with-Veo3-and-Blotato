@@ -64,7 +64,7 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
       />
 
       {/* 1. How it works */}
-      <section id="architecture" className="bg-white py-16 sm:py-20">
+      <section id="architecture" className="cytron-on-dark py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
           <Eyebrow>1 · How it works</Eyebrow>
@@ -106,7 +106,7 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
       </section>
 
       {/* 2. What we automate */}
-      <section id="tasks" className="bg-[#F6F4FA] py-16 sm:py-20">
+      <section id="tasks" className="cytron-on-dark py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
           <Eyebrow>2 · What we automate</Eyebrow>
@@ -124,7 +124,7 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
       </section>
 
       {/* 3. What improves */}
-      <section id="improves" className="bg-white py-16 sm:py-20">
+      <section id="improves" className="cytron-on-dark py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
           <Eyebrow>3 · What improves</Eyebrow>
