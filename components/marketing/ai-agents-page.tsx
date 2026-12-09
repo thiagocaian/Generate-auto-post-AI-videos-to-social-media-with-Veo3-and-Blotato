@@ -213,6 +213,7 @@ function MediaFrame({
             className={imgClassName}
             style={slot.objectPosition ? { objectPosition: slot.objectPosition } : undefined}
             fetchPriority={priority ? "high" : "auto"}
+            loading={priority ? "eager" : "lazy"}
             decoding={priority ? "sync" : "async"}
           />
         </picture>

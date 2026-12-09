@@ -183,7 +183,7 @@ export function AgentsHero({
           <source srcSet="/brand/hero-bg.avif" type="image/avif" />
           <source srcSet="/brand/hero-bg.webp" type="image/webp" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/hero-bg.webp" alt="" className="h-full w-full object-cover object-right" />
+          <img src="/brand/hero-bg.webp" alt="" className="h-full w-full object-cover object-right" loading={plainTitle ? "lazy" : undefined} />
         </picture>
         <div className="absolute inset-0 bg-[#0A0038]/45" />
       </motion.div>
