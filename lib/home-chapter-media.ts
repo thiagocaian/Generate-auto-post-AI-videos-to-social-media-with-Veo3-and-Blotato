@@ -21,7 +21,7 @@
  *
  * LOW-RES COMP PREVIEWS (Magnific option A, 2026-12-09): trade, wholesale,
  * ecommerce, warehouse, ndis and close use the ~626 px public preview
- * thumbnails from Magnific (ids 26812910, 25855882, 27999657, 45327626,
+ * thumbnails from Magnific (ids 32846371 trade electrician, 25855882, 27999657, 45327626,
  * 26383133, 289246390). They are NOT licensed and will look soft on large
  * screens. Replace them with the licensed full-resolution downloads once
  * Thiago chooses and approves the photos. Preview deployment only.
@@ -51,11 +51,11 @@ export const CHAPTER_MEDIA: Record<ChapterKey, ChapterMedia | null> = {
     licence: "unlicensed-preview",
   },
   trade: {
-    src: "/home-chapters/trade-comp-26812910.jpg",
+    src: "/home-chapters/trade-comp-32846371.jpg",
     width: 626,
     height: 417,
-    alt: "A carpenter working on a laptop and talking on the phone in his workshop",
-    focus: { desktop: "50% 50%", mobile: "50% 45%" },
+    alt: "An electrician in a hard hat checking a tablet next to an open switchboard",
+    focus: { desktop: "60% 50%", mobile: "65% 45%" },
     licence: "unlicensed-preview",
   },
   wholesale: {
