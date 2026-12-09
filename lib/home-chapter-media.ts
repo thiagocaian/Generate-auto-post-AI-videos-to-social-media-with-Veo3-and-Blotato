@@ -20,10 +20,11 @@
  * 25855882, 27999657, 45327626, 26383133; 40 credits each). Licence details:
  * /workspace/magnific-licensed/LICENSES.md (not shipped).
  *
+ * Closing chapter: licensed Magnific premium download 289246390 (150 credits,
+ * approved by Thiago on 2026-12-09), 1600 px WebP export.
+ *
  * STILL UNLICENSED (preview only, replace before any production publish):
- * office uses a /how-it-works service still (see public/how-it-works/UNLICENSED.txt);
- * close uses the ~626 px public preview thumbnail of Magnific 289246390
- * (premium, 150 credits, not downloaded yet).
+ * office uses the /how-it-works office still (see public/how-it-works/UNLICENSED.txt).
  */
 
 import type { ServiceSlug } from "@/lib/how-it-works-services";
@@ -90,12 +91,12 @@ export const CHAPTER_MEDIA: Record<ChapterKey, ChapterMedia | null> = {
     licence: "licensed",
   },
   close: {
-    src: "/home-chapters/close-comp-289246390.jpg",
-    width: 626,
-    height: 418,
+    src: "/home-chapters/close-289246390.webp",
+    width: 1600,
+    height: 1068,
     alt: "A man and a woman going through paperwork and using a laptop together in their coffee shop",
     focus: { desktop: "50% 50%", mobile: "50% 45%" },
-    licence: "unlicensed-preview",
+    licence: "licensed",
   },
 };
 
