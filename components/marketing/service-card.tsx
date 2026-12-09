@@ -6,7 +6,7 @@ import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
 /*
  * Six equal boxes, 3x2 on desktop, 2 on tablet, 1 on mobile. Each box: photo,
  * name, one line, button to its page. Used on /how-it-works and the home page.
- * Photos are UNLICENSED Magnific / Freepik preview stills: see service-photo.tsx.
+ * Photos: licensed Magnific photos, except office (still an unlicensed preview): see service-photo.tsx.
  * No scroll-reveal on purpose, so photos are visible on first paint.
  */
 export default function ServiceCardGrid() {

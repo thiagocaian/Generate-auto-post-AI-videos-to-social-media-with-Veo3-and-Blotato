@@ -4,7 +4,7 @@
 // Wording rule: only tasks, tools and claims already on the public site. No
 // numbers, client names, certifications or NDIS registration claims.
 //
-// UNLICENSED Magnific / Freepik preview stills live in public/how-it-works/.
+// Photos live in public/how-it-works/: licensed Magnific photos, except office (still an unlicensed preview).
 // Preview only: Thiago must download the licensed free versions and replace
 // the files before any production publish.
 
@@ -58,7 +58,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     slug: "trade",
     title: "Trade",
     line: "You miss calls while you're on a job.",
-    alt: "Two people at a warehouse desk, one on the phone, looking over a laptop",
+    alt: "An electrician in a hard hat checking a tablet next to an open switchboard",
     metaTitle: "Trade business automation | How it works | CYTRON",
     metaDescription: "How Cytron automation handles the repetitive office work behind a trade business: missed calls, bookings, quote follow-up and invoices.",
     headline: "The office work behind a trade business,",
@@ -77,7 +77,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     slug: "wholesale",
     title: "Wholesale",
     line: "The same order details get typed twice.",
-    alt: "A person taking a carton from a rack in a wholesale warehouse",
+    alt: "A warehouse worker taking notes on a clipboard between storage racks",
     metaTitle: "Wholesale automation | How it works | CYTRON",
     metaDescription: "How Cytron automation handles repeat wholesale admin: order intake, stock checks, invoices and follow-up, with a person in the loop.",
     headline: "Repeat wholesale admin,",
@@ -96,7 +96,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     slug: "ecommerce",
     title: "E-commerce",
     line: "Order problems turn up at the packing bench.",
-    alt: "Two people in a packing area discussing a tablet next to cartons",
+    alt: "A man holding a parcel and typing on a laptop to check a customer order",
     metaTitle: "E-commerce automation | How it works | CYTRON",
     metaDescription: "How Cytron automation handles e-commerce admin: order intake, stock checks, dispatch paperwork and customer status updates.",
     headline: "Online order admin that",
@@ -115,7 +115,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     slug: "warehouse",
     title: "Warehouse / fulfilment",
     line: "Paperwork is still being done after the shift starts.",
-    alt: "A warehouse worker scanning a carton, with a colleague checking stock",
+    alt: "A warehouse worker scanning a box with a handheld scanner",
     metaTitle: "Warehouse and fulfilment automation | How it works | CYTRON",
     metaDescription: "How Cytron automation handles warehouse and fulfilment admin: stock checks, order intake, dispatch paperwork and status updates.",
     headline: "Warehouse and fulfilment admin,",
@@ -134,7 +134,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     slug: "ndis",
     title: "NDIS",
     line: "Admin eats into time with participants.",
-    alt: "A support worker sitting with a person at a kitchen table",
+    alt: "Two men working together on a laptop, one seated in a wheelchair",
     metaTitle: "Admin automation for NDIS providers | How it works | CYTRON",
     metaDescription: "How Cytron automation can take care of repetitive admin for NDIS providers: bookings, rostering reminders and invoices, with a person in the loop.",
     headline: "Repetitive admin for NDIS providers,",
