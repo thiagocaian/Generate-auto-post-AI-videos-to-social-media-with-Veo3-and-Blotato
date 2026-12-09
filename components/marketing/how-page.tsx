@@ -5,6 +5,8 @@ import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Eye, Lock, MessageSquare, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
+import { Reveal } from "@/components/marketing/reveal";
+import StepSequence from "@/components/marketing/step-sequence";
 import { LiquidGlass } from "@/components/marketing/glass";
 import ServiceCardGrid from "@/components/marketing/service-card";
 import { scrollToId } from "@/lib/scroll-to-id";
@@ -72,16 +74,16 @@ export default function HowPage() {
 
       <section className="bg-white pt-20 sm:pt-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
+          <Reveal>
             <Eyebrow>On our servers</Eyebrow>
             <Heading>Separate for each company, <Accent>on our own servers</Accent>.</Heading>
             <p className="mt-4 text-[15px] leading-relaxed text-[#4b5067]">
               We manage and monitor each company&apos;s flows for you.
             </p>
-          </div>
+          </Reveal>
           <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-px before:bg-[#e7e6f0]">
             {RUNS_ON_OUR_SERVERS.map((c, i) => (
-              <li key={c.t} className="relative flex gap-4">
+              <Reveal as="li" key={c.t} delay={i * 0.08} className="relative flex gap-4">
                 <span className="relative z-10 mt-5 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border border-[#e7e6f0] bg-white">
                   <span className="h-2 w-2 rounded-full bg-[#3f37a2]" />
                 </span>
@@ -89,7 +91,7 @@ export default function HowPage() {
                   <div className="font-semibold text-[#0f1222]">{c.t}</div>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-[#4b5067]">{c.d}</p>
                 </LiquidGlass>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -101,18 +103,12 @@ export default function HowPage() {
           principles sections above and below. */}
       <section id="safe-by-design" className="scroll-mt-28 bg-white pb-20 sm:pb-24">
         <div className="mx-auto max-w-6xl border-t border-[#e7e6f0] px-5 pt-16 sm:pt-20">
-          <Eyebrow>Safe by design</Eyebrow>
-          <Heading>Safe by design, <Accent>live in weeks</Accent>.</Heading>
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step) => (
-              <li key={step.n} className="rounded-xl border border-[#e7e6f0] bg-white p-6 shadow-sm">
-                <p className="text-sm font-semibold text-[#3f37a2]">{step.n}</p>
-                <h3 className="mt-2 text-lg font-semibold text-[#0f1222]">{step.t}</h3>
-                <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#4b5067]">{step.d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-14">
+          <Reveal>
+            <Eyebrow>Safe by design</Eyebrow>
+            <Heading>Safe by design, <Accent>live in weeks</Accent>.</Heading>
+          </Reveal>
+          <StepSequence steps={STEPS} label="How we work with you, in four steps" />
+          <Reveal className="mt-14">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#3f37a2]">Secure by design</p>
             <h3 className="mt-3 max-w-2xl text-[22px] font-semibold tracking-tight text-[#0f1222] sm:text-[26px]">
               Secure by design, built by a team with a cyber security practice.
@@ -125,24 +121,26 @@ export default function HowPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section id="services" className="scroll-mt-28 bg-[#F6F4FA] py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
           <Eyebrow>Who it&apos;s for</Eyebrow>
           <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4b5067]">
             Pick the one closest to your business.
           </p>
-          <div className="mt-12"><ServiceCardGrid /></div>
+          </Reveal>
+          <Reveal className="mt-12"><ServiceCardGrid /></Reveal>
 
         </div>
       </section>
 
       <section id="faq" className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl px-5">
+        <Reveal className="mx-auto max-w-3xl px-5">
           <Eyebrow>Questions</Eyebrow>
           <Heading>Before you start.</Heading>
           <div className="mt-8 divide-y divide-[#e7e6f0] border-y border-[#e7e6f0]">
@@ -157,19 +155,21 @@ export default function HowPage() {
             ))}
           </div>
           <p className="mt-6 text-sm"><a href="/pricing" className="font-semibold text-[#3f37a2] hover:text-[#352e8c]">See pricing</a></p>
-        </div>
+        </Reveal>
       </section>
 
       <section className="cytron-band-navy cytron-contours cytron-inner-dark py-20 pb-28 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow dark soft>Our principles</Eyebrow>
-          <Heading dark>Automation you can trust with real customers.</Heading>
+          <Reveal>
+            <Eyebrow dark soft>Our principles</Eyebrow>
+            <Heading dark>Automation you can trust with real customers.</Heading>
+          </Reveal>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {PRINCIPLES.map(({ icon: Icon, t, d }) => (
-              <div key={t} className="flex gap-4">
+            {PRINCIPLES.map(({ icon: Icon, t, d }, i) => (
+              <Reveal key={t} delay={(i % 3) * 0.07} className="flex gap-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white text-[#2e3248]"><Icon size={18} /></div>
                 <div><h3 className="mb-1.5 text-lg font-semibold text-white">{t}</h3><p className="text-[15px] leading-relaxed text-[#C9CAFF]">{d}</p></div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
