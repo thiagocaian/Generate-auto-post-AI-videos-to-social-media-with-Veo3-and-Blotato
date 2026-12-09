@@ -14,17 +14,16 @@
  * Alt text: describe what is in the photo in plain words (no names unless
  * the client agreed), Australian English.
  *
- * CURRENT PLACEHOLDERS: the service stills from /how-it-works are
- * UNLICENSED Magnific / Freepik preview files (see
- * public/how-it-works/UNLICENSED.txt). Preview only — replace them before
- * any production publish.
+ * LICENSED MAGNIFIC PHOTOS (downloaded 2026-12-09 after Thiago approved):
+ * trade, wholesale, ecommerce, warehouse and ndis use 1600 px WebP exports
+ * made from the licensed full-resolution Magnific downloads (ids 32846371,
+ * 25855882, 27999657, 45327626, 26383133; 40 credits each). Licence details:
+ * /workspace/magnific-licensed/LICENSES.md (not shipped).
  *
- * LOW-RES COMP PREVIEWS (Magnific option A, 2026-12-09): trade, wholesale,
- * ecommerce, warehouse, ndis and close use the ~626 px public preview
- * thumbnails from Magnific (ids 32846371 trade electrician, 25855882, 27999657, 45327626,
- * 26383133, 289246390). They are NOT licensed and will look soft on large
- * screens. Replace them with the licensed full-resolution downloads once
- * Thiago chooses and approves the photos. Preview deployment only.
+ * STILL UNLICENSED (preview only, replace before any production publish):
+ * office uses a /how-it-works service still (see public/how-it-works/UNLICENSED.txt);
+ * close uses the ~626 px public preview thumbnail of Magnific 289246390
+ * (premium, 150 credits, not downloaded yet).
  */
 
 import type { ServiceSlug } from "@/lib/how-it-works-services";
@@ -51,44 +50,44 @@ export const CHAPTER_MEDIA: Record<ChapterKey, ChapterMedia | null> = {
     licence: "unlicensed-preview",
   },
   trade: {
-    src: "/home-chapters/trade-comp-32846371.jpg",
-    width: 626,
-    height: 417,
+    src: "/home-chapters/trade-32846371.webp",
+    width: 1600,
+    height: 1066,
     alt: "An electrician in a hard hat checking a tablet next to an open switchboard",
     focus: { desktop: "60% 50%", mobile: "65% 45%" },
-    licence: "unlicensed-preview",
+    licence: "licensed",
   },
   wholesale: {
-    src: "/home-chapters/wholesale-comp-25855882.jpg",
-    width: 626,
-    height: 417,
+    src: "/home-chapters/wholesale-25855882.webp",
+    width: 1600,
+    height: 1067,
     alt: "A warehouse worker taking notes on a clipboard between storage racks",
     focus: { desktop: "50% 50%", mobile: "50% 45%" },
-    licence: "unlicensed-preview",
+    licence: "licensed",
   },
   ecommerce: {
-    src: "/home-chapters/ecommerce-comp-27999657.jpg",
-    width: 626,
-    height: 418,
+    src: "/home-chapters/ecommerce-27999657.webp",
+    width: 1600,
+    height: 1067,
     alt: "A man holding a parcel and typing on a laptop to check a customer order",
     focus: { desktop: "50% 50%", mobile: "50% 45%" },
-    licence: "unlicensed-preview",
+    licence: "licensed",
   },
   warehouse: {
-    src: "/home-chapters/warehouse-comp-45327626.jpg",
-    width: 626,
-    height: 352,
+    src: "/home-chapters/warehouse-45327626.webp",
+    width: 1600,
+    height: 900,
     alt: "A warehouse worker scanning a box with a handheld scanner",
     focus: { desktop: "50% 50%", mobile: "50% 45%" },
-    licence: "unlicensed-preview",
+    licence: "licensed",
   },
   ndis: {
-    src: "/home-chapters/ndis-comp-26383133.jpg",
-    width: 626,
-    height: 416,
+    src: "/home-chapters/ndis-26383133.webp",
+    width: 1600,
+    height: 1064,
     alt: "Two men working together on a laptop, one seated in a wheelchair",
     focus: { desktop: "50% 50%", mobile: "50% 45%" },
-    licence: "unlicensed-preview",
+    licence: "licensed",
   },
   close: {
     src: "/home-chapters/close-comp-289246390.jpg",
