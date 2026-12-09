@@ -74,6 +74,8 @@ function ChapterImage({ media, large = false }: { media: ChapterMedia; large?: b
         alt={media.alt}
         fill
         sizes={large ? "(min-width: 1024px) 34vw, calc(100vw - 40px)" : "(min-width: 1024px) 264px, calc(100vw - 40px)"}
+        quality={72}
+        loading="lazy"
         className="object-cover object-[var(--focus-m)] lg:object-[var(--focus-d)]"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A0038]/35 to-transparent" />
