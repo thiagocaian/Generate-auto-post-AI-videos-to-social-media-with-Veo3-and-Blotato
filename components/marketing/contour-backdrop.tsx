@@ -185,8 +185,9 @@ export default function ContourBackdrop({
     const onScroll = () => {
       const sec = scrollRef.current;
       if (!sec) return;
-      const r = sec.getBoundingClientRect();
-      live.current.scroll = (-r.top / Math.max(1, window.innerHeight)) * 0.35;
+      // A viewport-fixed backdrop never moves, so its parallax follows the page scroll.
+      const top = getComputedStyle(sec).position === "fixed" ? -window.scrollY : sec.getBoundingClientRect().top;
+      live.current.scroll = (-top / Math.max(1, window.innerHeight)) * 0.35;
       if (reduced) draw(1.7);
     };
     const update = () => {
