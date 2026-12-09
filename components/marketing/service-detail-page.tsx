@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowLeft, Check, ChevronRight, Server } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
+import { Reveal } from "@/components/marketing/reveal";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
 import ServicePhoto from "@/components/marketing/service-photo";
 import type { ServiceDetail } from "@/lib/how-it-works-services";
@@ -65,9 +66,11 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
       {/* 1. How it works */}
       <section id="architecture" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
           <Eyebrow>1 · How it works</Eyebrow>
           <Heading>It runs in the background, <Accent>on our servers</Accent>.</Heading>
-          <div className="mt-8 rounded-2xl border border-[#d9d4f0] bg-[#f6f5ff] p-4 sm:p-5">
+          </Reveal>
+          <Reveal className="mt-8 rounded-2xl border border-[#d9d4f0] bg-[#f6f5ff] p-4 sm:p-5">
             <p className="mb-4 flex items-center gap-2 text-[13px] font-semibold text-[#0f1222]">
               <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#e7e6f0] bg-white text-[#2e3248]"><Server size={14} aria-hidden="true" /></span>
               Your workspace, on Cytron&apos;s own servers
@@ -82,21 +85,21 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
             <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14px] leading-relaxed text-amber-900">
               <span className="font-semibold">A person in the loop.</span> Anything unclear or outside the rules is held for a person.
             </p>
-          </div>
+          </Reveal>
           <p className="mt-4 text-[15px] leading-relaxed text-[#4b5067]">
             Each company&apos;s workflows run separately from every other client&apos;s, and we monitor them for you.
           </p>
 
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="How we work with you">
             {WAYS_OF_WORKING.map((w, i) => (
-              <li key={w.t} className="rounded-xl border border-[#e7e6f0] bg-white p-4">
+              <Reveal as="li" key={w.t} delay={i * 0.07} className="rounded-xl border border-[#e7e6f0] bg-white p-4">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#3f37a2] text-[11px] font-semibold text-white">{i + 1}</span>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4b5067]">{w.k}</span>
                 </div>
                 <h3 className="mt-2.5 text-[16px] font-semibold text-[#0f1222]">{w.t}</h3>
                 <p className="mt-1 text-[14px] leading-relaxed text-[#4b5067]">{w.d}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -105,14 +108,16 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
       {/* 2. What we automate */}
       <section id="tasks" className="bg-[#F6F4FA] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
           <Eyebrow>2 · What we automate</Eyebrow>
           <Heading>The repetitive work, <Accent>task by task</Accent>.</Heading>
+          </Reveal>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {s.tasks.map((t) => (
-              <li key={t.t} className="rounded-xl border border-[#e7e6f0] bg-white p-5">
+            {s.tasks.map((t, i) => (
+              <Reveal as="li" key={t.t} delay={(i % 2) * 0.07} className="rounded-xl border border-[#e7e6f0] bg-white p-5">
                 <h3 className="text-[16px] font-semibold text-[#0f1222]">{t.t}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-[#4b5067]">{t.d}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -121,16 +126,18 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
       {/* 3. What improves */}
       <section id="improves" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
           <Eyebrow>3 · What improves</Eyebrow>
           <Heading>What changes <Accent>for your business</Accent>.</Heading>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          </Reveal>
+          <Reveal as="ul" className="mt-8 grid gap-3 sm:grid-cols-2">
             {s.improves.map((b) => (
               <li key={b} className="flex items-center gap-3 text-[16px] font-medium text-[#1a1d33]">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"><Check size={16} aria-hidden="true" /></span>
                 {b}
               </li>
             ))}
-          </ul>
+          </Reveal>
         </div>
       </section>
 
