@@ -138,9 +138,9 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section id="faq" className="cytron-band-navy scroll-mt-20 py-20 sm:py-24">
+      <section id="faq" className="cytron-band-navy cytron-contours cytron-inner-dark scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-5">
-          <Eyebrow dark>FAQ</Eyebrow>
+          <Eyebrow dark soft>FAQ</Eyebrow>
           <Heading dark>Questions we hear a lot.</Heading>
           <LiquidGlass reduced={reduced} tall className="mt-10" panelClassName="px-6" sheenDelay="1.5s">
             <div className="divide-y divide-slate-900/[0.08]">

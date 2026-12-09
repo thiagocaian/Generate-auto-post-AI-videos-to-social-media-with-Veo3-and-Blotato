@@ -49,9 +49,9 @@ export const cta = (label: string, href = "/contact", event = "lead_audit_starte
   </a>
 );
 
-export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+export function Eyebrow({ children, dark = false, soft = false }: { children: React.ReactNode; dark?: boolean; /** Dark band, logo soft colour (#A5A6FF, lib/brand.ts) instead of the lilac. */ soft?: boolean }) {
   return (
-    <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.14em] ${dark ? "text-[#E0C6F4]" : "text-[#4b5067]"}`}>
+    <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.14em] ${dark ? (soft ? "text-[#A5A6FF]" : "text-[#E0C6F4]") : "text-[#4b5067]"}`}>
       {children}
     </p>
   );

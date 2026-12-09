@@ -17,7 +17,7 @@ const WAYS_OF_WORKING = [
 
 function Crumb({ title }: { title: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-[#D9D4F0]">
+    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-[#C9CAFF]">
       <a href="/how-it-works" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
         <ArrowLeft size={14} aria-hidden="true" />
         How it works

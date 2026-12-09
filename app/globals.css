@@ -315,7 +315,31 @@ html {
 
 /* Accent spans in Canva-toned intros stay light; Accent is still purple on the rest of the page. */
 .cytron-page-intro h1 .text-\[\#3f37a2\] {
-  color: #E0C6F4;
+  color: #C9CAFF; /* logo periwinkle (lib/brand.ts) */
+}
+
+/* Inner pages: the home's contour lines, drawn once and not moving
+ * (public/home-contours.svg, #A5A6FF). Sits under the content of its
+ * section; softened toward the left where the copy is. No JS, no GPU. */
+.cytron-contours {
+  position: relative;
+  isolation: isolate;
+  background-color: #0A0038;
+}
+.cytron-contours::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/home-contours.svg") var(--contour-x, 50%) var(--contour-y, 50%) / cover no-repeat;
+  opacity: var(--contour-alpha, 0.3);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 65%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 65%);
+}
+/* Inner-page dark bands: highlight words in the logo periwinkle. */
+.cytron-inner-dark h2 .text-\[\#3f37a2\] {
+  color: #C9CAFF;
 }
 
 /* Home 3D scene: labels fade while the camera travels on phones (services-scene.tsx). */

@@ -160,15 +160,15 @@ export default function HowPage() {
         </div>
       </section>
 
-      <section className="cytron-band-navy py-20 pb-28 sm:py-24">
+      <section className="cytron-band-navy cytron-contours cytron-inner-dark py-20 pb-28 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow dark>Our principles</Eyebrow>
+          <Eyebrow dark soft>Our principles</Eyebrow>
           <Heading dark>Automation you can trust with real customers.</Heading>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {PRINCIPLES.map(({ icon: Icon, t, d }) => (
               <div key={t} className="flex gap-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white text-[#2e3248]"><Icon size={18} /></div>
-                <div><h3 className="mb-1.5 text-lg font-semibold text-white">{t}</h3><p className="text-[15px] leading-relaxed text-[#D9D4F0]">{d}</p></div>
+                <div><h3 className="mb-1.5 text-lg font-semibold text-white">{t}</h3><p className="text-[15px] leading-relaxed text-[#C9CAFF]">{d}</p></div>
               </div>
             ))}
           </div>
