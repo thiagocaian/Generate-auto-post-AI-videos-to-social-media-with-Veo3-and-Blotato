@@ -11,10 +11,12 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import AgentReplyDemo from "@/components/marketing/agent-reply-demo";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Check, Eye, Plus, ScrollText, ShieldCheck, UserCheck } from "lucide-react";
 import { AI_AGENTS_MEDIA, type MediaSlot } from "@/lib/ai-agents-media";
 import {
+  HERO,
   AgentsHero,
   AgentsStaticHero,
   AssessmentLink,
@@ -111,7 +113,7 @@ const FAQ = [
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const ACCENT = "#E0C6F4";
+const ACCENT = "#C9CAFF";
 
 /* --------------------------------------------------------------- motion -- */
 
@@ -152,22 +154,22 @@ function useShift(v: MotionValue<number>, px: number) {
   return useTransform(v, (n) => n * px);
 }
 
-function reveal(reduced: boolean, delay = 0, y = 24) {
+function reveal(reduced: boolean, delay = 0, y = 14) {
   return {
     initial: reduced ? (false as const) : { opacity: 0, y },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.2 },
-    transition: reduced ? { duration: 0 } : { duration: 0.7, delay, ease: EASE },
+    transition: reduced ? { duration: 0 } : { duration: 0.5, delay, ease: EASE },
   };
 }
 
 /** Photos stay painted even if whileInView is late or missed (iOS Safari). */
-function revealMedia(reduced: boolean, delay = 0.08, y = 24) {
+function revealMedia(reduced: boolean, delay = 0.08, y = 14) {
   return {
     initial: reduced ? (false as const) : { opacity: 1, y },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.05, margin: "80px 0px 80px 0px" },
-    transition: reduced ? { duration: 0 } : { duration: 0.7, delay, ease: EASE },
+    transition: reduced ? { duration: 0 } : { duration: 0.5, delay, ease: EASE },
   };
 }
 
@@ -216,11 +218,11 @@ function MediaFrame({
         </picture>
       ) : (
         <div role="img" aria-label={`Image coming soon: ${slot.alt}`} className="absolute inset-0 flex items-center justify-center">
-          <div className="absolute inset-3 rounded-[14px] border border-dashed border-[#D9D4F0]/35 sm:inset-5 sm:rounded-[20px]" aria-hidden="true" />
+          <div className="absolute inset-3 rounded-[14px] border border-dashed border-[#C9CAFF]/35 sm:inset-5 sm:rounded-[20px]" aria-hidden="true" />
           <div className="relative px-6 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E0C6F4]">Image slot</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9CAFF]">Image slot</p>
             <p className="mt-2 text-sm font-medium text-white sm:text-base">{slot.label}</p>
-            <p className="mt-1 text-xs text-[#D9D4F0]">
+            <p className="mt-1 text-xs text-[#C9CAFF]">
               {slot.aspect.w}:{slot.aspect.h} · {slot.exportPx.w}×{slot.exportPx.h}px
             </p>
           </div>
@@ -256,7 +258,7 @@ function Dock({ reduced, fine, progress }: { reduced: boolean; fine: boolean; pr
       <div
         className={`pointer-events-auto flex w-[min(620px,calc(100%-2rem))] items-center justify-between gap-4 rounded-full border border-white/10 bg-[#0A0038]/90 px-5 py-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-md transition-opacity duration-300 ${hidden ? "pointer-events-none opacity-0" : ""}`}
       >
-        <p className="min-w-0 truncate text-[13px] text-[#D9D4F0]">Cytron is here to add to your team.</p>
+        <p className="min-w-0 truncate text-[13px] text-[#C9CAFF]">Cytron is here to add to your team.</p>
         <Magnetic enabled={fine && !reduced}>
           <AssessmentLink className={`${BTN_LIGHT} !h-10 !px-4 !text-[13px] shrink-0`}>Free Automation Assessment</AssessmentLink>
         </Magnetic>
@@ -272,7 +274,7 @@ function Features({ reduced }: { reduced: boolean }) {
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   };
   return (
-    <section id="how-agents-work" className="scroll-mt-24 bg-[#0A0038] py-4 sm:py-8" aria-label="What the agents do">
+    <section id="how-agents-work" className="cytron-contours scroll-mt-24 py-4 sm:py-8" style={{ "--contour-alpha": 0.16, "--contour-x": "30%" } as React.CSSProperties} aria-label="What the agents do">
       <div className="mx-auto max-w-[1536px] lg:grid lg:grid-cols-12 lg:pr-16">
         <nav
           aria-label="Agent features"
@@ -289,7 +291,7 @@ function Features({ reduced }: { reduced: boolean }) {
                     onClick={() => scrollTo(f.id, i)}
                     className={`block w-full rounded-md px-3 py-2 text-left text-sm transition-colors duration-300 lg:border-l-2 lg:rounded-none lg:px-5 lg:py-3 lg:text-[15px] ${
                       on
-                        ? "border-[#E0C6F4] bg-white/10 font-semibold text-white lg:bg-transparent"
+                        ? "border-[#C9CAFF] bg-white/10 font-semibold text-white lg:bg-transparent"
                         : "border-transparent text-white/45 hover:text-white/80"
                     }`}
                   >
@@ -311,11 +313,11 @@ function Features({ reduced }: { reduced: boolean }) {
               className="scroll-mt-32 px-5 pt-16 pb-24 sm:px-8 lg:min-h-[912px] lg:px-12 lg:pt-20 lg:pb-14 xl:pt-28"
             >
               <motion.h3
-                {...reveal(reduced, 0, 18)}
+                {...reveal(reduced, 0, 14)}
                 className="max-w-[560px] text-2xl font-semibold leading-snug tracking-tight text-white sm:text-3xl"
               >
                 <span className="font-bold">{f.lead}</span>
-                {f.rest ? <span className="font-normal text-[#D9D4F0]"> {f.rest}</span> : null}
+                {f.rest ? <span className="font-normal text-[#C9CAFF]"> {f.rest}</span> : null}
               </motion.h3>
               <motion.div {...revealMedia(reduced)} className="mt-8 lg:mt-10">
                 <MediaFrame slot={f.slot} sizes="(min-width: 1536px) 981px, (min-width: 1024px) 62vw, 100vw" />
@@ -330,13 +332,13 @@ function Features({ reduced }: { reduced: boolean }) {
 
 function Essentials({ reduced }: { reduced: boolean }) {
   return (
-    <section className="bg-[#0A0038] py-20 sm:py-28" aria-labelledby="essentials-title">
+    <section className="cytron-contours py-20 sm:py-28" aria-labelledby="essentials-title" style={{ "--contour-alpha": 0.22, "--contour-x": "60%" } as React.CSSProperties}>
       <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
         <motion.div {...reveal(reduced)} className="mx-auto max-w-[52ch] text-center">
           <h2 id="essentials-title" className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
             An isolated and secure infrastructure.
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-[#D9D4F0] sm:text-lg">
+          <p className="mt-4 text-[16px] leading-relaxed text-[#C9CAFF] sm:text-lg">
             Each client runs in an isolated environment on our own servers.
           </p>
         </motion.div>
@@ -350,7 +352,7 @@ function Essentials({ reduced }: { reduced: boolean }) {
               <div className="flex flex-col gap-3">
                 <e.icon size={18} color={ACCENT} aria-hidden="true" />
                 <h3 className="text-[18px] font-semibold leading-snug text-white">{e.t}</h3>
-                <p className="text-[15px] leading-relaxed text-[#D9D4F0]">{e.d}</p>
+                <p className="text-[15px] leading-relaxed text-[#C9CAFF]">{e.d}</p>
               </div>
             </motion.div>
           ))}
@@ -362,7 +364,7 @@ function Essentials({ reduced }: { reduced: boolean }) {
 
 function Split({ reduced }: { reduced: boolean }) {
   return (
-    <section className="bg-[#0A0038] py-20 sm:py-28" aria-labelledby="split-title">
+    <section className="cytron-contours py-20 sm:py-28" aria-labelledby="split-title" style={{ "--contour-alpha": 0.2, "--contour-x": "15%", "--contour-y": "30%" } as React.CSSProperties}>
       <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
         <motion.h2
           id="split-title"
@@ -378,12 +380,12 @@ function Split({ reduced }: { reduced: boolean }) {
               {...reveal(reduced, i * 0.08)}
               className="rounded-[22px] border border-white/10 bg-white/[0.05] p-8 transition-transform duration-300 hover:-translate-y-1"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E0C6F4]">{s.k}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C9CAFF]">{s.k}</p>
               <h3 className="mt-3 text-[30px] font-semibold leading-snug tracking-tight text-white">{s.t}</h3>
               <ul className="mt-7 space-y-3">
                 {s.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-[#D9D4F0]">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E0C6F4] text-[#0A0038]">
+                  <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-[#C9CAFF]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C9CAFF] text-[#0A0038]">
                       <Check size={12} strokeWidth={3} aria-hidden="true" />
                     </span>
                     {p}
@@ -394,7 +396,7 @@ function Split({ reduced }: { reduced: boolean }) {
           ))}
         </div>
         <motion.p {...reveal(reduced, 0.12)} className="mt-10 text-center">
-          <a href="/contact" onClick={() => track("lead_audit_started")} className="text-[15px] font-semibold text-[#E0C6F4] underline-offset-4 hover:underline">
+          <a href="/contact" onClick={() => track("lead_audit_started")} className="text-[15px] font-semibold text-[#C9CAFF] underline-offset-4 hover:underline">
             Shall we talk about what we can automate in your business?
           </a>
         </motion.p>
@@ -405,7 +407,7 @@ function Split({ reduced }: { reduced: boolean }) {
 
 function Closing({ reduced, fine }: { reduced: boolean; fine: boolean }) {
   return (
-    <section id="ai-agents-cta" className="bg-[#0A0038] py-16 sm:py-24" aria-labelledby="closing-title">
+    <section id="ai-agents-cta" className="cytron-contours py-16 sm:py-24" style={{ "--contour-alpha": 0.24, "--contour-x": "80%" } as React.CSSProperties} aria-labelledby="closing-title">
       <div className="mx-auto max-w-[1536px] px-5 lg:px-16">
         <div className="relative overflow-hidden rounded-2xl">
           <picture>
@@ -423,7 +425,7 @@ function Closing({ reduced, fine }: { reduced: boolean; fine: boolean }) {
             >
               Cytron is here to add to your team.
             </motion.h2>
-            <motion.p {...reveal(reduced, 0.08)} className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">
+            <motion.p {...reveal(reduced, 0.08)} className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#C9CAFF] sm:text-lg">
               Shall we talk about what we can automate in your business?
             </motion.p>
             <motion.div {...reveal(reduced, 0.14)} className="mt-8 flex flex-wrap items-center justify-center gap-6">
@@ -441,7 +443,7 @@ function Closing({ reduced, fine }: { reduced: boolean; fine: boolean }) {
 function Faq({ reduced }: { reduced: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-[#0A0038] py-20 sm:py-28" aria-labelledby="faq-title">
+    <section className="cytron-contours py-20 sm:py-28" aria-labelledby="faq-title" style={{ "--contour-alpha": 0.16, "--contour-x": "40%", "--contour-y": "70%" } as React.CSSProperties}>
       <div className="mx-auto max-w-[770px] px-5">
         <motion.h2 id="faq-title" {...reveal(reduced)} className="text-center text-3xl font-semibold tracking-tight text-white sm:text-5xl">
           Answers to your top questions
@@ -462,7 +464,7 @@ function Faq({ reduced }: { reduced: boolean }) {
                   >
                     {f.q}
                     <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/10 text-[#E0C6F4] transition-transform duration-200 ease-out"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/10 text-[#C9CAFF] transition-transform duration-200 ease-out"
                       style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
                       aria-hidden="true"
                     >
@@ -482,7 +484,7 @@ function Faq({ reduced }: { reduced: boolean }) {
                       transition={reduced ? { duration: 0 } : { duration: 0.28, ease: "easeOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-xl pb-6 text-[15px] leading-relaxed text-[#D9D4F0] sm:text-[16px]">{f.a}</p>
+                      <p className="max-w-xl pb-6 text-[15px] leading-relaxed text-[#C9CAFF] sm:text-[16px]">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -515,21 +517,25 @@ export default function AiAgentsPage() {
         aria-labelledby="ai-agents-title"
         className={reduced ? "relative" : "relative lg:h-[200vh]"}
       >
+        {/* The page's one H1. Both hero layouts below render their title as a decorative copy,
+            so the heading exists once whichever layout is on screen. */}
+        <h1 id="ai-agents-title" className="sr-only">{HERO.title}</h1>
         {reduced ? (
-          <AgentsStaticHero reduced={reduced} fine={fine} />
+          <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
         ) : (
           <>
-            <div className="lg:hidden">
-              <AgentsStaticHero reduced={reduced} fine={fine} />
+            <div className="cytron-contours lg:hidden [&>div]:!bg-transparent" style={{ "--contour-alpha": 0.2, "--contour-x": "60%" } as React.CSSProperties}>
+              <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
             </div>
             <div className="hidden lg:block lg:sticky lg:top-16">
-              <AgentsHero reduced={reduced} fine={fine} progress={progress} />
+              <AgentsHero reduced={reduced} fine={fine} progress={progress} decorativeHeading eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
             </div>
           </>
         )}
       </section>
       <Dock reduced={reduced} fine={fine} progress={progress} />
       <Features reduced={reduced} />
+      <AgentReplyDemo reduced={reduced} />
       <Essentials reduced={reduced} />
       <Split reduced={reduced} />
       <Closing reduced={reduced} fine={fine} />

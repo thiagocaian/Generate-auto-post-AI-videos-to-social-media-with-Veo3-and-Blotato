@@ -107,6 +107,7 @@ export function AgentsHero({
   title,
   titleClassName,
   eyebrowClassName = "text-[#E0C6F4]",
+  leadClassName = "text-[#D9D4F0]",
   primaryClassName = BTN_LIGHT,
   eyebrow = HERO.eyebrow,
   lead = HERO.lead,
@@ -126,6 +127,7 @@ export function AgentsHero({
   title?: React.ReactNode;
   titleClassName?: string;
   eyebrowClassName?: string;
+  leadClassName?: string;
   primaryClassName?: string;
 }) {
   const [vw, setVw] = useState(1440);
@@ -222,7 +224,7 @@ export function AgentsHero({
           </Title>
           {/* The lead is plain text, never animated in: it is the first thing read and the LCP candidate. */}
           <div className="mt-6">
-            <p className="mx-auto max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0] sm:text-lg">{lead}</p>
+            <p className={`mx-auto max-w-2xl text-[17px] leading-relaxed ${leadClassName} sm:text-lg`}>{lead}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3" style={{ pointerEvents: "auto" }}>
               <Magnetic enabled={fine && !reduced}>
                 <AssessmentLink className={primaryClassName}>Free Automation Assessment</AssessmentLink>
@@ -265,6 +267,7 @@ export function AgentsStaticHero({
   title,
   titleClassName,
   eyebrowClassName = "text-[#E0C6F4]",
+  leadClassName = "text-[#D9D4F0]",
   primaryClassName = BTN_LIGHT,
   eyebrow = HERO.eyebrow,
   lead = HERO.lead,
@@ -279,6 +282,7 @@ export function AgentsStaticHero({
   title?: React.ReactNode;
   titleClassName?: string;
   eyebrowClassName?: string;
+  leadClassName?: string;
   primaryClassName?: string;
   reduced: boolean;
   fine: boolean;
@@ -310,7 +314,7 @@ export function AgentsStaticHero({
         {title ?? HERO.title}
       </Title>
       <motion.div {...rise(0.15)}>
-        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-[#D9D4F0]">{lead}</p>
+        <p className={`mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed ${leadClassName}`}>{lead}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Magnetic enabled={fine && !reduced}>
             <AssessmentLink className={primaryClassName}>Free Automation Assessment</AssessmentLink>
