@@ -1,13 +1,13 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { BarChart3, Check, Eye, FileText, ShieldCheck } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import { BookingCalendar, InvoicePaid, ReminderCard, SmsThread } from "@/components/marketing/ui-fragments";
 import { HeldForReview, LeadCaptured } from "@/components/marketing/ui-fragments-more";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
+import { Reveal } from "@/components/marketing/reveal";
 import { LiquidGlass } from "@/components/marketing/glass";
 
 const SERVICES = [
@@ -76,13 +76,6 @@ const AGENT_ROLES = [
 
 export default function ServicesPage() {
   const reduced = useReducedMotionSafe();
-  const rise = {
-    initial: reduced ? false : { opacity: 0, y: 12 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.25 },
-    transition: reduced ? { duration: 0 } : { duration: 0.4, ease: "easeOut" as const },
-  };
-
   return (
     <div>
       <PageIntro
@@ -92,7 +85,7 @@ export default function ServicesPage() {
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/pricing">See pricing</SecondaryLink></>}
       />
 
-      <nav aria-label="Services on this page" className="border-b border-[#e7e6f0] bg-white">
+      <nav aria-label="Services on this page" className="cytron-on-dark border-b border-white/10">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 text-[13px]">
           {SERVICES.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full border border-[#e7e6f0] px-3 py-1.5 font-medium text-[#2e3248] transition-colors hover:border-slate-300 hover:text-[#0f1222]">
@@ -104,10 +97,10 @@ export default function ServicesPage() {
 
       <div className="mx-auto max-w-6xl space-y-6 px-5 py-16 sm:py-20">
         {SERVICES.map((s, i) => (
-          <motion.section
+          <Reveal
+            as="section"
             key={s.id}
             id={s.id}
-            {...rise}
             className="scroll-mt-24"
           >
             <LiquidGlass reduced={reduced} lite maxTilt={2} panelClassName="p-6 sm:p-8 lg:p-10" sheenDelay={`${(i % 3) * 1.4 + 0.6}s`}>
@@ -125,20 +118,21 @@ export default function ServicesPage() {
                 </div>
               </div>
             </LiquidGlass>
-          </motion.section>
+          </Reveal>
         ))}
       </div>
 
-      <section id="agents" className="cytron-band-navy scroll-mt-20 py-20 sm:py-24">
+      <section id="agents" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="max-w-3xl">
-            <Eyebrow dark>Cytron automation</Eyebrow>
+          <Reveal className="max-w-3xl">
+            <Eyebrow dark soft>Cytron automation</Eyebrow>
             <Heading dark>Smart automation on our servers, <Accent>for your business</Accent>.</Heading>
-            <p className="mt-5 text-lg leading-relaxed text-[#D9D4F0]">This isn&apos;t a chatbot. Cytron runs background automation on our own servers, around the clock, keeping every workflow safe and reliable.</p>
-          </div>
+            <p className="mt-5 text-lg leading-relaxed text-[#C9CAFF]">This isn&apos;t a chatbot. Cytron runs background automation on our own servers, around the clock, keeping every workflow safe and reliable.</p>
+          </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {AGENT_ROLES.map(({ icon: Icon, t, d }, i) => (
-              <LiquidGlass key={t} reduced={reduced} lite fill panelClassName="p-6" sheenDelay={`${i * 0.9 + 0.8}s`}>
+              <Reveal key={t} delay={i * 0.07} className="h-full">
+              <LiquidGlass reduced={reduced} lite fill panelClassName="p-6" sheenDelay={`${i * 0.9 + 0.8}s`}>
                 <div className="mb-4 flex items-center justify-between">
                   <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#e7e6f0] text-[#2e3248]"><Icon size={18} /></div>
                   <span className="text-xs font-semibold text-[#4b5067]">0{i + 1}</span>
@@ -146,6 +140,7 @@ export default function ServicesPage() {
                 <h3 className="mb-2 text-lg font-semibold text-[#0f1222]">{t}</h3>
                 <p className="text-[15px] leading-relaxed text-[#4b5067]">{d}</p>
               </LiquidGlass>
+              </Reveal>
             ))}
           </div>
         </div>

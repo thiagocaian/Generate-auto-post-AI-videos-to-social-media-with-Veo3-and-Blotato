@@ -315,5 +315,29 @@ html {
 
 /* Accent spans in Canva-toned intros stay light; Accent is still purple on the rest of the page. */
 .cytron-page-intro h1 .text-\[\#3f37a2\] {
-  color: #E0C6F4;
+  color: #C9CAFF; /* logo periwinkle (lib/brand.ts) */
 }
+
+/* Inner pages: the home's contour lines, drawn once and not moving
+ * (public/home-contours.svg, #A5A6FF). Sits under the content of its
+ * section; softened toward the left where the copy is. No JS, no GPU. */
+/* Inner pages: the moving contour backdrop is one fixed layer behind the page
+ * (components/marketing/inner-contours.tsx), so sections have no fill of their own. */
+.cytron-inner-backdrop > div { position: absolute; inset: 0; }
+
+/* Copy that sits straight on the moving lines (not inside a card) uses the logo
+ * palette: white headings, #C9CAFF body and accents, #A5A6FF small caps. */
+.cytron-on-dark :is(h2, h3, h4, summary):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *)) {
+  color: #FFFFFF;
+}
+.cytron-on-dark :is(p, li, dt, dd, span, a):not([class*="bg-white"]):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *, [class*="bg-white"] *)):is([class*="text-[#0f1222]"], [class*="text-[#1a1d33]"], [class*="text-[#2e3248]"], [class*="text-[#4b5067]"], [class*="text-[#3f37a2]"], [class*="text-[#352e8c]"]) {
+  color: #C9CAFF;
+}
+.cytron-on-dark h2 .text-\[\#3f37a2\],
+.cytron-inner-dark h2 .text-\[\#3f37a2\] {
+  color: #C9CAFF;
+}
+
+/* Home 3D scene: labels fade while the camera travels on phones (services-scene.tsx). */
+.scene-label { transition: opacity 250ms ease; }
+[data-labels-hidden="true"] .scene-label { opacity: 0; }

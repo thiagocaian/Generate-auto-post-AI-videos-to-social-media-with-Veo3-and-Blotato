@@ -14,13 +14,17 @@ const WEEK = [
 
 export default function WeekTimeline() {
   const reduced = useReducedMotionSafe();
+  // `reduced` is only known after hydration, so the first render has already
+  // used the hidden `initial`: under reduced motion go straight to visible.
   const fade = (delay = 0) =>
-    ({
-      initial: reduced ? false : { opacity: 0, y: 8 },
-      whileInView: { opacity: 1, y: 0 },
-      viewport: { once: true, amount: 0.6 },
-      transition: reduced ? { duration: 0 } : { duration: 0.35, delay },
-    });
+    reduced
+      ? { initial: false as const, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
+      : {
+          initial: { opacity: 0, y: 8 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.6 },
+          transition: { duration: 0.35, delay },
+        };
 
   return (
     <ol className="relative mt-10 space-y-6 before:absolute before:bottom-2 before:left-[22px] before:top-2 before:w-[2px] before:bg-white/20">
@@ -33,14 +37,14 @@ export default function WeekTimeline() {
             {w.day}
           </motion.span>
           <div className="min-w-0 flex-1 space-y-2 pt-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#D9D4F0]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C9CAFF]">
               {w.day} · {w.time}
             </p>
             <motion.div
               {...fade(0.1)}
               className={`max-w-md rounded-lg border border-[#e7e6f0] bg-white px-4 py-3 text-[14.5px] leading-relaxed text-[#1a1d33]`}
             >
-              <span className="mb-0.5 block text-[11px] font-semibold text-[#4b5067]">{w.from}</span>
+              <span className="mb-0.5 block text-xs font-semibold text-[#4b5067]">{w.from}</span>
               {w.msg}
             </motion.div>
             {w.reply && (
@@ -48,7 +52,7 @@ export default function WeekTimeline() {
                 {...fade(0.5)}
                 className="ml-auto max-w-sm rounded-lg bg-[#3f37a2] px-4 py-3 text-[14.5px] leading-relaxed text-white sm:ml-12"
               >
-                <span className="mb-0.5 block text-[11px] font-semibold text-white/85">Auto-reply · 40s later</span>
+                <span className="mb-0.5 block text-xs font-semibold text-white/85">Auto-reply · 40s later</span>
                 {w.reply}
               </motion.div>
             )}

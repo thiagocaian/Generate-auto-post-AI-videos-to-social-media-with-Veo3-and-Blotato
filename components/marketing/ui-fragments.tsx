@@ -39,12 +39,12 @@ export function SmsThread({
   return (
     <div className="flex flex-col gap-2">
       <div className="max-w-[90%] rounded-lg rounded-tl-sm border border-[#e7e6f0] bg-[#f6f5ff] px-3 py-2">
-        <p className="text-[11px] font-semibold text-[#4b5067]">Customer</p>
+        <p className="text-xs font-semibold text-[#4b5067]">Customer</p>
         <p className="mt-0.5 text-[13px] leading-relaxed text-[#1a1d33]">Hi, called about a leaking tap, no answer?</p>
       </div>
       {(text || cursor) && (
         <div className="ml-auto max-w-[90%] rounded-lg rounded-tr-sm bg-[#3f37a2] px-3 py-2 text-white">
-          <p className="text-[11px] font-semibold text-white">Auto-reply · 40s later</p>
+          <p className="text-xs font-semibold text-white">Auto-reply · 40s later</p>
           <p className="mt-0.5 text-[13px] leading-relaxed">
             {text}
             {cursor && <span className="ml-0.5 inline-block w-[1px] animate-pulse bg-white align-[-1px]" style={{ height: "0.9em" }} />}
@@ -53,7 +53,7 @@ export function SmsThread({
       )}
       {booked && (
         <div className="max-w-[90%] rounded-lg rounded-tl-sm border border-emerald-200 bg-emerald-50 px-3 py-2">
-          <p className="text-[11px] font-semibold text-emerald-800">Customer</p>
+          <p className="text-xs font-semibold text-emerald-800">Customer</p>
           <p className="mt-0.5 text-[13px] font-medium text-emerald-800">Booked Thu 9:00 am ✓</p>
         </div>
       )}
@@ -79,7 +79,7 @@ export function BookingCalendar() {
               day.on ? "border-[#3f37a2] bg-white" : "border-[#e7e6f0] bg-[#f6f5ff]"
             }`}
           >
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#4b5067]">{day.d}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#4b5067]">{day.d}</p>
             <p className={`text-sm font-semibold ${day.on ? "text-[#3f37a2]" : "text-[#1a1d33]"}`}>{day.n}</p>
           </div>
         ))}
@@ -93,7 +93,7 @@ export function BookingCalendar() {
         <p className="mt-2 text-[12px] font-medium text-emerald-800">Booked ✓ · reminder scheduled</p>
       </div>
       <div className="rounded-lg border border-[#e7e6f0] bg-white px-3 py-2">
-        <p className="text-[11px] font-semibold text-[#4b5067]">Waitlist</p>
+        <p className="text-xs font-semibold text-[#4b5067]">Waitlist</p>
         <p className="mt-0.5 text-[12px] text-[#2e3248]">Fri 11:00 am · 2 customers offered a cancelled slot</p>
       </div>
     </div>
@@ -104,11 +104,11 @@ export function ReminderCard() {
   return (
     <div className="flex flex-col gap-2">
       <div className="ml-auto max-w-[95%] rounded-lg rounded-tr-sm bg-[#3f37a2] px-3 py-2 text-white">
-        <p className="text-[11px] font-semibold text-white">Reminder · day before</p>
+        <p className="text-xs font-semibold text-white">Reminder · day before</p>
         <p className="mt-0.5 text-[13px] leading-relaxed">See you tomorrow at 9:00 am, Burleigh Heads. Reply C to confirm.</p>
       </div>
       <div className="max-w-[80%] rounded-lg rounded-tl-sm border border-[#e7e6f0] bg-[#f6f5ff] px-3 py-2">
-        <p className="text-[11px] font-semibold text-[#4b5067]">Customer</p>
+        <p className="text-xs font-semibold text-[#4b5067]">Customer</p>
         <p className="mt-0.5 text-[13px] text-[#1a1d33]">C</p>
       </div>
       <p className="text-[12px] font-medium text-emerald-800">Confirmed by the customer ✓</p>
@@ -164,11 +164,11 @@ export function ReviewRequest() {
   return (
     <div className="flex flex-col gap-2">
       <div className="ml-auto max-w-[95%] rounded-lg rounded-tr-sm bg-[#3f37a2] px-3 py-2 text-white">
-        <p className="text-[11px] font-semibold text-white">After the job</p>
+        <p className="text-xs font-semibold text-white">After the job</p>
         <p className="mt-0.5 text-[13px] leading-relaxed">Thanks for having us today — if you have a moment, a review helps a lot.</p>
       </div>
       <div className="max-w-[90%] rounded-lg rounded-tl-sm border border-[#e7e6f0] bg-[#f6f5ff] px-3 py-2">
-        <p className="text-[11px] font-semibold text-[#4b5067]">Customer</p>
+        <p className="text-xs font-semibold text-[#4b5067]">Customer</p>
         <p className="mt-0.5 text-[13px] text-[#1a1d33]">On time and tidy, thanks.</p>
       </div>
       <p className="text-[12px] font-medium text-[#2e3248]">
@@ -183,12 +183,12 @@ export function MorningReport() {
     <div className="flex h-full flex-col gap-3 md:flex-row md:items-stretch md:gap-5">
       <div className="md:w-[42%] md:shrink-0">
         <div className="rounded-lg rounded-tr-sm border border-[#e7e6f0] bg-[#f6f5ff] px-3 py-2 md:ml-auto md:max-w-sm">
-          <p className="text-[11px] font-semibold text-[#4b5067]">You · 7:32 am</p>
+          <p className="text-xs font-semibold text-[#4b5067]">You · 7:32 am</p>
           <p className="mt-0.5 text-[13px] text-[#1a1d33]">Who still owes us money?</p>
         </div>
       </div>
       <div className="min-w-0 flex-1 rounded-lg rounded-tl-sm border border-[#e7e6f0] bg-[#f6f5ff] px-3 py-2.5">
-        <p className="text-[11px] font-semibold text-[#4b5067]">Assistant · from your Xero</p>
+        <p className="text-xs font-semibold text-[#4b5067]">Assistant · from your Xero</p>
         <p className="mt-0.5 text-[13px] font-medium text-[#0f1222]">3 invoices overdue</p>
         <ul className="mt-1.5 space-y-1 text-[12px] text-[#2e3248]">
           <li className="flex justify-between gap-3"><span>#1040 · Hart Plumbing</span><span className="tabular-nums">$180 · 12 days</span></li>

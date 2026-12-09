@@ -1,13 +1,13 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { Briefcase, Check, ChevronRight, ClipboardList, Package, Truck } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import StatsSection from "@/components/marketing/stats";
 import WeekTimeline from "@/components/marketing/week-timeline";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
+import { Reveal } from "@/components/marketing/reveal";
 import { LiquidGlass } from "@/components/marketing/glass";
 const CASES: {
   id: string;
@@ -75,13 +75,6 @@ const CASE_POINTS = [
 
 export default function UseCasesPage() {
   const reduced = useReducedMotionSafe();
-  const rise = {
-    initial: reduced ? false : { opacity: 0, y: 12 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: reduced ? { duration: 0 } : { duration: 0.4, ease: "easeOut" as const },
-  };
-
   return (
     <div>
       <PageIntro
@@ -91,7 +84,7 @@ export default function UseCasesPage() {
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">All services</SecondaryLink></>}
       />
 
-      <nav aria-label="Office tasks" className="border-b border-[#e7e6f0] bg-white">
+      <nav aria-label="Office tasks" className="cytron-on-dark border-b border-white/10">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 text-[13px]">
           {CASES.map((c) => (
             <a key={c.id} href={`#${c.id}`} className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e7e6f0] px-3 py-1.5 font-medium text-[#2e3248] transition-colors hover:border-slate-300 hover:text-[#0f1222]">
@@ -103,7 +96,7 @@ export default function UseCasesPage() {
 
       <div className="mx-auto max-w-6xl space-y-6 px-5 py-16 sm:py-20">
         {CASES.map((c, i) => (
-          <motion.section key={c.id} id={c.id} {...rise} className="scroll-mt-24">
+          <Reveal as="section" key={c.id} id={c.id} className="scroll-mt-24">
             <LiquidGlass reduced={reduced} lite maxTilt={1.5} sheenDelay={`${i * 1.1 + 0.6}s`}>
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-900/[0.07] p-6 sm:p-8">
                 <div className="flex gap-4">
@@ -147,42 +140,42 @@ export default function UseCasesPage() {
                 </div>
               </div>
             </LiquidGlass>
-          </motion.section>
+          </Reveal>
         ))}
-        <p className="text-xs text-[#4b5067]">Examples of the office work, not client results. Every operation gets its own rules, tone and tools.</p>
+        <p className="text-xs text-[#C9CAFF]">Examples of the office work, not client results. Every operation gets its own rules, tone and tools.</p>
       </div>
 
       <StatsSection />
 
-      <section id="case" className="scroll-mt-20 bg-white py-20 sm:py-24">
+      <section id="case" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2">
-          <div>
+          <Reveal>
             <Eyebrow>Case study · Australian online retailer</Eyebrow>
             <Heading>Mornings that used to start <Accent>by hand</Accent>.</Heading>
             <p className="mt-4 leading-relaxed text-[#4b5067]">A growing Australian online store was checking every order by hand each morning before anything could ship. We automated the order checks, the shipping paperwork and a daily summary for the team. Anything unusual now goes to a person first.</p>
-          </div>
+          </Reveal>
           <ul className="space-y-3 self-center text-[15px] text-[#2e3248]">
             {CASE_POINTS.map((t, i) => (
-              <li key={t}>
+              <Reveal as="li" key={t} delay={i * 0.07}>
                 <LiquidGlass reduced={reduced} lite panelClassName="p-4" sheenDelay={`${i * 0.7 + 0.5}s`}>
                   <div className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-emerald-700" />{t}</div>
                 </LiquidGlass>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="week" className="cytron-band-navy scroll-mt-20 py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl px-5">
-          <Eyebrow dark>A week with Cytron</Eyebrow>
+      <section id="week" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
+        <Reveal className="mx-auto max-w-3xl px-5">
+          <Eyebrow dark soft>A week with Cytron</Eyebrow>
           <Heading dark>The same week, <Accent>without the admin</Accent>.</Heading>
           <WeekTimeline />
-          <p className="mt-6 text-xs text-[#D9D4F0]">Illustrative example. Every business gets its own rules, tone and tools.</p>
-        </div>
+          <p className="mt-6 text-xs text-[#C9CAFF]">Illustrative example. Every business gets its own rules, tone and tools.</p>
+        </Reveal>
       </section>
 
-      <section className="bg-white pt-16">
+      <section className="cytron-on-dark pt-16">
         <div className="mx-auto max-w-6xl px-5">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#4b5067]">Office tasks</p>
           <div className="flex flex-wrap gap-2.5">
