@@ -312,13 +312,13 @@ function Features({ reduced }: { reduced: boolean }) {
               viewport={{ amount: 0.45, margin: "-10% 0px -10% 0px" }}
               className="scroll-mt-32 px-5 pt-16 pb-24 sm:px-8 lg:min-h-[912px] lg:px-12 lg:pt-20 lg:pb-14 xl:pt-28"
             >
-              <motion.h3
+              <motion.h2
                 {...reveal(reduced, 0, 14)}
                 className="max-w-[560px] text-2xl font-semibold leading-snug tracking-tight text-white sm:text-3xl"
               >
                 <span className="font-bold">{f.lead}</span>
                 {f.rest ? <span className="font-normal text-[#C9CAFF]"> {f.rest}</span> : null}
-              </motion.h3>
+              </motion.h2>
               <motion.div {...revealMedia(reduced)} className="mt-8 lg:mt-10">
                 <MediaFrame slot={f.slot} sizes="(min-width: 1536px) 981px, (min-width: 1024px) 62vw, 100vw" />
               </motion.div>
@@ -521,14 +521,14 @@ export default function AiAgentsPage() {
             so the heading exists once whichever layout is on screen. */}
         <h1 id="ai-agents-title" className="sr-only">{HERO.title}</h1>
         {reduced ? (
-          <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
+          <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading plainTitle eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
         ) : (
           <>
             <div className="cytron-contours lg:hidden [&>div]:!bg-transparent" style={{ "--contour-alpha": 0.2, "--contour-x": "60%" } as React.CSSProperties}>
-              <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
+              <AgentsStaticHero reduced={reduced} fine={fine} decorativeHeading plainTitle eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
             </div>
             <div className="hidden lg:block lg:sticky lg:top-16">
-              <AgentsHero reduced={reduced} fine={fine} progress={progress} decorativeHeading eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
+              <AgentsHero reduced={reduced} fine={fine} progress={progress} decorativeHeading plainTitle eyebrowClassName="text-[#A5A6FF]" leadClassName="text-[#C9CAFF]" />
             </div>
           </>
         )}

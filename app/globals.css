@@ -332,10 +332,13 @@ html {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("/home-contours.svg") var(--contour-x, 50%) var(--contour-y, 50%) / cover no-repeat;
+  /* The lines are a mask over a flat logo colour, not a background image: a
+   * background image this large would count as the page's LCP element and wait
+   * on the SVG download. The colour fades toward the left, where the copy is. */
+  background: linear-gradient(90deg, rgba(165, 166, 255, 0.35) 0%, #A5A6FF 65%);
+  -webkit-mask: url("/home-contours.svg") var(--contour-x, 50%) var(--contour-y, 50%) / cover no-repeat;
+  mask: url("/home-contours.svg") var(--contour-x, 50%) var(--contour-y, 50%) / cover no-repeat;
   opacity: var(--contour-alpha, 0.3);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 65%);
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, #000 65%);
 }
 /* Inner-page dark bands: highlight words in the logo periwinkle. */
 .cytron-inner-dark h2 .text-\[\#3f37a2\] {

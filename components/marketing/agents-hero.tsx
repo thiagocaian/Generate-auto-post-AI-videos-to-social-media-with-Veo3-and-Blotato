@@ -112,6 +112,7 @@ export function AgentsHero({
   eyebrow = HERO.eyebrow,
   lead = HERO.lead,
   decorativeHeading = false,
+  plainTitle = false,
 }: {
   reduced: boolean;
   fine: boolean;
@@ -120,6 +121,8 @@ export function AgentsHero({
   lead?: React.ReactNode;
   /** Render the title as an aria-hidden div, so the page keeps a single H1 elsewhere. */
   decorativeHeading?: boolean;
+  /** Title is painted at once (no fade-in), so it can be the LCP element. */
+  plainTitle?: boolean;
   headingId?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
@@ -217,7 +220,7 @@ export function AgentsHero({
           <Title
             id={decorativeHeading ? undefined : headingId}
             aria-hidden={decorativeHeading ? true : undefined}
-            {...rise(0)}
+            {...(plainTitle ? {} : rise(0))}
             className={titleClassName ?? "max-w-4xl text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"}
           >
             {title ?? HERO.title}
@@ -272,11 +275,14 @@ export function AgentsStaticHero({
   eyebrow = HERO.eyebrow,
   lead = HERO.lead,
   decorativeHeading = false,
+  plainTitle = false,
   still = false,
 }: {
   eyebrow?: string;
   lead?: React.ReactNode;
   decorativeHeading?: boolean;
+  /** Title is painted at once (no fade-in), so it can be the LCP element. */
+  plainTitle?: boolean;
   /** No entrance animation at all: all copy is painted on first render (mobile LCP). */
   still?: boolean;
   title?: React.ReactNode;
@@ -308,7 +314,7 @@ export function AgentsStaticHero({
       <Title
         id={decorativeHeading ? undefined : headingId}
         aria-hidden={decorativeHeading ? true : undefined}
-        {...rise(0)}
+        {...(plainTitle ? {} : rise(0))}
         className={titleClassName ?? "text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl"}
       >
         {title ?? HERO.title}

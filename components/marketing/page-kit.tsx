@@ -25,6 +25,7 @@ export function PageIntro({
   crumb?: React.ReactNode;
 }) {
   const reduced = useReducedMotionSafe();
+  // The H1 is painted at once (it is the LCP element); the rest rises in around it.
   // Always animate to visible. If reduced-motion is detected after the first
   // paint, dropping the props would leave the intro stuck at opacity 0.
   const rise = (d = 0) => ({
@@ -38,9 +39,9 @@ export function PageIntro({
         <div>
           {crumb && <div className="mb-6">{crumb}</div>}
           <motion.p {...rise()} className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#A5A6FF]">{eyebrow}</motion.p>
-          <motion.h1 {...rise(0.03)} className="max-w-3xl text-[clamp(2.1rem,6.5vw,3.6rem)] font-semibold leading-[1.06] tracking-tight text-white">
+          <h1 className="max-w-3xl text-[clamp(2.1rem,6.5vw,3.6rem)] font-semibold leading-[1.06] tracking-tight text-white">
             {title}
-          </motion.h1>
+          </h1>
           <motion.p {...rise(0.08)} className="mt-5 max-w-2xl text-[17px] leading-relaxed text-[#C9CAFF] sm:text-lg">{lead}</motion.p>
           {actions && <motion.div {...rise(0.12)} className="mt-8 flex flex-wrap items-center gap-3">{actions}</motion.div>}
         </div>
