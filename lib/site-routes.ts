@@ -17,8 +17,8 @@ export const EXTRA_SITE_PAGES = ["/ai-agents"] as const;
 /** Pages rendered inside app/(site): they share the header, footer and 3D transition. */
 export const SITE_ROUTES: string[] = ["/", ...NAV_LINKS.map((l) => l.href), ...INDUSTRY_SLUGS.map((s) => `/${s}`), ...EXTRA_SITE_PAGES];
 
-/** Public, no-login pages (site pages plus the legal pages). */
-export const PUBLIC_MARKETING_ROUTES: string[] = [...SITE_ROUTES, "/privacy", "/terms"];
+/** Public, no-login pages (site pages, the legal pages, and the TikTok connection page). */
+export const PUBLIC_MARKETING_ROUTES: string[] = [...SITE_ROUTES, "/privacy", "/terms", "/tiktok"];
 
 export function isSiteRoute(pathname: string) {
   const p = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
