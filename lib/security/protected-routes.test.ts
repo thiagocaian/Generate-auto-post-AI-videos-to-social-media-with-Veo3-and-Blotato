@@ -30,6 +30,7 @@ describe("protected app routes", () => {
       "/contact",
       "/privacy",
       "/terms",
+      "/tiktok",
       "/login",
       "/forgot-password",
       "/reset-password",
@@ -49,6 +50,14 @@ describe("protected app routes", () => {
     }
   });
 
+  it("does not read or display the TikTok redirect query string", () => {
+    const src = readFileSync(path.join(root, "app/tiktok/page.tsx"), "utf8");
+    expect(src).toContain(
+      "Your TikTok account is connected to Cytron. You can close this window."
+    );
+    expect(src).not.toMatch(/searchParams|useSearchParams|console\.|location\.search/);
+  });
+
   it("classifies every top-level app directory", () => {
     const publicDirs = new Set([
       "(site)",
@@ -60,6 +69,7 @@ describe("protected app routes", () => {
       "privacy",
       "reset-password",
       "terms",
+      "tiktok",
     ]);
     for (const entry of readdirSync(path.join(root, "app"))) {
       if (!statSync(path.join(root, "app", entry)).isDirectory()) continue;
