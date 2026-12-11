@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { platformLabel, postStatusLabel } from '@/lib/portal/labels'
+import { platformLabel } from '@/lib/portal/labels'
 import { PORTAL_BUCKET } from '@/lib/portal/files'
 import {
   TIKTOK_PRIVACY,
@@ -13,31 +13,35 @@ import {
 } from '@/lib/portal/tiktok'
 import type { PortalPost } from '@/lib/portal/types'
 import { usePortal } from './provider'
-import { cardClass, examplePill, eyebrowClass, fieldClass, labelClass, mutedClass, primaryBtn, secondaryBtn } from './styles'
+import { Rise } from './rise'
+import { StatusPill } from './status-pill'
+import { glassCard, glassExample, glassEyebrow, glassField, glassLabel, glassMuted, glassPrimary, glassSecondary } from './styles'
 
 export function PostsView() {
   const { home, loading, error, reload } = usePortal()
-  if (loading) return <p className={mutedClass}>Loading posts…</p>
-  if (error || !home) return <p className={mutedClass}>{error || 'Could not load posts.'}</p>
+  if (loading) return <p className={glassMuted}>Loading posts…</p>
+  if (error || !home) return <p className={glassMuted}>{error || 'Could not load posts.'}</p>
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className={eyebrowClass}>Approval</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Posts for approval</h1>
-        <p className={`mt-2 max-w-2xl ${mutedClass}`}>
+      <Rise>
+        <p className={glassEyebrow}>Approval</p>
+        <h1 className="portal-title">Posts for approval</h1>
+        <p className={`mt-2 max-w-2xl ${glassMuted}`}>
           Review the caption, hashtags, and where it will go. Approving tells Cytron the draft is ready. Nothing is published from this screen.
         </p>
-      </div>
+      </Rise>
       {home.usingExamples && (
-        <p className={`${cardClass} ${mutedClass}`}>
-          <span className={`${examplePill} mr-2`}>Example</span>
+        <p className={`${glassCard} ${glassMuted}`}>
+          <span className={`${glassExample} mr-2`}>Example</span>
           These posts are samples. You can try the approval form. Nothing is saved or published.
         </p>
       )}
       <div className="space-y-5">
-        {home.posts.map(post => (
-          <PostCard key={post.id} post={post} onSaved={() => void reload()} />
+        {home.posts.map((post, index) => (
+          <Rise key={post.id} delay={0.08 + index * 0.05}>
+            <PostCard post={post} onSaved={() => void reload()} />
+          </Rise>
         ))}
       </div>
     </div>
@@ -114,46 +118,46 @@ function PostCard({ post, onSaved }: { post: PortalPost; onSaved: () => void }) 
   }
 
   return (
-    <article className={cardClass}>
+    <article className={glassCard}>
       <div className="flex flex-wrap items-center gap-2">
-        {post.sample && <span className={examplePill}>Example</span>}
-        <span className="text-xs font-semibold uppercase tracking-wide text-[#5c6178]">{postStatusLabel(post.status)}</span>
+        {post.sample && <span className={glassExample}>Example</span>}
+        <StatusPill status={post.status} kind="post" />
       </div>
       <MediaPreview post={post} />
-      <p className="mt-4 text-base font-medium text-[#0f1222]">{post.caption}</p>
+      <p className="portal-copy">{post.caption}</p>
       {post.hashtags.length > 0 && (
-        <p className={`mt-2 ${mutedClass}`}>{post.hashtags.map(tag => `#${tag.replace(/^#/, '')}`).join(' ')}</p>
+        <p className={`mt-2 ${glassMuted}`}>{post.hashtags.map(tag => `#${tag.replace(/^#/, '')}`).join(' ')}</p>
       )}
-      <p className="mt-3 text-sm font-semibold text-[#3f37a2]">{post.platforms.map(platformLabel).join(' · ')}</p>
-      {post.feedback && <p className={`mt-3 ${mutedClass}`}>Your note: {post.feedback}</p>}
+      <p className="portal-meta">{post.platforms.map(platformLabel).join(' · ')}</p>
+      {post.feedback && <p className={`mt-3 ${glassMuted}`}>Your note: {post.feedback}</p>}
 
       {targetsTikTok && !locked && (
         <TikTokFields idPrefix={post.id} settings={settings} onChange={setSettings} creator={creator} sample={post.sample} />
       )}
 
-      {message && <p className={`mt-4 ${mutedClass}`} role="status">{message}</p>}
+      {message && <p className={`mt-4 ${glassMuted}`} role="status">{message}</p>}
 
       {!locked && (
         <div className="mt-5 flex flex-wrap gap-3">
-          <button type="button" className={primaryBtn} disabled={busy} onClick={() => void approve()}>
+          <button type="button" className={glassPrimary} disabled={busy} onClick={() => void approve()}>
             Approve
           </button>
-          <button type="button" className={secondaryBtn} disabled={busy} onClick={() => setAsking(open => !open)}>
+          <button type="button" className={glassSecondary} disabled={busy} onClick={() => setAsking(open => !open)}>
             Request changes
           </button>
         </div>
       )}
       {asking && !locked && (
         <div className="mt-4">
-          <label className={labelClass} htmlFor={`feedback-${post.id}`}>What should change?</label>
+          <label className={`${glassLabel} mb-1.5`} htmlFor={`feedback-${post.id}`}>What should change?</label>
           <textarea
             id={`feedback-${post.id}`}
-            className={`${fieldClass} min-h-24`}
+            className={`${glassField} min-h-24`}
             value={feedback}
             onChange={event => setFeedback(event.target.value)}
             maxLength={2000}
           />
-          <button type="button" className={`${primaryBtn} mt-3`} disabled={busy} onClick={() => void requestChanges()}>
+          <button type="button" className={`${glassPrimary} mt-3`} disabled={busy} onClick={() => void requestChanges()}>
             Send note
           </button>
         </div>
@@ -178,7 +182,7 @@ function MediaPreview({ post }: { post: PortalPost }) {
   const ext = post.previewPath?.split('.').pop()?.toLowerCase()
   const video = ext === 'mp4' || ext === 'mov'
   return (
-    <div className="mt-4 overflow-hidden rounded-xl bg-[#0B1020]">
+    <div className="portal-media">
       {url && video && <video src={url} controls className="max-h-80 w-full" />}
       {url && !video && (
         // Signed private preview. next/image cannot take a short-lived URL host.
@@ -213,8 +217,8 @@ function TikTokFields({
   }
 
   return (
-    <fieldset className="mt-5 space-y-4 rounded-xl border border-[#e7e6f0] bg-[#f6f5ff] p-4">
-      <legend className="px-1 text-sm font-semibold">TikTok settings</legend>
+    <fieldset className="portal-inset space-y-4">
+      <legend className="px-1">TikTok settings</legend>
       <div className="flex items-center gap-3">
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1020] text-sm font-semibold text-white" aria-hidden="true">
           {creator.mode === 'missing' ? '?' : initials(creator.nickname)}
@@ -224,22 +228,22 @@ function TikTokFields({
           {creator.mode === 'example' && (
             <>
               <p className="text-sm font-semibold">Posting as {creator.nickname}</p>
-              <p className="text-xs text-[#5c6178]">{sample ? 'Example account. Not a live connection.' : 'Example'}</p>
+              <p className="portal-fine">{sample ? 'Example account. Not a live connection.' : 'Example'}</p>
             </>
           )}
           {creator.mode === 'missing' && (
             <>
               <p className="text-sm font-semibold">TikTok is not connected yet</p>
-              <p className="text-xs text-[#5c6178]">When the account is connected, the nickname and photo will show here.</p>
+              <p className="portal-fine">When the account is connected, the nickname and photo will show here.</p>
             </>
           )}
         </div>
       </div>
 
-      <label className={labelClass} htmlFor={`${idPrefix}-privacy`}>Who can view this</label>
+      <label className={`${glassLabel} mb-1.5`} htmlFor={`${idPrefix}-privacy`}>Who can view this</label>
       <select
         id={`${idPrefix}-privacy`}
-        className={fieldClass}
+        className={glassField}
         value={settings.privacy}
         onChange={event => patch({ privacy: event.target.value as TikTokSettings['privacy'] })}
       >
@@ -254,7 +258,7 @@ function TikTokFields({
         <Toggle label="Allow Duet" checked={settings.allowDuet} onChange={allowDuet => patch({ allowDuet })} />
         <Toggle label="Allow Stitch" checked={settings.allowStitch} onChange={allowStitch => patch({ allowStitch })} />
       </div>
-      <p className="text-xs text-[#5c6178]">Comments, Duet, and Stitch stay off until you turn them on.</p>
+      <p className="portal-fine">Comments, Duet, and Stitch stay off until you turn them on.</p>
 
       <Toggle
         label="Disclose commercial content"
@@ -268,9 +272,9 @@ function TikTokFields({
       {settings.commercial && (
         <div className="space-y-2 pl-1">
           <Toggle label="Your brand" checked={settings.brandOrganic} onChange={brandOrganic => patch({ brandOrganic })} />
-          <p className="text-xs text-[#5c6178]">You are promoting yourself or your own business.</p>
+          <p className="portal-fine">You are promoting yourself or your own business.</p>
           <Toggle label="Branded content" checked={settings.brandedContent} onChange={brandedContent => patch({ brandedContent })} />
-          <p className="text-xs text-[#5c6178]">You are promoting another brand, or this is a paid partnership. This cannot be set to Only me.</p>
+          <p className="portal-fine">You are promoting another brand, or this is a paid partnership. This cannot be set to Only me.</p>
         </div>
       )}
 
@@ -283,11 +287,11 @@ function TikTokFields({
         />
         <span>
           {consent}{' '}
-          <a className="font-semibold text-[#3f37a2]" href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noreferrer">Music Usage Confirmation</a>
+          <a className="portal-inline-link" href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noreferrer">Music Usage Confirmation</a>
           {settings.commercial && settings.brandedContent && (
             <>
               {' · '}
-              <a className="font-semibold text-[#3f37a2]" href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noreferrer">Branded Content Policy</a>
+              <a className="portal-inline-link" href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noreferrer">Branded Content Policy</a>
             </>
           )}
         </span>
@@ -298,7 +302,7 @@ function TikTokFields({
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (next: boolean) => void }) {
   return (
-    <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
+    <label className="flex min-h-11 items-center gap-3 text-sm font-medium text-white">
       <input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} />
       {label}
     </label>
