@@ -3,9 +3,11 @@
 import { useMemo, useState } from 'react'
 import { submissionEditable } from '@/lib/portal/access'
 import { PORTAL_BUCKET, validatePortalFile } from '@/lib/portal/files'
-import { PREFERRED_DAY_OPTIONS, submissionStatusLabel } from '@/lib/portal/labels'
+import { PREFERRED_DAY_OPTIONS } from '@/lib/portal/labels'
 import { usePortal } from './provider'
-import { cardClass, eyebrowClass, fieldClass, labelClass, mutedClass, primaryBtn } from './styles'
+import { Rise } from './rise'
+import { StatusPill } from './status-pill'
+import { glassCard, glassEyebrow, glassField, glassLabel, glassMuted, glassPrimary } from './styles'
 
 type LocalFile = { key: string; file: File; error?: string }
 
@@ -113,29 +115,31 @@ export function SendForm() {
     await reload()
   }
 
-  if (loading) return <p className={mutedClass}>Loading the form…</p>
-  if (error || !home) return <p className={mutedClass}>{error || 'Could not load the form.'}</p>
+  if (loading) return <p className={glassMuted}>Loading the form…</p>
+  if (error || !home) return <p className={glassMuted}>{error || 'Could not load the form.'}</p>
 
   return (
     <form className="space-y-6" onSubmit={onSubmit}>
-      <div>
-        <p className={eyebrowClass}>Intake</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Send this week&apos;s content</h1>
-        <p className={`mt-2 max-w-2xl ${mutedClass}`}>{home.weekLabel}. Photos and video stay private to your login and to Cytron.</p>
-      </div>
+      <Rise>
+        <p className={glassEyebrow}>Intake</p>
+        <h1 className="portal-title">Send this week&apos;s content</h1>
+        <p className={`mt-2 max-w-2xl ${glassMuted}`}>{home.weekLabel}. Photos and video stay private to your login and to Cytron.</p>
+      </Rise>
 
       {saved && (
-        <p className={mutedClass}>
-          Status: {submissionStatusLabel(saved.status)}
-          {!editable && ' This week is locked. Contact Cytron if something needs to change.'}
+        <p className={`flex flex-wrap items-center gap-2 ${glassMuted}`}>
+          <span className="portal-label">Status</span>
+          <StatusPill status={saved.status} kind="submission" />
+          {!editable && 'This week is locked. Contact Cytron if something needs to change.'}
         </p>
       )}
 
-      <section className={cardClass}>
-        <label className={labelClass} htmlFor="narrative">What happened this week, offers, events</label>
+      <Rise delay={0.08}>
+      <section className={glassCard}>
+        <label className={`${glassLabel} mb-1.5`} htmlFor="narrative">What happened this week, offers, events</label>
         <textarea
           id="narrative"
-          className={`${fieldClass} min-h-36`}
+          className={`${glassField} min-h-36`}
           value={narrativeValue}
           onChange={event => setNarrative(event.target.value)}
           maxLength={4000}
@@ -143,10 +147,10 @@ export function SendForm() {
           disabled={!editable || home.setupRequired}
           placeholder="A few sentences is enough. What should people see this week?"
         />
-        <label className={`${labelClass} mt-5`} htmlFor="notes">Notes for Cytron</label>
+        <label className={`${glassLabel} mb-1.5 mt-5`} htmlFor="notes">Notes for Cytron</label>
         <textarea
           id="notes"
-          className={`${fieldClass} min-h-24`}
+          className={`${glassField} min-h-24`}
           value={notesValue}
           onChange={event => setNotes(event.target.value)}
           maxLength={1000}
@@ -154,12 +158,12 @@ export function SendForm() {
           placeholder="Optional. Anything we should avoid, tag, or hold back."
         />
         <fieldset className="mt-5" disabled={!editable || home.setupRequired}>
-          <legend className={labelClass}>Preferred posting days</legend>
+          <legend className={`${glassLabel} mb-1.5`}>Preferred posting days</legend>
           <div className="flex flex-wrap gap-2">
             {PREFERRED_DAY_OPTIONS.map(day => {
               const on = dayValue.includes(day.id)
               return (
-                <label key={day.id} className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-semibold ${on ? 'bg-[#3f37a2] text-white' : 'bg-[#eeedf7] text-[#0f1222]'}`}>
+                <label key={day.id} className={`portal-day ${on ? 'portal-day-on' : ''}`}>
                   <input
                     type="checkbox"
                     className="sr-only"
@@ -171,14 +175,16 @@ export function SendForm() {
               )
             })}
           </div>
-          <p className={`mt-2 ${mutedClass}`}>Optional. We use these as a preference, not a guarantee.</p>
+          <p className={`mt-2 ${glassMuted}`}>Optional. We use these as a preference, not a guarantee.</p>
         </fieldset>
       </section>
+      </Rise>
 
-      <section className={cardClass}>
-        <h2 className="text-sm font-semibold uppercase tracking-wider">Photos and video</h2>
-        <p className={`mt-2 ${mutedClass}`}>JPG, PNG, HEIC, MP4, or MOV. Photos up to 25 MB. Videos up to 200 MB. Up to 12 files a week.</p>
-        <label className={`${primaryBtn} mt-4 cursor-pointer`}>
+      <Rise delay={0.14}>
+      <section className={glassCard}>
+        <h2 className="portal-section">Photos and video</h2>
+        <p className={`mt-2 ${glassMuted}`}>JPG, PNG, HEIC, MP4, or MOV. Photos up to 25 MB. Videos up to 200 MB. Up to 12 files a week.</p>
+        <label className={`${glassPrimary} mt-4 cursor-pointer`}>
           Choose files
           <input
             type="file"
@@ -193,24 +199,24 @@ export function SendForm() {
           />
         </label>
         <div
-          className="mt-4 rounded-xl border border-dashed border-[#c9c5ff] bg-[#f6f5ff] px-4 py-8 text-center"
+          className="portal-drop"
           onDragOver={event => event.preventDefault()}
           onDrop={event => {
             event.preventDefault()
             if (editable && !home.setupRequired) addFiles(event.dataTransfer.files)
           }}
         >
-          <p className={mutedClass}>Or drop files here.</p>
+          <p className={glassMuted}>Or drop files here.</p>
         </div>
         {files.length > 0 && (
           <ul className="mt-4 space-y-2">
             {files.map(item => (
-              <li key={item.key} className="flex items-center justify-between gap-3 text-sm">
+              <li key={item.key} className="portal-row text-sm text-white">
                 <span>
                   {item.file.name}
-                  {item.error && <span className="ml-2 text-red-700">{item.error}</span>}
+                  {item.error && <span className="portal-error ml-2">{item.error}</span>}
                 </span>
-                <button type="button" className="font-semibold text-[#3f37a2]" onClick={() => setFiles(current => current.filter(entry => entry.key !== item.key))}>
+                <button type="button" className="portal-text-link" onClick={() => setFiles(current => current.filter(entry => entry.key !== item.key))}>
                   Remove
                 </button>
               </li>
@@ -220,10 +226,10 @@ export function SendForm() {
         {saved && saved.media.length > 0 && (
           <ul className="mt-4 space-y-2">
             {saved.media.map(item => (
-              <li key={item.id} className="flex items-center justify-between gap-3 rounded-lg bg-[#f6f5ff] px-3 py-2 text-sm">
+              <li key={item.id} className="portal-row text-sm text-white">
                 <span>{item.fileName} · {item.kind === 'video' ? 'Video' : 'Photo'}</span>
                 {editable && (
-                  <button type="button" className="font-semibold text-[#3f37a2]" onClick={() => void removeSaved(item.id)}>
+                  <button type="button" className="portal-text-link" onClick={() => void removeSaved(item.id)}>
                     Remove
                   </button>
                 )}
@@ -232,9 +238,10 @@ export function SendForm() {
           </ul>
         )}
       </section>
+      </Rise>
 
-      {message && <p className={mutedClass} role="status">{message}</p>}
-      <button type="submit" className={primaryBtn} disabled={saving || blocked || !editable || home.setupRequired}>
+      {message && <p className={glassMuted} role="status">{message}</p>}
+      <button type="submit" className={glassPrimary} disabled={saving || blocked || !editable || home.setupRequired}>
         {saving ? 'Saving…' : 'Save this week'}
       </button>
     </form>
