@@ -1,0 +1,26 @@
+-- Optional demo drafts for ONE test user. The whole file is commented out so
+-- it cannot run by accident. Do not run it on production unless Thiago wants
+-- example rows for a specific login.
+--
+-- The portal already shows labelled examples in the browser when a client has
+-- no drafts. You only need this file if you want those examples stored in
+-- scheduled_posts (they stay is_sample = true, so the client cannot approve
+-- them into a real post).
+--
+-- How to use:
+--   1. Apply supabase/migrations/20261209120000_client_portal.sql first.
+--   2. Replace CLIENT_USER_ID below with the auth.users id of a test login.
+--   3. Remove the leading "-- " from the insert only, then run it.
+--
+-- insert into public.scheduled_posts (
+--   client_id, caption, hashtags, preview_label, platforms, status, is_sample
+-- ) values
+-- (
+--   'CLIENT_USER_ID',
+--   'Example: Monday at the counter, and the lunch special is back this week.',
+--   array['Example', 'SampleOnly'],
+--   'Example photo of the shop counter',
+--   array['tiktok', 'instagram'],
+--   'draft',
+--   true
+-- );
