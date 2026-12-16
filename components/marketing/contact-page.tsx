@@ -6,6 +6,7 @@ import { CalendarCheck, Check, ClipboardList, MapPin, PhoneCall } from "lucide-r
 import { Accent } from "@/components/site";
 import AuditForm from "@/components/marketing/audit-form";
 import { LiquidGlass } from "@/components/marketing/glass";
+import { TRUST } from "@/lib/trust-config";
 
 const NEXT = [
   { icon: ClipboardList, t: "Tell us about the business", d: "Two minutes: who you are and which task eats the most time." },
@@ -29,6 +30,17 @@ export default function ContactPage() {
             <p className="mt-5 max-w-md text-[17px] leading-relaxed text-[#C9CAFF] sm:text-lg">
               Cytron specialises in repetitive office tasks. Tell us which one eats the day — stock, orders, dispatch or invoices. We&apos;ll come back with a clear plan.
             </p>
+            {TRUST.phone && (
+              <p className="mt-4 text-[15px] text-[#D9D4F0]">
+                Prefer to talk?{" "}
+                <a
+                  href={`tel:${TRUST.phoneHref || TRUST.phone.replace(/[^+\d]/g, "")}`}
+                  className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                >
+                  Call {TRUST.phone}
+                </a>
+              </p>
+            )}
 
             <ol className="mt-10 space-y-5">
               {NEXT.map(({ icon: Icon, t, d }, i) => (
@@ -43,7 +55,7 @@ export default function ContactPage() {
             </ol>
 
             <LiquidGlass reduced={reduced} lite className="mt-10" panelClassName="p-6" sheenDelay="0.8s">
-              <p className="mb-4 text-sm font-semibold text-[#0f1222]">What you get from the assessment</p>
+              <p className="mb-4 text-sm font-semibold text-[#0f1222]">What you get from the Free Automation Assessment</p>
               <ul className="space-y-2.5 text-[15px] text-[#2e3248]">
                 {GET.map((g) => <li key={g} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{g}</li>)}
               </ul>

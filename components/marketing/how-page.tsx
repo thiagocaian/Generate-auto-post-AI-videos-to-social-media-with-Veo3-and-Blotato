@@ -39,9 +39,9 @@ const SECURITY_EXTRAS = [
   { t: "Least-privilege access", d: "Automations only get the access they need to do the job." },
 ];
 const FAQ = [
-  { q: "Which one should I start with?", a: "It starts with the free assessment. We map the tasks that take the most time and you get the top three worth automating first." },
+  { q: "Which one should I start with?", a: "It starts with the Free Automation Assessment. We map the tasks that take the most time and you get the top three worth automating first." },
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
-  { q: "What does pricing look like?", a: "The assessment is free. Monthly plans start at $349, plus a setup fee from $990 (AUD). See the pricing page for the full breakdown." },
+  { q: "What does pricing look like?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990 (AUD). See the pricing page for the full breakdown." },
 ];
 
 export default function HowPage() {

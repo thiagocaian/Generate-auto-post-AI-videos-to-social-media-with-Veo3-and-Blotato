@@ -16,7 +16,7 @@ export default function EmailPreviewPage({ searchParams }: { searchParams: { tem
       name = 'Welcome — Early Access Request'
       break
     case 'access':
-      const access = accessGrantedEmail({ email: 'cliente@example.com', loginUrl: 'https://cytronai.com/login' })
+      const access = accessGrantedEmail({ email: 'cliente@example.com', loginUrl: 'https://cytron.com.au/login' })
       html = access.html
       subject = access.subject
       name = 'Access Granted'

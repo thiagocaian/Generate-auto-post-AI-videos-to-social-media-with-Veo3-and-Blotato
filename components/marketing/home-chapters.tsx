@@ -100,7 +100,7 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
         transition: { duration: 0.9, ease: EASE },
       };
   return (
-    <motion.div {...reveal} className="pointer-events-auto w-full max-w-[44rem] lg:w-auto">
+    <motion.div {...reveal} className="pointer-events-auto min-w-0 w-full max-w-[44rem] lg:w-auto">
       {inlineImage && media && <ChapterImage media={media} />}
       <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#A5A6FF]">
         {isService ? (
@@ -114,11 +114,11 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
         )}
       </p>
       {isService && (
-        <p className={`${DISPLAY} mt-3 text-[3.4rem] font-extrabold leading-[0.9] tracking-[-0.005em] text-[#C9CAFF] sm:text-7xl lg:text-[6.4rem]`}>{c.eyebrow}</p>
+        <p className={`${DISPLAY} mt-3 break-words text-[clamp(2.5rem,12vw,3.4rem)] font-extrabold leading-[0.9] tracking-[-0.005em] text-[#C9CAFF] sm:text-7xl lg:text-[6.4rem]`}>{c.eyebrow}</p>
       )}
       <h3
-        className={`${DISPLAY} mt-4 font-bold leading-[0.95] tracking-[0.002em] text-white ${
-          isService ? "text-[2.15rem] sm:text-5xl lg:text-[3.7rem]" : "text-[2.9rem] sm:text-6xl lg:text-[5.4rem]"
+        className={`${DISPLAY} mt-4 break-words font-bold leading-[0.95] tracking-[0.002em] text-white ${
+          isService ? "text-[clamp(1.9rem,8.5vw,2.15rem)] sm:text-5xl lg:text-[3.7rem]" : "text-[2.9rem] sm:text-6xl lg:text-[5.4rem]"
         }`}
       >
         {c.pain}
@@ -142,6 +142,9 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
           </a>
           <a href="#service-boxes" className={BTN_GHOST}>
             See the six services
+          </a>
+          <a href="/pricing" className={BTN_GHOST}>
+            See pricing
           </a>
         </div>
       ) : null}
@@ -187,7 +190,7 @@ function ChapterNav({ active, onJump, inZone }: { active: number; onJump: (chapt
                 aria-current={current ? "step" : undefined}
                 aria-label={`${String(c.step + 1).padStart(2, "0")} ${c.eyebrow}`}
                 className={`group flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 text-xs font-semibold tabular-nums tracking-[0.12em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                  current ? "border-[#C9CAFF]/70 bg-white/10 text-white" : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
+                  current ? "border-[#C9CAFF]/70 bg-white/10 text-white" : "border-white/25 text-white/75 hover:border-white/45 hover:text-white"
                 }`}
               >
                 <span>{String(c.step + 1).padStart(2, "0")}</span>
@@ -258,9 +261,9 @@ export default function HomeChapters({ reduced }: { reduced: boolean; fine?: boo
               id={c.slug ? `chapter-${c.slug}` : undefined}
               data-chapter={i}
               aria-label={c.eyebrow}
-              className="flex min-h-[calc(100svh-4rem)] items-end px-5 pb-14 pt-24 sm:px-8 lg:items-center lg:px-[6vw] lg:pb-0 lg:pt-0"
+              className="flex min-h-[72svh] items-end px-5 pb-10 pt-20 sm:min-h-[78svh] sm:px-8 lg:min-h-[86svh] lg:items-center lg:px-[6vw] lg:pb-0 lg:pt-0"
             >
-              <div className="pointer-events-none flex w-full flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
+              <div className="pointer-events-none flex w-full min-w-0 flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
                 {!isNdis && media && <ChapterImage media={media} large />}
                 <ChapterText i={i} reduced={reduced} inlineImage={isNdis} />
                 {isNdis && <NdisPhoneStory reduced={reduced} />}

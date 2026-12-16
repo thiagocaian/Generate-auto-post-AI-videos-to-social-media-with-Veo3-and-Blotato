@@ -3,6 +3,9 @@ const nextConfig = {
   generateBuildId: () => 'build-' + Date.now(),
   // Retired public pages: send visitors to the home page
   redirects: async () => [
+    // Old canonical domain: permanent redirect to cytron.com.au, keeping path and query.
+    { source: '/:path*', has: [{ type: 'host', value: 'cytronai.com' }], destination: 'https://cytron.com.au/:path*', permanent: true },
+    { source: '/:path*', has: [{ type: 'host', value: 'www.cytronai.com' }], destination: 'https://cytron.com.au/:path*', permanent: true },
     { source: '/landing', destination: '/', permanent: true },
     { source: '/solutions/:path*', destination: '/', permanent: true },
     // Short links into the multi-page site (temporary while the structure settles)

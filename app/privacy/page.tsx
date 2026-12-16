@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — CYTRON",
+  alternates: { canonical: "/privacy" },
   description:
     "Privacy Policy for CYTRON. How Cytron handles personal information for AI and workflow automation, including TikTok and Meta account data used only to publish posts a business has approved.",
 };
@@ -51,8 +52,8 @@ export default function PrivacyPolicyPage() {
             Cytron Pty Ltd (ABN pending) (&quot;Company&quot;, &quot;we&quot;,
             &quot;us&quot;, &quot;our&quot;), of Gold Coast, Queensland,
             Australia, operates the website at{" "}
-            <a href="https://cytronai.com" style={linkStyle}>
-              cytronai.com
+            <a href="https://cytron.com.au" style={linkStyle}>
+              cytron.com.au
             </a>{" "}
             and provides AI and workflow automation services for Australian
             businesses (&quot;Service&quot;). The Service includes a marketing
@@ -416,8 +417,8 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               Website:{" "}
-              <a href="https://cytronai.com" style={linkStyle}>
-                cytronai.com
+              <a href="https://cytron.com.au" style={linkStyle}>
+                cytron.com.au
               </a>
             </li>
           </ul>

@@ -35,7 +35,7 @@ const PLANS = [
       "Follow-up tasks and reminders",
       "Messages in your tone, approved by you",
     ],
-    cta: "Start with the assessment",
+    cta: "Free Automation Assessment",
     hot: true,
   },
   {
@@ -71,7 +71,7 @@ const PLANS = [
 const INCLUDED = ["Works with the tools you already use", "Read-only first, one click back to manual", "Your data and accounts stay yours", "Local Gold Coast team"];
 
 const FAQ = [
-  { q: "What does it cost?", a: "The assessment is free. Monthly plans start at $349, plus a setup fee from $990. Growth is $649, Business is $999, and Enterprise is $1,499+ a month with a custom setup. Prices are in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges." },
+  { q: "What does it cost?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990. Growth is $649, Business is $999, and Enterprise is $1,499+ a month with a custom setup. Prices are in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges." },
   { q: "Is there a lock-in contract?", a: "Your workflows, your data, your accounts. No black box and no lock-in." },
   { q: "Do I need to change the software I use?", a: "No. We connect to what you already use: your store, warehouse system, accounting, email and chat." },
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
@@ -87,7 +87,7 @@ export default function PricingPage() {
       <PageIntro
         eyebrow="Pricing"
         title={<>Office tasks. <Accent>Pay for what works</Accent>.</>}
-        lead="Cytron specialises in repetitive office tasks. Begin with a free assessment, then a monthly plan — from one workflow to more complex operations."
+        lead="Cytron specialises in repetitive office tasks. Begin with a Free Automation Assessment, then a monthly plan — from one workflow to more complex operations."
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="#faq">Read the FAQ</SecondaryLink></>}
       />
 
@@ -159,7 +159,7 @@ export default function PricingPage() {
         </Reveal>
       </section>
 
-      <CtaBand title="Not sure which plan fits?" text="It starts with the free assessment. We'll recommend the right plan for your business." />
+      <CtaBand title="Not sure which plan fits?" text="It starts with the Free Automation Assessment. We'll recommend the right plan for your business." />
     </div>
   );
 }

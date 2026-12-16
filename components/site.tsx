@@ -24,11 +24,11 @@ export const INTRO_WASH =
   "linear-gradient(180deg, #f6f5ff 0%, #f6f5ff calc(100% - 280px), #eeecff calc(100% - 130px), #e4e1ff 100%)";
 export const CARD = "rounded-xl border border-[#e7e6f0] bg-white shadow-[0_1px_2px_rgba(15,18,34,0.04),0_10px_28px_-14px_rgba(63,55,162,0.14)]";
 export const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-[#3f37a2] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#352e8c]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#3f37a2] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#352e8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f37a2]";
 export const BTN_ON_DARK =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1020] transition-colors hover:bg-[#C9CAFF]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1020] transition-colors hover:bg-[#C9CAFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 export const BTN_SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-[#eeedf7] px-5 py-2.5 text-sm font-semibold text-[#0f1222] transition-colors hover:bg-[#e3e1f2]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent bg-[#eeedf7] px-5 py-2.5 text-sm font-semibold text-[#0f1222] transition-colors hover:bg-[#e3e1f2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f37a2]";
 
 /** Cytron mark: white C ring with a diagonal opening and a periwinkle dot on a
  *  navy rounded tile. Inline SVG traced from the brand PNG so it stays crisp. */

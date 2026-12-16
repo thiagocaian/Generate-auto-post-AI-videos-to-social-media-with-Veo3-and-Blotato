@@ -236,6 +236,14 @@ html {
   color: #E0C6F4;
 }
 
+/* Closing CTA band: dark indigo-to-violet gradient so white and lavender copy
+ * keeps AA contrast at every viewport. Elements inside keep their own colours. */
+.cytron-inner-dark {
+  background-color: #0A0038;
+  background-image: linear-gradient(135deg, #0A0038 0%, #140a52 58%, #1b0c5a 100%);
+  color: #ffffff;
+}
+
 /* Canva wave artwork used by the home hero and shared page intros.
  * Fallback colour matches the dark left field of the image. */
 .cytron-hero-bg {

@@ -124,7 +124,7 @@ export default function UseCasesPage() {
                 <div className="bg-white/35 p-6 sm:p-8">
                   <div className="mb-4 flex items-baseline justify-between gap-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4b5067]">A typical week</p>
-                    <p className="text-[11px] font-medium text-[#4b5067]">Illustrative example</p>
+                    <p className="text-xs font-semibold text-[#2e3248]">Illustrative example</p>
                   </div>
                   <dl className="grid grid-cols-2 gap-3">
                     {c.week.map(([k, v]) => (
@@ -171,7 +171,7 @@ export default function UseCasesPage() {
           <Eyebrow dark soft>A week with Cytron</Eyebrow>
           <Heading dark>The same week, <Accent>without the admin</Accent>.</Heading>
           <WeekTimeline />
-          <p className="mt-6 text-xs text-[#C9CAFF]">Illustrative example. Every business gets its own rules, tone and tools.</p>
+          <p className="mt-6 text-sm font-medium text-[#D9D4F0]">Illustrative example. Every business gets its own rules, tone and tools.</p>
         </Reveal>
       </section>
 
@@ -186,7 +186,7 @@ export default function UseCasesPage() {
         </div>
       </section>
 
-      <CtaBand title="Running trade, wholesale or fulfilment?" text="If an office task follows the same steps every time, it can usually run on its own. The assessment will tell you which ones." />
+      <CtaBand title="Running trade, wholesale or fulfilment?" text="If an office task follows the same steps every time, it can usually run on its own. The Free Automation Assessment will tell you which ones." />
     </div>
   );
 }

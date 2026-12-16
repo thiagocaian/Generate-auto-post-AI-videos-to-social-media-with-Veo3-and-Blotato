@@ -12,7 +12,7 @@ import { HERO } from "@/components/marketing/agents-hero";
 /** Home hero copy: what Cytron does, for whom, where. Every claim is already on the site (pricing, services, footer, JSON-LD). */
 export const HOME_HERO = {
   eyebrow: "Cytron automation, Gold Coast",
-  lead: "Cytron automation uses AI to take repetitive office and admin tasks off small businesses on the Gold Coast: trade, wholesale, e-commerce, warehouse and NDIS providers. Start with a free assessment.",
+  lead: "Cytron automation uses AI to take repetitive office and admin tasks off small businesses on the Gold Coast: trade, wholesale, e-commerce, warehouse and NDIS providers. Start with a Free Automation Assessment.",
   secondaryLabel: "See who it helps",
 };
 
@@ -94,8 +94,10 @@ export default function HomeScrollHero() {
               <motion.div className="h-full" style={{ opacity: introOp }}>
                 <AgentsHero {...heroProps} progress={progress} />
               </motion.div>
+              {/* Keep the seam blend below the headline and CTA row so the last
+                  line never loses contrast on shorter viewports. */}
               <motion.div
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[50%] bg-gradient-to-b from-transparent to-[#0A0038]"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[12%] bg-gradient-to-b from-transparent to-[#0A0038]"
                 style={{ opacity: bottomScrim }}
                 aria-hidden="true"
               />

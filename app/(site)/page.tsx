@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Home from "@/components/marketing/home";
 import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
 
-const SITE = "https://cytronai.com";
+const SITE = "https://cytron.com.au";
 const TITLE = "CYTRON | Office and admin automation on the Gold Coast";
 const DESCRIPTION =
-  "Cytron automation takes repetitive office and admin tasks off Gold Coast small businesses: trade, wholesale, e-commerce, warehouse and NDIS. Free assessment.";
+  "Cytron automation takes repetitive office and admin tasks off Gold Coast small businesses: trade, wholesale, e-commerce, warehouse and NDIS. Free Automation Assessment.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

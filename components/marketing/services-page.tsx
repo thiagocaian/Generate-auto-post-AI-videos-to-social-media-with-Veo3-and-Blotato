@@ -146,7 +146,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CtaBand title="Not sure where to start?" text="The free assessment finds the one or two automations that save the most hours first." secondary={{ href: "/use-cases", label: "See use cases" }} />
+      <CtaBand title="Not sure where to start?" text="The Free Automation Assessment finds the one or two automations that save the most hours first." secondary={{ href: "/use-cases", label: "See use cases" }} />
     </div>
   );
 }
