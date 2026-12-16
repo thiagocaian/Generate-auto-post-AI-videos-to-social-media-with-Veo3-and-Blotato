@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
 import { hashIp } from '@/lib/ip-hash'
 import { createRateLimiter, PUBLIC_RATE_LIMIT, PUBLIC_RATE_WINDOW_MS } from '@/lib/rate-limit'
 import { brisbaneDay } from '@/lib/validation/lead-audit'
@@ -7,6 +7,37 @@ import { normalizeBusinessName, normalizeEmail } from '@/lib/validation/lead-aud
 import { logRoute } from './log'
 import { processLeadAudit, SERVICE_UNAVAILABLE } from './process-lead-audit'
 import { StorageError, type InboundRepository, type LeadInsert } from './repository'
+
+const { send } = vi.hoisted(() => ({
+  send: vi.fn(),
+}))
+
+vi.mock('resend', () => ({
+  Resend: class Resend {
+    emails = { send }
+  },
+}))
+
+const MAIL_KEYS = ['RESEND_API_KEY', 'RESEND_FROM_ADDRESS', 'CYTRON_NOTIFY_EMAIL'] as const
+const previousMailEnv = Object.fromEntries(MAIL_KEYS.map(key => [key, process.env[key]]))
+const INTERNAL_TO = 'notify@example.com'
+
+function restoreMailEnv() {
+  for (const key of MAIL_KEYS) {
+    const value = previousMailEnv[key]
+    if (value === undefined) delete process.env[key]
+    else process.env[key] = value
+  }
+}
+
+function useMailEnv() {
+  process.env.RESEND_API_KEY = 're_test_key'
+  process.env.RESEND_FROM_ADDRESS = 'CYTRON <hello@cytronai.com>'
+  process.env.CYTRON_NOTIFY_EMAIL = INTERNAL_TO
+}
+
+let consoleError: MockInstance | undefined
+let consoleWarn: MockInstance | undefined
 
 const TENANT = '11111111-1111-4111-8111-111111111111'
 const NOW = new Date('2026-11-10T02:00:00.000Z')
@@ -132,6 +163,20 @@ async function submit(store: ReturnType<typeof createRepo>, overrides: Record<st
 }
 
 describe('POST /api/lead-audit flow', () => {
+  beforeEach(() => {
+    send.mockReset()
+    send.mockResolvedValue({ data: { id: 'email_1' }, error: null })
+    restoreMailEnv()
+    consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    consoleError?.mockRestore()
+    consoleWarn?.mockRestore()
+    restoreMailEnv()
+  })
+
   it('T-01 rejects a missing or false consent and writes nothing', async () => {
     const store = createRepo()
     for (const raw of [payload({ consent: false }), payload({ consent: undefined }), payload({ consent: 'true' })]) {
@@ -292,6 +337,162 @@ describe('POST /api/lead-audit flow', () => {
     store.setForceUnique(true)
     const raced = await submit(store, { email: 'race@example.com', businessName: 'Race Co' })
     expect(raced.result.status).toBe(409)
+  })
+
+  it('emails the internal address with the lead fields after insert_ok', async () => {
+    useMailEnv()
+    const store = createRepo()
+    const { result, alerts } = await submit(store)
+    expect(result).toEqual({ status: 200, body: { success: true, emailSent: false } })
+    expect(send).toHaveBeenCalledTimes(1)
+    const payload = send.mock.calls[0]?.[0] as {
+      from: string
+      to: string
+      cc?: string
+      bcc?: string
+      replyTo: string
+      subject: string
+      html: string
+    }
+    expect(payload.from).toBe('CYTRON <hello@cytronai.com>')
+    expect(payload.to).toBe(INTERNAL_TO)
+    expect(payload.replyTo).toBe('jane@acme.com.au')
+    expect(payload.subject).toBe('New free-audit request: Jane Smith / Acme Plumbing Pty Ltd')
+    expect(payload.html).toContain('Jane Smith')
+    expect(payload.html).toContain('Acme Plumbing Pty Ltd')
+    expect(payload.html).toContain('jane@acme.com.au')
+    expect(payload.html).toContain('0400000000')
+    expect(payload.html).toContain('https://acme.example')
+    expect(payload.html).toContain('We miss calls while on the tools.')
+    expect(payload.html).toContain(`https://preview.example/admin/audits/${store.leads[0]?.id}`)
+    expect(alerts[0]).toContain('Jane Smith')
+    expect(alerts[0]).toContain(`/admin/audits/${store.leads[0]?.id}`)
+    expect(alerts[0]).not.toContain('jane@acme.com.au')
+  })
+
+  it('never addresses the internal email to the lead', async () => {
+    useMailEnv()
+    const store = createRepo()
+    await submit(store)
+    const payload = send.mock.calls[0]?.[0] as { to?: unknown; cc?: unknown; bcc?: unknown; replyTo?: unknown }
+    const recipients = [payload.to, payload.cc, payload.bcc].flat().filter(Boolean)
+    expect(recipients).toEqual([INTERNAL_TO])
+    expect(recipients).not.toContain('jane@acme.com.au')
+    expect(JSON.stringify(recipients)).not.toContain('jane@acme.com.au')
+  })
+
+  it('does not send an internal email when the insert fails', async () => {
+    useMailEnv()
+    const failed = createRepo()
+    failed.repo.insertLead = async () => {
+      throw new StorageError('insert_failed')
+    }
+    const failure = await submit(failed)
+    expect(failure.result).toEqual({ status: 500, body: { error: 'Could not save your request. Please try again.' } })
+    expect(send).not.toHaveBeenCalled()
+
+    const raced = createRepo()
+    raced.setForceUnique(true)
+    const race = await submit(raced, { email: 'race@example.com', businessName: 'Race Co' })
+    expect(race.result.status).toBe(409)
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it('returns the normal success response when the internal email throws', async () => {
+    useMailEnv()
+    send.mockRejectedValue(new Error('resend down'))
+    const store = createRepo()
+    const { result } = await submit(store)
+    expect(result).toEqual({ status: 200, body: { success: true, emailSent: false } })
+    expect(store.leads).toHaveLength(1)
+    expect(store.leads[0]?.status).toBe('audit_drafted')
+    expect(store.drafts).toHaveLength(1)
+    const logged = consoleError?.mock.calls.map(call => call.map(item => String(item)).join(' ')).join('\n') ?? ''
+    expect(logged).toContain('Email notification rejected')
+    expect(logged).not.toContain('re_test_key')
+  })
+
+  it('returns the normal success response when Resend returns an error', async () => {
+    useMailEnv()
+    send.mockResolvedValue({ data: null, error: { message: 'invalid from', name: 'validation_error' } })
+    const store = createRepo()
+    const { result } = await submit(store, { email: 'resend-error@example.com', businessName: 'Resend Error Co' })
+    expect(result).toEqual({ status: 200, body: { success: true, emailSent: false } })
+    expect(store.leads[0]?.status).toBe('audit_drafted')
+    const logged = consoleError?.mock.calls.map(call => call.map(item => String(item)).join(' ')).join('\n') ?? ''
+    expect(logged).toContain('Email notification error')
+    expect(logged).not.toContain('re_test_key')
+  })
+
+  it('still succeeds when Resend is not configured', async () => {
+    delete process.env.RESEND_API_KEY
+    const store = createRepo()
+    const { result } = await submit(store, { email: 'nokey@example.com', businessName: 'No Key Co' })
+    expect(result).toEqual({ status: 200, body: { success: true, emailSent: false } })
+    expect(send).not.toHaveBeenCalled()
+    const logged = consoleWarn?.mock.calls.map(call => call.map(item => String(item)).join(' ')).join('\n') ?? ''
+    expect(logged).toContain('RESEND_API_KEY not configured')
+    expect(logged).not.toContain('re_test_key')
+  })
+
+  it('escapes lead-supplied fields in the internal email', async () => {
+    useMailEnv()
+    const store = createRepo()
+    const { result } = await submit(store, {
+      name: '<script>alert(1)</script>',
+      businessName: `Tom & "Jerry"'s`,
+      email: 'hostile@example.com',
+      phone: '0400<&>000',
+      responseProcess: '<img src=x onerror=alert(1)>',
+    })
+    expect(result.status).toBe(200)
+    const html = send.mock.calls[0]?.[0].html as string
+    expect(html.includes('<script>')).toBe(false)
+    expect(html.includes('<img')).toBe(false)
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;')
+    expect(html).toContain('Tom &amp; &quot;Jerry&quot;&#x27;s')
+    expect(html).toContain('0400&lt;&amp;&gt;000')
+    expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;')
+    expect(send.mock.calls[0]?.[0].to).toBe(INTERNAL_TO)
+  })
+
+  it('sends the internal email when qualification fails', async () => {
+    useMailEnv()
+    const store = createRepo()
+    const { result } = await submit(store, { email: 'gemfail@example.com', businessName: 'Gem Fail Co' }, {
+      qualify: async () => ({ ok: false, error: 'Gemini HTTP 500' }),
+    })
+    expect(result).toEqual({ status: 200, body: { success: true, emailSent: false } })
+    expect(store.leads[0]?.status).toBe('stored')
+    expect(send).toHaveBeenCalledTimes(1)
+    expect(send.mock.calls[0]?.[0].to).toBe(INTERNAL_TO)
+    expect(send.mock.calls[0]?.[0].html).toContain(`https://preview.example/admin/audits/${store.leads[0]?.id}`)
+  })
+
+  it('qualifies the lead while a slow Resend call is still in flight', async () => {
+    useMailEnv()
+    let release: (() => void) | undefined
+    const gate = new Promise<void>(resolve => {
+      release = resolve
+    })
+    send.mockImplementation(() => gate.then(() => ({ data: { id: 'email_1' }, error: null })))
+    let qualified = false
+    const store = createRepo()
+    const pending = submit(store, { email: 'slow@example.com', businessName: 'Slow Co' }, {
+      qualify: async () => {
+        qualified = true
+        return { ok: true, data: draft }
+      },
+    })
+    let settled: Awaited<ReturnType<typeof submit>> | undefined
+    try {
+      await vi.waitFor(() => expect(qualified).toBe(true))
+      expect(send).toHaveBeenCalledTimes(1)
+    } finally {
+      release?.()
+      settled = await pending
+    }
+    expect(settled.result).toEqual({ status: 200, body: { success: true, emailSent: false } })
   })
 
   it('drops unsafe log fields (T-37)', () => {
