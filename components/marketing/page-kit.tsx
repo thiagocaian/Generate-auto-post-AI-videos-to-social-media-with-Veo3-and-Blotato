@@ -56,7 +56,7 @@ export function PageIntro({
 const BTN_PRIMARY_ON_DARK =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#C9CAFF]";
 const BTN_SECONDARY_ON_DARK =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/45 bg-transparent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export function PrimaryLink({ href, children, onDark = false }: { href: string; children: React.ReactNode; onDark?: boolean }) {
   return (

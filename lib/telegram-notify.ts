@@ -51,7 +51,7 @@ export function buildLeadAlert(input: {
 export function auditAdminUrl(leadId: string, requestOrigin: string): string {
   const origin = requestOrigin.replace(/\/$/, '')
   const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '')
-  const base = origin || site || 'https://cytronai.com'
+  const base = origin || site || 'https://cytron.com.au'
   return `${base}/admin/audits/${leadId}`
 }
 

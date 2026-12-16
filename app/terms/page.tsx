@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms of Service — CYTRON",
+  alternates: { canonical: "/terms" },
   description:
     "Terms of Service for CYTRON. AI and workflow automation for Australian businesses, including publishing a business's approved videos to its own TikTok, Instagram and Facebook accounts. Governing law: Queensland.",
 };
@@ -50,8 +51,8 @@ export default function TermsOfServicePage() {
           <p>
             These Terms of Service (&quot;Terms&quot;) govern your use of the
             CYTRON website at{" "}
-            <a href="https://cytronai.com" style={linkStyle}>
-              cytronai.com
+            <a href="https://cytron.com.au" style={linkStyle}>
+              cytron.com.au
             </a>{" "}
             and the services described on that website (&quot;Service&quot;),
             provided by Cytron Pty Ltd (ABN pending) (&quot;Company&quot;,
@@ -394,8 +395,8 @@ export default function TermsOfServicePage() {
             </li>
             <li>
               Website:{" "}
-              <a href="https://cytronai.com" style={linkStyle}>
-                cytronai.com
+              <a href="https://cytron.com.au" style={linkStyle}>
+                cytron.com.au
               </a>
             </li>
           </ul>

@@ -93,7 +93,7 @@ export const STORY: StoryCard[] = [
     step: 6,
     eyebrow: "Cytron automation",
     pain: "It's the same office pain, whatever the business.",
-    line: "Six services, one Cytron server. Pick the one closest to yours, or start with a free assessment.",
+    line: "Six services, one Cytron server. Pick the one closest to yours, or start with a Free Automation Assessment.",
   },
 ];
 

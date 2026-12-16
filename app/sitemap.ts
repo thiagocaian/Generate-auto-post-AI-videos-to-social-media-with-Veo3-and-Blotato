@@ -3,7 +3,7 @@ import { INDUSTRIES } from "@/lib/industries";
 import { NAV_LINKS } from "@/lib/site-routes";
 import { SERVICE_PATHS } from "@/lib/how-it-works-services";
 
-const BASE = "https://cytronai.com";
+const BASE = "https://cytron.com.au";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -92,7 +92,7 @@ export default function MarketingHero({ artSrc }: { artSrc?: string | null }) {
               type="submit"
               className="shrink-0 rounded-full bg-[#3f37a2] px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#352e8c] sm:px-5 sm:text-sm"
             >
-              Free Assessment
+              Free Automation Assessment
             </button>
           </motion.form>
 

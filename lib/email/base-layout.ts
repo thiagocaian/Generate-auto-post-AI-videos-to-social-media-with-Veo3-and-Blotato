@@ -102,7 +102,7 @@ export function baseLayout({ title, preheader, content, ctaUrl, ctaText, footerN
                       <strong style="color:#999999;">Cytron</strong> &mdash; Video Distribution Engine
                     </p>
                     <p style="margin:0 0 12px 0; color:#555555; font-size:10px; line-height:1.6; font-family:'SF Mono',Menlo,monospace;">
-                      Gold Coast, Queensland, Australia &middot; <a href="https://cytronai.com" style="color:#886cff;">cytronai.com</a>
+                      Gold Coast, Queensland, Australia &middot; <a href="https://cytron.com.au" style="color:#886cff;">cytron.com.au</a>
                     </p>
                     <p style="margin:0; color:#444444; font-size:10px; line-height:1.6; font-family:'SF Mono',Menlo,monospace;">
                       You're receiving this because you requested early access to Cytron.<br/>

@@ -43,7 +43,7 @@ export default function ContactPage() {
             </ol>
 
             <LiquidGlass reduced={reduced} lite className="mt-10" panelClassName="p-6" sheenDelay="0.8s">
-              <p className="mb-4 text-sm font-semibold text-[#0f1222]">What you get from the assessment</p>
+              <p className="mb-4 text-sm font-semibold text-[#0f1222]">What you get from the Free Automation Assessment</p>
               <ul className="space-y-2.5 text-[15px] text-[#2e3248]">
                 {GET.map((g) => <li key={g} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{g}</li>)}
               </ul>

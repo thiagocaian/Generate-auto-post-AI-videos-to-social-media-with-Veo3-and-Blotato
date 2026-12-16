@@ -69,7 +69,7 @@ export default function WeekMetrics() {
           >
             A typical week for an Australian trade business
           </h2>
-          <p className="text-xs font-medium text-[#C5C4D8]">Illustrative example</p>
+          <p className="rounded-full border border-[#C9CAFF]/40 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">Illustrative example</p>
         </div>
         <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-8">
           {METRICS.map((m, i) => (
@@ -79,7 +79,7 @@ export default function WeekMetrics() {
               animate={inView ? { opacity: 1, y: 0 } : undefined}
               transition={{ delay: reduced ? 0 : i * 0.07, duration: 0.35, ease: "easeOut" }}
             >
-              <dt className="text-xs font-medium leading-snug text-[#C5C4D8]">{m.label}</dt>
+              <dt className="text-xs font-medium leading-snug text-[#D9D4F0]">{m.label}</dt>
               <dd className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-white sm:text-4xl">
                 <CountUp target={m.target} suffix={m.suffix} start={inView} reduced={reduced} />
               </dd>

@@ -8,16 +8,16 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 const title = "CYTRON — Specialists in automating repetitive office tasks";
-const description = "Cytron specialises in automating repetitive office tasks for Australian trade, wholesale, e-commerce and warehouse operations. Back-office work runs on our own servers, with a free assessment and a read-only pilot first.";
+const description = "Cytron specialises in automating repetitive office tasks for Australian trade, wholesale, e-commerce and warehouse operations. Back-office work runs on our own servers, with a Free Automation Assessment and a read-only pilot first.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cytronai.com"),
+  metadataBase: new URL("https://cytron.com.au"),
   title,
   description,
-  alternates: { canonical: "https://cytronai.com" },
+  alternates: { canonical: "https://cytron.com.au" },
   openGraph: {
     type: "website",
-    url: "https://cytronai.com",
+    url: "https://cytron.com.au",
     siteName: "CYTRON",
     title,
     description,
