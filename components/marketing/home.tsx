@@ -53,11 +53,12 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <Eyebrow>Who it&apos;s for</Eyebrow>
-              <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
+              <Eyebrow>Trade businesses</Eyebrow>
+              <Heading>The office work behind a trade business, <Accent>handled in the background</Accent>.</Heading>
             </div>
           </div>
-          <div className="mt-10"><ServiceCardGrid showPhotos={false} /></div>
+          <div className="mt-10"><ServiceCardGrid showPhotos={false} slugs={["trade"]} /></div>
+          <div className="mt-6"><TextLink href="/services">See all services</TextLink></div>
         </div>
       </section>
       <WeekMetrics />
@@ -71,7 +72,11 @@ export default function Home() {
 
       <TrustSection />
 
-      <CtaBand secondary={{ href: "/how-it-works", label: "How it works" }} />
+      <CtaBand
+        title="Run the job. Not the paperwork."
+        text="Cytron automation handles missed calls, quote follow-up and invoices — and holds anything unusual for a person."
+        secondary={{ href: "/how-it-works/trade", label: "How trade works" }}
+      />
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { SERVICE_NODE_COUNT } from "@/components/marketing/ai-agents-architectur
 import { BTN_BRAND, BTN_GHOST } from "@/components/marketing/agents-hero";
 import ContourBackdrop from "@/components/marketing/contour-backdrop";
 import { DISPLAY } from "@/components/marketing/home-editorial";
-import { STORY } from "@/components/marketing/home-story";
+import { HOME_STORY } from "@/components/marketing/home-story";
 import NdisPhoneStory from "@/components/marketing/ndis-phone-story";
 import Image from "next/image";
 import { serviceHref } from "@/lib/how-it-works-services";
@@ -33,7 +33,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** One background tone per chapter, all from the Cytron navy/violet family. */
 export const CHAPTER_TONES = ["#0A0038", "#140a52", "#1b0c5a", "#0f1150", "#200f52", "#0c1352", "#1a0a4c", "#0A0038"];
 
-const CHAPTERS = STORY; // step -1 … 6, in order
+const CHAPTERS = HOME_STORY; // trade-focused home story
+const SERVICE_COUNT = CHAPTERS.filter((c) => c.slug).length;
 
 /** Index of the chapter that crosses the vertical middle of the viewport. */
 function useActiveChapter(root: React.RefObject<HTMLElement | null>) {
@@ -106,8 +107,12 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
         {isService ? (
           <>
             <span className="tabular-nums text-white">{String(c.step + 1).padStart(2, "0")}</span>
-            <span className="h-px w-8 bg-[#A5A6FF]/50" aria-hidden="true" />
-            <span>of 06</span>
+            {SERVICE_COUNT > 1 && (
+              <>
+                <span className="h-px w-8 bg-[#A5A6FF]/50" aria-hidden="true" />
+                <span>of {String(SERVICE_COUNT).padStart(2, "0")}</span>
+              </>
+            )}
           </>
         ) : (
           <span>Cytron automation</span>
@@ -140,8 +145,8 @@ function ChapterText({ i, reduced, inlineImage = false }: { i: number; reduced: 
             Free Automation Assessment
             <ChevronRight size={16} aria-hidden="true" />
           </a>
-          <a href="#service-boxes" className={BTN_GHOST}>
-            See the six services
+          <a href="/services" className={BTN_GHOST}>
+            See all services
           </a>
           <a href="/pricing" className={BTN_GHOST}>
             See pricing
