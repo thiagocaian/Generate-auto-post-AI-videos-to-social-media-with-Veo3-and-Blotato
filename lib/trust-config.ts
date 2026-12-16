@@ -28,8 +28,9 @@ export type TrustConfig = {
 export const TRUST: TrustConfig = {
   abn: "",
   email: "",
-  phone: "",
-  phoneHref: "",
+  // Confirmed in the 16 December 2026 site brief (cytron-alteracoes-site-completo-deepseek.md).
+  phone: "0451 776 284",
+  phoneHref: "+61451776284",
   founderName: "",
   founderRole: "",
   founderPhoto: "",
@@ -44,9 +45,10 @@ export function trustHasFooterDetails(t: TrustConfig = TRUST) {
   return filled(t.abn) || filled(t.email) || filled(t.phone) || filled(t.founderName);
 }
 
-/** The home trust section shows only when there is something real to show. */
+/** The human-proof section shows only when a real person can be shown (name or approved photo).
+ *  Business details (ABN, email, phone) appear in the footer once confirmed. */
 export function trustHasContent(t: TrustConfig = TRUST) {
-  return trustHasFooterDetails(t) || (filled(t.founderPhoto) && filled(t.founderPhotoAlt));
+  return filled(t.founderName) || (filled(t.founderPhoto) && filled(t.founderPhotoAlt));
 }
 
 export const trustFilled = filled;
