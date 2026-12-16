@@ -97,3 +97,26 @@ export const STORY: StoryCard[] = [
   },
 ];
 
+
+/** Trade-focused home story: one sector, three short chapters. */
+export const HOME_STORY: StoryCard[] = [
+  {
+    step: -1,
+    eyebrow: "Cytron automation",
+    pain: "When the team is on the tools, the phone still rings and the paperwork still builds up.",
+    line: "Cytron automation handles the repetitive office work behind a trade business, on our own servers — and holds anything unusual for a person.",
+  },
+  {
+    step: 0,
+    eyebrow: "Trade",
+    pain: "Every missed call on the tools is a job going to someone else.",
+    line: "Cytron automation replies, books, follows up the quote and sends the invoice — so the paperwork isn't waiting when you finish the job.",
+    slug: "trade",
+  },
+  {
+    step: 6,
+    eyebrow: "Cytron automation",
+    pain: "Run the job. Not the paperwork.",
+    line: "Missed calls, quote follow-up and invoices are handled by Cytron automation. Start with a Free Automation Assessment.",
+  },
+];

@@ -4,9 +4,9 @@ import React from "react";
 import { motion } from "framer-motion";
 
 /*
- * Editorial staging of the home headline. Same words as HERO.title, set on
- * four lines in the condensed display face (lib/fonts, CSS variable
- * --font-display, set on the home sections), two accent words in lilac.
+ * Editorial staging of the home headline. Trade-focused, set on three lines
+ * in the condensed display face (lib/fonts, CSS variable --font-display, set
+ * on the home sections), accent words in lilac.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -35,14 +35,13 @@ export function StagedTitle({ reduced }: { reduced: boolean }) {
   const accent = "text-[#C9CAFF]";
   return (
     <>
-      <Line i={0} reduced={reduced}>Ever thought about having </Line>
+      <Line i={0} reduced={reduced}>The office work behind</Line>
       <Line i={1} reduced={reduced}>
-        <span className={accent}>more time</span> for your business,{" "}
+        a <span className={accent}>trade</span> business,
       </Line>
       <Line i={2} reduced={reduced}>
-        and <span className={accent}>fewer</span> repetitive tasks{" "}
+        handled <span className={accent}>in the background</span>.
       </Line>
-      <Line i={3} reduced={reduced}>in the way?</Line>
     </>
   );
 }
