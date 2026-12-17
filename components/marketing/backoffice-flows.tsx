@@ -5,6 +5,7 @@ import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { FileText, Package, Receipt, UserPlus, type LucideIcon } from "lucide-react";
 import { Accent, Eyebrow, Heading } from "@/components/site";
 import FlowVideo from "@/components/marketing/flow-video";
+import FlowDiagramMobile from "@/components/marketing/flow-diagram-mobile";
 import { GLASS_ACTIVE, GLASS_FOCUS, GLASS_HEADER, GLASS_IDLE, GLASS_ROW, GlassChevronIcon, GlassCollapse, LiquidGlass, useHoverPill } from "@/components/marketing/glass";
 
 export type BackofficeFlow = {
@@ -301,24 +302,27 @@ export default function BackofficeFlows() {
                 hidden={!on}
                 className="overflow-hidden rounded-xl border border-[#e7e6f0] bg-white shadow-sm"
               >
-                <FlowVideo
-                  label={videoLabel}
-                  poster={flow.poster}
-                  posterMobile={flow.posterMobile}
-                  srcWebm={flow.srcWebm}
-                  srcMp4={flow.srcMp4}
-                  srcWebmMobile={flow.srcWebmMobile}
-                  srcMp4Mobile={flow.srcMp4Mobile}
-                />
-                <ol className="sr-only">
-                  <li>Trigger: {flow.trigger.title}. {flow.trigger.sub}</li>
-                  <li>Cytron automation: custom code and AI, on Cytron&apos;s server</li>
-                  {flow.steps.map((s, stepIndex) => (
-                    <li key={s.title}>Step {stepIndex + 1}: {s.title}. {s.sub}</li>
-                  ))}
-                  <li>Result: {flow.result.title}. {flow.result.sub}</li>
-                  <li>Exception: {flow.exception}. {flow.human}</li>
-                </ol>
+                <div className="hidden lg:block">
+                  <FlowVideo
+                    label={videoLabel}
+                    poster={flow.poster}
+                    posterMobile={flow.posterMobile}
+                    srcWebm={flow.srcWebm}
+                    srcMp4={flow.srcMp4}
+                    srcWebmMobile={flow.srcWebmMobile}
+                    srcMp4Mobile={flow.srcMp4Mobile}
+                  />
+                  <ol className="sr-only">
+                    <li>Trigger: {flow.trigger.title}. {flow.trigger.sub}</li>
+                    <li>Cytron automation: custom code and AI, on Cytron&apos;s server</li>
+                    {flow.steps.map((s, stepIndex) => (
+                      <li key={s.title}>Step {stepIndex + 1}: {s.title}. {s.sub}</li>
+                    ))}
+                    <li>Result: {flow.result.title}. {flow.result.sub}</li>
+                    <li>Exception: {flow.exception}. {flow.human}</li>
+                  </ol>
+                </div>
+                <FlowDiagramMobile flow={flow} className="lg:hidden" />
               </div>
             );
           })}
