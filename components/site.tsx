@@ -79,9 +79,8 @@ export function SiteNav() {
   const reduced = useReducedMotionSafe();
   const ease = { duration: reduced ? 0 : 0.2, ease: "easeOut" as const };
   const onContact = pathname === "/contact";
-  // The home page is dark editorial from the first pixel, so its header is too.
-  // Inner site pages share the home's dark moving-lines backdrop, so their header is dark too.
-  const dark = pathname === "/" || isSiteRoute(pathname);
+  // Dec 2026 refresh: the whole public site is light, so the header is light everywhere.
+  const dark = false;
 
   // Close the menu whenever the route changes.
   useEffect(() => setOpen(false), [pathname]);
@@ -255,8 +254,8 @@ export function SiteNav() {
 
 export function SiteFooter() {
   const pathname = usePathname() || "/";
-  // Inner site pages: the moving-lines backdrop shows through the footer.
-  const innerLines = pathname !== "/" && isSiteRoute(pathname);
+  // Dec 2026 refresh: no moving-lines backdrop any more, so the footer always has its own navy fill.
+  const innerLines = false;
   const col = "mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#9a9db8]";
   const link = "flex min-h-11 items-center text-sm text-[#c9cbe0] transition-colors hover:text-white";
   return (
@@ -264,7 +263,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><CytronLogo size={28} /><span className="font-semibold">CYTRON</span></div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">Specialists in automating repetitive office tasks for trade, wholesale, e-commerce and warehouse operations. Run on our own servers. Gold Coast.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">AI automation that makes repetitive work easier and safer, run by one agent on our own servers. For e-commerce and trade businesses on the Gold Coast.</p>
           <a href="/contact" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white hover:underline">Free Automation Assessment <ChevronRight size={16} /></a>
         </div>
         <div>
@@ -273,12 +272,12 @@ export function SiteFooter() {
           {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(({ label, href }) => <a key={href} href={label === "Services" ? SERVICES_OVERVIEW_HREF : href} className={link}>{label}</a>)}
         </div>
         <div>
-          <p className={col}>Office tasks</p>
+          <p className={col}>Industries</p>
           {[
-            ["Stock & inventory", "/use-cases#stock"],
-            ["Order intake", "/use-cases#orders"],
-            ["Dispatch & fulfilment", "/use-cases#dispatch"],
-            ["B2B & online sales", "/use-cases#sales"],
+            ["E-commerce & fulfilment", "/how-it-works/ecommerce"],
+            ["Trade businesses", "/how-it-works/trade"],
+            ["Examples", "/use-cases"],
+            ["Free assessment", "/contact"],
           ].map(([label, href]) => <a key={href} href={href} className={link}>{label}</a>)}
         </div>
         <div>

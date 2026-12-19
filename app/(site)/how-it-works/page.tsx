@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import HowPage from "@/components/marketing/how-page";
 
 export const metadata: Metadata = {
-  title: "How it works — CYTRON",
-  description:
-    "How Cytron works with you: we map the repetitive task, build the workflow, test it, and run Cytron automation on our own servers — each company's flows kept apart.",
+  title: "How it works | One AI agent on our servers | CYTRON",
+  description: "How Cytron works: one AI agent, hosted on our own servers, runs your repetitive work across your tools. It checks its own work, logs every step and asks a person before anything important goes out.",
   alternates: { canonical: "/how-it-works" },
 };
 

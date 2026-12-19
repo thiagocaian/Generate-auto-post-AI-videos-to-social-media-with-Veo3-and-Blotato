@@ -17,7 +17,7 @@ const PLANS = [
     d: "One operational automation, with monitoring.",
     f: [
       "One operational workflow",
-      "Monitoring and alerts from Cytron automation",
+      "Monitoring and alerts from your agent",
       "Rules written with your team",
       "Read-only first, with a go-live plan",
     ],
@@ -30,7 +30,7 @@ const PLANS = [
     note: "Setup $1,490",
     d: "Smart automation, CRM, leads and follow-up.",
     f: [
-      "Cytron automation on our servers",
+      "Your Cytron agent, hosted on our servers",
       "Lead capture in your CRM",
       "Follow-up tasks and reminders",
       "Messages in your tone, approved by you",
@@ -48,7 +48,7 @@ const PLANS = [
       "Multiple workflows as you grow",
       "Connects to the tools you already use",
       "Daily or weekly plain-English reports",
-      "Monitoring and alerts from Cytron automation",
+      "Monitoring and alerts from your agent",
     ],
     cta: "Free Automation Assessment",
   },
@@ -77,7 +77,8 @@ const FAQ = [
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
   { q: "Will my customers know it's automated?", a: "Messages are written in your tone and approved by you. When a conversation needs a real person, it's handed over with the full history so nobody repeats themselves." },
   { q: "What if the automation gets something wrong?", a: "It is built to stop rather than guess. Anything outside the rules is held for a person, and every decision is logged." },
-  { q: "Is it only for one type of business?", a: "No. We work with trade and wholesale, e-commerce, and warehouse and fulfilment operations. If a task follows the same steps every time, it can usually run on its own." },
+  { q: "Where does the agent run?", a: "On Cytron's own servers, kept separate from every other client. It connects to your existing accounts with only the access it needs, and every step can be switched back to manual." },
+  { q: "Is it only for one type of business?", a: "We focus on e-commerce and fulfilment, and trade businesses. If a task in another business follows the same steps every time, your agent can usually take it over too." },
 ];
 
 export default function PricingPage() {
@@ -86,8 +87,8 @@ export default function PricingPage() {
     <div>
       <PageIntro
         eyebrow="Pricing"
-        title={<>Office tasks. <Accent>Pay for what works</Accent>.</>}
-        lead="Cytron specialises in repetitive office tasks. Begin with a Free Automation Assessment, then a monthly plan — from one workflow to more complex operations."
+        title={<>Repetitive work, handled. <Accent>Pay for what works</Accent>.</>}
+        lead="Start with a Free Automation Assessment. Then a monthly plan for your Cytron agent, from one workflow to more complex operations, hosted and monitored by us."
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="#faq">Read the FAQ</SecondaryLink></>}
       />
 
@@ -112,17 +113,17 @@ export default function PricingPage() {
                       <span aria-hidden className="h-[26px]" />
                     )}
                   </div>
-                  <h2 className="mt-4 text-xl font-semibold text-[#0f1222]">{p.t}</h2>
-                  <p className="mt-2 text-[34px] font-semibold tracking-tight text-[#0f1222]">
+                  <h2 className="mt-4 text-xl font-semibold text-[#111827]">{p.t}</h2>
+                  <p className="mt-2 text-[34px] font-semibold tracking-tight text-[#111827]">
                     {p.price}
-                    {p.unit && <span className="text-base font-medium text-[#4b5067]">{p.unit}</span>}
+                    {p.unit && <span className="text-base font-medium text-[#4B5563]">{p.unit}</span>}
                   </p>
-                  {"note" in p && p.note && <p className="mt-1 text-sm font-medium text-[#4b5067]">{p.note}</p>}
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#4b5067]">{p.d}</p>
-                  <ul className="mt-6 flex-1 space-y-2.5 text-[15px] text-[#2e3248]">
+                  {"note" in p && p.note && <p className="mt-1 text-sm font-medium text-[#4B5563]">{p.note}</p>}
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{p.d}</p>
+                  <ul className="mt-6 flex-1 space-y-2.5 text-[15px] text-[#374151]">
                     {p.f.map((f) => <li key={f} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{f}</li>)}
                   </ul>
-                  <a href="/contact" className={`mt-8 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.hot ? "bg-[#3f37a2] text-white hover:bg-[#352e8c]" : "border border-[#e7e6f0] bg-white text-[#1a1d33] hover:bg-[#f6f5ff]"}`}>
+                  <a href="/contact" className={`mt-8 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.hot ? "bg-[#3f37a2] text-white hover:bg-[#352e8c]" : "border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F5F7FF]"}`}>
                     {p.cta} <ChevronRight size={16} />
                   </a>
                 </div>
@@ -131,27 +132,27 @@ export default function PricingPage() {
             ))}
           </div>
           <LiquidGlass reduced={reduced} lite className="mt-8" panelClassName="px-6 py-5" sheenDelay="4s">
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14.5px] text-[#2e3248]">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4b5067]">Every plan</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14.5px] text-[#374151]">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">Every plan</span>
               {INCLUDED.map((t) => <span key={t} className="flex items-center gap-2"><Check size={16} className="text-emerald-700" />{t}</span>)}
             </div>
           </LiquidGlass>
-          <p className="mt-4 text-center text-xs text-[#4b5067]">Prices in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges.</p>
+          <p className="mt-4 text-center text-xs text-[#4B5563]">Prices in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges.</p>
         </div>
       </section>
 
       <section id="faq" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <Reveal className="mx-auto max-w-3xl px-5">
-          <Eyebrow dark soft>FAQ</Eyebrow>
-          <Heading dark>Questions we hear a lot.</Heading>
+          <Eyebrow>FAQ</Eyebrow>
+          <Heading>Questions we hear a lot.</Heading>
           <LiquidGlass reduced={reduced} tall className="mt-10" panelClassName="px-6" sheenDelay="1.5s">
             <div className="divide-y divide-slate-900/[0.08]">
                 {FAQ.map((f) => (
                   <details key={f.q} className="group py-5">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#0f1222]">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#111827]">
                       {f.q}<ChevronRight size={18} className="shrink-0 text-slate-400 transition group-open:rotate-90" />
                     </summary>
-                    <p className="mt-3 text-[15px] leading-relaxed text-[#4b5067]">{f.a}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{f.a}</p>
                   </details>
                 ))}
             </div>

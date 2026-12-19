@@ -15,11 +15,14 @@ import { usePathname } from "next/navigation";
  * in hidden tabs on phones). Page content scrolls over it.
  * One WebGL context per page: inner pages do not mount the home's backdrop.
  */
+const LIGHT_SITE = true;
+
 export default function InnerContours() {
   const reduced = useReducedMotionSafe();
   const page = useRef<HTMLDivElement>(null);
   const pathname = usePathname() || "/";
-  if (pathname === "/" || !isSiteRoute(pathname)) return null;
+  // Dec 2026 refresh: the public site is light everywhere, so the dark backdrop is off.
+  if (LIGHT_SITE || pathname === "/" || !isSiteRoute(pathname)) return null;
   return (
     <>
     {/* Solid logo-navy under the canvas: covers the first paint, and lets the

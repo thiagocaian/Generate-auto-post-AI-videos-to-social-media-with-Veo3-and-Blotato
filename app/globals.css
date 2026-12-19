@@ -239,8 +239,9 @@ html {
 /* Closing CTA band: dark indigo-to-violet gradient so white and lavender copy
  * keeps AA contrast at every viewport. Elements inside keep their own colours. */
 .cytron-inner-dark {
-  background-color: #0A0038;
-  background-image: linear-gradient(135deg, #0A0038 0%, #140a52 58%, #1b0c5a 100%);
+  /* Dec 2026 refresh: accent block, same as the clean home closing CTA. */
+  background-color: #3f37a2;
+  background-image: linear-gradient(135deg, #3f37a2 0%, #352e8c 100%);
   color: #ffffff;
 }
 
@@ -322,9 +323,7 @@ html {
 }
 
 /* Accent spans in Canva-toned intros stay light; Accent is still purple on the rest of the page. */
-.cytron-page-intro h1 .text-\[\#3f37a2\] {
-  color: #C9CAFF; /* logo periwinkle (lib/brand.ts) */
-}
+/* Dec 2026 refresh: intros are light, so the accent span keeps its purple. */
 
 /* Inner pages: the home's contour lines, drawn once and not moving
  * (public/home-contours.svg, #A5A6FF). Sits under the content of its
@@ -335,17 +334,95 @@ html {
 
 /* Copy that sits straight on the moving lines (not inside a card) uses the logo
  * palette: white headings, #C9CAFF body and accents, #A5A6FF small caps. */
-.cytron-on-dark :is(h2, h3, h4, summary):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *)) {
+/* Dec 2026 refresh: the site is light, so copy on .cytron-on-dark sections keeps its own dark colours.
+ * The old white/periwinkle overrides are kept below, scoped to .cytron-dark-site, in case the dark look returns. */
+.cytron-dark-site .cytron-on-dark :is(h2, h3, h4, summary):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *)) {
   color: #FFFFFF;
 }
-.cytron-on-dark :is(p, li, dt, dd, span, a):not([class*="bg-white"]):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *, [class*="bg-white"] *)):is([class*="text-[#0f1222]"], [class*="text-[#1a1d33]"], [class*="text-[#2e3248]"], [class*="text-[#4b5067]"], [class*="text-[#3f37a2]"], [class*="text-[#352e8c]"]) {
+.cytron-dark-site .cytron-on-dark :is(p, li, dt, dd, span, a):not([class*="bg-white"]):not(:where(.lg-content *, li[class*="bg-white"] *, li[class*="bg-[#F"] *, [class*="bg-white"] *)):is([class*="text-[#0f1222]"], [class*="text-[#1a1d33]"], [class*="text-[#2e3248]"], [class*="text-[#4b5067]"], [class*="text-[#3f37a2]"], [class*="text-[#352e8c]"]) {
   color: #C9CAFF;
 }
-.cytron-on-dark h2 .text-\[\#3f37a2\],
 .cytron-inner-dark h2 .text-\[\#3f37a2\] {
-  color: #C9CAFF;
+  color: #E0E7FF;
 }
 
 /* Home 3D scene: labels fade while the camera travels on phones (services-scene.tsx). */
 .scene-label { transition: opacity 250ms ease; }
 [data-labels-hidden="true"] .scene-label { opacity: 0; }
+
+/* Clean home (home-clean.tsx): entrance, live-flow panel and card hover. Off under reduced motion. */
+@keyframes cytron-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cytron-rise { animation: cytron-rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes cytron-flow-step {
+  0%, 4% { opacity: .45; transform: translateX(0); }
+  8%, 92% { opacity: 1; }
+  96%, 100% { opacity: .45; }
+}
+@keyframes cytron-flow-dot { 0%, 6% { background: #E5E7EB; transform: scale(.85); } 10%, 92% { background: #3f37a2; transform: scale(1); } 100% { background: #E5E7EB; } }
+.cytron-flow-step { animation: cytron-flow-step 9s ease-in-out infinite both; }
+.cytron-flow-dot { animation: cytron-flow-dot 9s ease-in-out infinite both; }
+@keyframes cytron-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.cytron-pulse { animation: cytron-pulse 1.6s ease-in-out infinite; }
+.cytron-lift { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.cytron-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(17,24,39,.25); border-color: #C7C9F0; }
+.cytron-arrow { display: inline-block; transition: transform .2s ease; }
+a:hover .cytron-arrow { transform: translateX(4px); }
+.cytron-grid-bg {
+  /* Soft texture behind the hero text only; faded out behind the 3D on the right. */
+  background-image: linear-gradient(#F1F2F7 1px, transparent 1px), linear-gradient(90deg, #F1F2F7 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 22% 30%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse 55% 60% at 22% 30%, #000 10%, transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cytron-rise, .cytron-flow-step, .cytron-flow-dot, .cytron-pulse { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .cytron-flow-dot { background: #3f37a2 !important; }
+  .cytron-lift, .cytron-lift:hover, .cytron-arrow, a:hover .cytron-arrow { transition: none; transform: none; }
+}
+
+/* Clean home hero background: the grid drifts slowly, two soft colour glows float,
+ * and light pulses travel along a few grid lines. CSS only; still under reduced motion. */
+@keyframes cytron-grid-drift { from { background-position: 0 0, 0 0; } to { background-position: 40px 40px, 40px 40px; } }
+.cytron-grid-bg { animation: cytron-grid-drift 6s linear infinite; }
+@keyframes cytron-float-a { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px,40px) scale(1.08); } }
+@keyframes cytron-float-b { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(50px,-30px) scale(1.12); } }
+.cytron-glow-a { animation: cytron-float-a 14s ease-in-out infinite; }
+.cytron-glow-b { animation: cytron-float-b 18s ease-in-out infinite; }
+@keyframes cytron-beam-x { from { transform: translateX(-30vw); opacity: 0; } 15%,85% { opacity: 1; } to { transform: translateX(110vw); opacity: 0; } }
+@keyframes cytron-beam-y { from { transform: translateY(-200px); opacity: 0; } 15%,85% { opacity: 1; } to { transform: translateY(900px); opacity: 0; } }
+.cytron-beam-x { position: absolute; left: 0; height: 1px; width: 180px; background: linear-gradient(90deg, transparent, #6366F1, transparent); animation: cytron-beam-x 7s linear infinite; }
+.cytron-beam-y { position: absolute; top: 0; width: 1px; height: 160px; background: linear-gradient(180deg, transparent, #6366F1, transparent); animation: cytron-beam-y 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cytron-grid-bg, .cytron-glow-a, .cytron-glow-b { animation: none !important; }
+  .cytron-beam-x, .cytron-beam-y { display: none; }
+}
+
+
+/* Hero tool cards: rise in once, then bob gently (desktop only, where they float around the panel). */
+@keyframes cytron-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (min-width: 1024px) {
+  .cytron-tool-card { animation-name: cytron-rise, cytron-bob; animation-duration: .7s, 5s; animation-timing-function: cubic-bezier(.2,.7,.2,1), ease-in-out; animation-iteration-count: 1, infinite; animation-fill-mode: both, none; }
+}
+@media (prefers-reduced-motion: reduce) { .cytron-tool-card { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* Hero ecosystem (home-clean.tsx): agent at the centre, pulses along each link, live log. */
+@keyframes cytron-spin { to { transform: rotate(360deg); } }
+.cytron-orbit { transform-origin: 50px 50px; animation: cytron-spin 60s linear infinite; }
+.cytron-orbit-rev { transform-origin: 50px 50px; animation: cytron-spin 40s linear infinite reverse; }
+@keyframes cytron-glow { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+.cytron-core-glow { animation: cytron-glow 4s ease-in-out infinite; }
+@keyframes cytron-dash { 0% { stroke-dashoffset: 100; opacity: 0; } 10% { opacity: 1; } 45% { opacity: 1; } 55%,100% { stroke-dashoffset: 0; opacity: 0; } }
+.cytron-pulse-in, .cytron-pulse-out { stroke-dashoffset: 100; animation: cytron-dash 3.3s ease-in-out infinite; }
+@keyframes cytron-ring { from { transform: scale(.75); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+.cytron-agent-ring { animation: cytron-ring 3s ease-out infinite; }
+@keyframes cytron-node-ping { 0%,8%,100% { box-shadow: 0 10px 24px -12px rgba(17,24,39,.3); border-color: #E5E7EB; } 3% { box-shadow: 0 0 0 4px rgba(99,102,241,.18), 0 10px 24px -12px rgba(17,24,39,.3); border-color: #A5B4FC; } }
+.cytron-node { animation: cytron-node-ping 3.3s ease-out infinite; }
+@keyframes cytron-approve { 0%,55% { opacity: 0; transform: translateY(6px) scale(.95); } 62%,90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+.cytron-approve { animation: cytron-approve 6s ease-in-out infinite; }
+@keyframes cytron-log { 0%,13% { transform: translateY(0); } 16.6%,29.6% { transform: translateY(-1.5rem); } 33.3%,46.3% { transform: translateY(-3rem); } 50%,63% { transform: translateY(-4.5rem); } 66.6%,79.6% { transform: translateY(-6rem); } 83.3%,96.3% { transform: translateY(-7.5rem); } 100% { transform: translateY(-9rem); } }
+.cytron-log { animation: cytron-log 15s cubic-bezier(.6,0,.3,1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cytron-orbit, .cytron-orbit-rev, .cytron-core-glow, .cytron-node, .cytron-log { animation: none !important; }
+  .cytron-pulse-in, .cytron-pulse-out, .cytron-agent-ring { display: none; }
+  .cytron-approve { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
