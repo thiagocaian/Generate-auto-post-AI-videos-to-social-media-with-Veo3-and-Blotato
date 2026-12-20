@@ -6,26 +6,16 @@ import { supabase } from '@/lib/supabase'
 type NavItem = { label: string; href: string; key: string; iconPath: string; badge?: string }
 
 const navItems: NavItem[] = [
-  { label: 'Dashboard',      href: '/dashboard',       key: 'dashboard',    iconPath: 'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z' },
-  { label: 'Warehouse',      href: '/warehouse',       key: 'warehouse',    iconPath: 'M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z' },
-  { label: 'Pick & Pack',    href: '/warehouse/pick',  key: 'pick',         iconPath: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4', badge: 'NEW' },
-  { label: 'Quoting',        href: '/quotes',          key: 'quotes',       iconPath: 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8' },
-  { label: 'Materials',      href: '/materials',       key: 'materials',    iconPath: 'M4 6h16M4 10h16M4 14h16M4 18h16' },
-  { label: 'Jobs',            href: '/jobs',            key: 'jobs',         iconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' },
-  { label: 'Invoices',       href: '/invoices',        key: 'invoices',     iconPath: 'M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
-  { label: 'Calendar',       href: '/calendar',        key: 'calendar',     iconPath: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
-  { label: 'Subcontractors', href: '/field-commander', key: 'field',        iconPath: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75' },
-  { label: 'Compliance',     href: '/compliance',      key: 'compliance',   iconPath: 'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11' },
-  { label: 'Marketing AI',   href: '/marketing',       key: 'marketing',    iconPath: 'M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664zM21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
-  { label: 'Platforms',     href: '/platforms',       key: 'platforms',    iconPath: 'M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71' },
-  { label: 'Billing',      href: '/billing',         key: 'billing',      iconPath: 'M21 4H3a2 2 0 00-2 2v12a2 2 0 002 2h18a2 2 0 002-2V6a2 2 0 00-2-2zM1 10h22' },
-  { label: 'Reports',     href: '/reports',         key: 'reports',      iconPath: 'M18 20V10M12 20V4M6 20v-6' },
+  { label: 'This week', href: '/dashboard', key: 'dashboard', iconPath: 'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z' },
+  { label: 'Send content', href: '/dashboard/send', key: 'send', iconPath: 'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12' },
+  { label: 'Posts', href: '/dashboard/posts', key: 'posts', iconPath: 'M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664zM21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+  { label: 'Accounts', href: '/dashboard/accounts', key: 'accounts', iconPath: 'M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71' },
+  { label: 'Summary', href: '/dashboard/summary', key: 'summary', iconPath: 'M18 20V10M12 20V4M6 20v-6' },
 ]
 
 export default function Sidebar({ active }: { active: string }) {
   const [userEmail, setUserEmail] = useState<string | null>(null)
   const [companyName, setCompanyName] = useState('Loading...')
-  const [lowStockCount, setLowStockCount] = useState(0)
   const [plan, setPlan] = useState('starter')
   const [planStatus, setPlanStatus] = useState('trial')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -47,12 +37,6 @@ export default function Sidebar({ active }: { active: string }) {
           if (co.plan_status) setPlanStatus(co.plan_status)
         }
       }
-      const { data: items } = await supabase
-        .from('warehouse_items')
-        .select('current_stock, minimum_stock')
-      if (items) {
-        setLowStockCount(items.filter(i => i.current_stock <= i.minimum_stock).length)
-      }
     }
     loadUserData()
   }, [])
@@ -68,11 +52,7 @@ export default function Sidebar({ active }: { active: string }) {
     window.location.href = '/login'
   }
 
-  const navWithBadge = navItems.map(item =>
-    item.key === 'warehouse' && lowStockCount > 0
-      ? { ...item, badge: String(lowStockCount) }
-      : item
-  )
+  const navWithBadge = navItems
 
   return (
     <>
@@ -122,7 +102,7 @@ export default function Sidebar({ active }: { active: string }) {
         </div>
 
         <div className="px-4 pt-4 pb-1">
-          <div className="text-xs font-medium uppercase tracking-wider mb-2" style={{ color: '#BCBCBC' }}>Modules</div>
+          <div className="text-xs font-medium uppercase tracking-wider mb-2" style={{ color: '#BCBCBC' }}>Portal</div>
         </div>
         <nav className="flex-1 px-3 space-y-0.5">
           {navWithBadge.map((item) => {
@@ -226,7 +206,7 @@ export default function Sidebar({ active }: { active: string }) {
           </div>
 
           <div className="px-5 pt-5 pb-1.5">
-            <div className="text-xs font-medium uppercase tracking-wider" style={{ color: '#BCBCBC' }}>Modules</div>
+            <div className="text-xs font-medium uppercase tracking-wider" style={{ color: '#BCBCBC' }}>Portal</div>
           </div>
           <nav className="px-3 space-y-0.5">
             {navWithBadge.map((item) => {
@@ -263,8 +243,7 @@ export default function Sidebar({ active }: { active: string }) {
           </div>
           <div className="px-3 space-y-0.5">
             {[
-              { label: 'All Systems', dot: '#22C55E' },
-              { label: 'AI Agents', dot: '#22C55E' },
+              { label: 'Weekly service', dot: '#22C55E' },
             ].map((s, i) => (
               <div key={i} className="flex items-center gap-2.5 px-3 py-2 text-sm" style={{ color: '#666' }}>
                 <span className="w-2 h-2 rounded-full" style={{ background: s.dot }} />
