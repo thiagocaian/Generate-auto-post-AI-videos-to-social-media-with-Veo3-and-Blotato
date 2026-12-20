@@ -7,6 +7,8 @@ const nextConfig = {
     { source: '/:path*', has: [{ type: 'host', value: 'cytronai.com' }], destination: 'https://cytron.com.au/:path*', permanent: true },
     { source: '/:path*', has: [{ type: 'host', value: 'www.cytronai.com' }], destination: 'https://cytron.com.au/:path*', permanent: true },
     { source: '/landing', destination: '/', permanent: true },
+    // Dec 2026: the old AI agents page told the order/weight-check story; the agent story now lives on How it works.
+    { source: '/ai-agents', destination: '/how-it-works', permanent: true },
     { source: '/solutions/:path*', destination: '/', permanent: true },
     // Short links into the multi-page site (temporary while the structure settles)
     { source: '/audit', destination: '/contact', permanent: false },

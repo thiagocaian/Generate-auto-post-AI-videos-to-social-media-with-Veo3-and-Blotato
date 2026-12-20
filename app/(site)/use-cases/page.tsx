@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import UseCasesPage from "@/components/marketing/use-cases-page";
 
 export const metadata: Metadata = {
-  title: "Use cases — specialists in repetitive office tasks | CYTRON",
-  description: "Cytron specialises in automating repetitive office tasks: stock, orders, dispatch and B2B sales for Australian trade, wholesale, e-commerce and warehouse operations.",
+  title: "Examples | E-commerce and trade automation | CYTRON",
+  description: "Examples of the repetitive work a Cytron agent handles: order checks, stock alerts and customer updates for online stores; missed calls, quotes and invoices for trade businesses.",
   alternates: { canonical: "/use-cases" },
 };
 

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Home from "@/components/marketing/home";
+import Home from "@/components/marketing/home-clean";
 import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
 
 const SITE = "https://cytron.com.au";
-const TITLE = "CYTRON | Office and admin automation on the Gold Coast";
+const TITLE = "CYTRON | Automation services on the Gold Coast";
 const DESCRIPTION =
-  "Cytron automation takes repetitive office and admin tasks off Gold Coast small businesses: trade, wholesale, e-commerce, warehouse and NDIS. Free Automation Assessment.";
+  "Cytron makes repetitive work easier and safer: automations that check their own work, log every step and ask a person before anything important goes out. For e-commerce and trade businesses on the Gold Coast. Free Automation Assessment.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -33,7 +33,7 @@ const jsonLd = {
       url: SITE,
       logo: `${SITE}/apple-touch-icon.png`,
       image: `${SITE}/apple-touch-icon.png`,
-      description: "Cytron automation takes repetitive office and admin tasks off small businesses: trade, wholesale, e-commerce, warehouse and NDIS providers.",
+      description: "Cytron designs, builds and runs automations for Gold Coast businesses, with a focus on e-commerce, fulfilment and trade.",
       areaServed: AREA_SERVED,
       address: { "@type": "PostalAddress", addressLocality: "Gold Coast", addressRegion: "QLD", addressCountry: "AU" },
     },

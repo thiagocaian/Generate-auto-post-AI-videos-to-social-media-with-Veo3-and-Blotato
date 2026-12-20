@@ -80,15 +80,15 @@ export default function ServicesPage() {
     <div>
       <PageIntro
         eyebrow="Services"
-        title={<>Six things that <Accent>run on their own</Accent>.</>}
-        lead="Cytron specialises in automating repetitive office tasks, from the first enquiry to the paid invoice, and hands anything unusual to a person."
+        title={<>What your agent can <Accent>take off your plate</Accent>.</>}
+        lead="One Cytron agent, hosted on our servers, handles the tasks your team repeats every day, from the first enquiry to the paid invoice. Anything unusual goes to a person first."
         actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/pricing">See pricing</SecondaryLink></>}
       />
 
-      <nav aria-label="Services on this page" className="cytron-on-dark border-b border-white/10">
+      <nav aria-label="Services on this page" className="cytron-on-dark border-b border-[#E5E7EB]">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 text-[13px]">
           {SERVICES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full border border-[#e7e6f0] px-3 py-1.5 font-medium text-[#2e3248] transition-colors hover:border-slate-300 hover:text-[#0f1222]">
+            <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full border border-[#E5E7EB] px-3 py-1.5 font-medium text-[#374151] transition-colors hover:border-slate-300 hover:text-[#111827]">
               {s.short}
             </a>
           ))}
@@ -107,14 +107,14 @@ export default function ServicesPage() {
               <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
                 <div className={i % 2 ? "lg:order-2" : ""}>
                   <p className="text-sm font-semibold text-[#3f37a2]">{s.k}</p>
-                  <h2 className="mt-2 text-[24px] font-semibold leading-snug tracking-tight text-[#0f1222] sm:text-[30px]">{s.t}</h2>
-                  <p className="mt-3 text-[16px] leading-relaxed text-[#4b5067]">{s.d}</p>
-                  <ul className="mt-6 space-y-2.5 text-[15px] text-[#2e3248]">
+                  <h2 className="mt-2 text-[24px] font-semibold leading-snug tracking-tight text-[#111827] sm:text-[30px]">{s.t}</h2>
+                  <p className="mt-3 text-[16px] leading-relaxed text-[#4B5563]">{s.d}</p>
+                  <ul className="mt-6 space-y-2.5 text-[15px] text-[#374151]">
                     {s.points.map((p) => <li key={p} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{p}</li>)}
                   </ul>
                 </div>
-                <div className={`rounded-xl border border-white/70 bg-white/45 p-5 sm:p-7 ${i % 2 ? "lg:order-1" : ""}`}>
-                  <div className="mx-auto max-w-sm rounded-xl border border-[#e7e6f0] bg-white p-5 shadow-sm">{s.ui}</div>
+                <div className={`rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-5 sm:p-7 ${i % 2 ? "lg:order-1" : ""}`}>
+                  <div className="mx-auto max-w-sm rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">{s.ui}</div>
                 </div>
               </div>
             </LiquidGlass>
@@ -125,20 +125,20 @@ export default function ServicesPage() {
       <section id="agents" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="max-w-3xl">
-            <Eyebrow dark soft>Cytron automation</Eyebrow>
-            <Heading dark>Smart automation on our servers, <Accent>for your business</Accent>.</Heading>
-            <p className="mt-5 text-lg leading-relaxed text-[#C9CAFF]">This isn&apos;t a chatbot. Cytron runs background automation on our own servers, around the clock, keeping every workflow safe and reliable.</p>
+            <Eyebrow>Behind every service</Eyebrow>
+            <Heading>One agent, <Accent>looking after all of it</Accent>.</Heading>
+            <p className="mt-5 text-lg leading-relaxed text-[#4B5563]">This isn&apos;t a chatbot. The same agent runs every service above in the background, on our own servers, and keeps watch so nothing slips.</p>
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {AGENT_ROLES.map(({ icon: Icon, t, d }, i) => (
               <Reveal key={t} delay={i * 0.07} className="h-full">
               <LiquidGlass reduced={reduced} lite fill panelClassName="p-6" sheenDelay={`${i * 0.9 + 0.8}s`}>
                 <div className="mb-4 flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#e7e6f0] text-[#2e3248]"><Icon size={18} /></div>
-                  <span className="text-xs font-semibold text-[#4b5067]">0{i + 1}</span>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E7EB] text-[#374151]"><Icon size={18} /></div>
+                  <span className="text-xs font-semibold text-[#4B5563]">0{i + 1}</span>
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-[#0f1222]">{t}</h3>
-                <p className="text-[15px] leading-relaxed text-[#4b5067]">{d}</p>
+                <h3 className="mb-2 text-lg font-semibold text-[#111827]">{t}</h3>
+                <p className="text-[15px] leading-relaxed text-[#4B5563]">{d}</p>
               </LiquidGlass>
               </Reveal>
             ))}
@@ -146,7 +146,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CtaBand title="Not sure where to start?" text="The Free Automation Assessment finds the one or two automations that save the most hours first." secondary={{ href: "/use-cases", label: "See use cases" }} />
+      <CtaBand title="Not sure where to start?" text="The Free Automation Assessment finds the one or two tasks your agent should take over first." secondary={{ href: "/use-cases", label: "See use cases" }} />
     </div>
   );
 }

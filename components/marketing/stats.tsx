@@ -56,19 +56,19 @@ export default function StatsSection() {
         Busy operations, <Accent>big expectations</Accent>.
       </h2>
       <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#C9CAFF]">
-        Customers expect fast replies and easy payments. Trade, wholesale and fulfilment teams still handle a lot of that by hand. That gap is where automation pays for itself.
+        Customers expect fast replies and easy payments. Online stores and trade businesses still handle a lot of that by hand. That gap is where an agent pays for itself.
       </p>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {STATS.map((s, i) => (
           <Reveal key={s.link} delay={i * 0.08} className="h-full">
             <LiquidGlass reduced={reduced} lite fill panelClassName="p-6" sheenDelay={`${i * 0.9 + 0.7}s`}>
               <div className="flex h-full flex-col">
-                <p className="text-4xl font-semibold tracking-tight text-[#0f1222]">
+                <p className="text-4xl font-semibold tracking-tight text-[#111827]">
                   <CountUp target={s.target} prefix={s.prefix} suffix={s.suffix} start={inView} reduced={reduced} />
                 </p>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[#2e3248]">{s.v}</p>
-                <p className="mt-5 text-xs font-semibold text-[#1a1d33]">→ {s.link}</p>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-1 text-xs font-medium text-[#4b5067] underline-offset-2 hover:text-[#0f1222] hover:underline">
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[#374151]">{s.v}</p>
+                <p className="mt-5 text-xs font-semibold text-[#111827]">→ {s.link}</p>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-1 text-xs font-medium text-[#4B5563] underline-offset-2 hover:text-[#111827] hover:underline">
                   Source: {s.src}
                 </a>
               </div>

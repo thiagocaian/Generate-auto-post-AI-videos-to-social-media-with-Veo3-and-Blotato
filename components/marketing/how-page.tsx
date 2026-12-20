@@ -10,11 +10,12 @@ import StepSequence from "@/components/marketing/step-sequence";
 import { LiquidGlass } from "@/components/marketing/glass";
 import ServiceCardGrid from "@/components/marketing/service-card";
 import { scrollToId } from "@/lib/scroll-to-id";
+import AgentLoop from "@/components/marketing/agent-loop";
 
 const RUNS_ON_OUR_SERVERS = [
-  { t: "Separate for each company", d: "Each client runs in an isolated environment on our own servers, apart from every other company." },
-  { t: "Runs in the background", d: "Once live, Cytron automation keeps running without your team starting it each day." },
-  { t: "Monitored by Cytron", d: "We watch the flows, report in plain English and adjust the rules as needed. Anything unusual is held for a person." },
+  { t: "Hosted on our servers", d: "Your agent runs on Cytron's own servers, in an environment kept separate from every other client." },
+  { t: "Working inside your accounts", d: "It connects to the tools you already use, with only the access it needs. Your data and accounts stay yours." },
+  { t: "Watched by Cytron", d: "We monitor it every day, report in plain English and adjust the rules with you. Manual is always one switch away." },
 ];
 
 const PRINCIPLES = [
@@ -39,6 +40,7 @@ const SECURITY_EXTRAS = [
   { t: "Least-privilege access", d: "Automations only get the access they need to do the job." },
 ];
 const FAQ = [
+  { q: "Is this a chatbot?", a: "No. The agent works in the background across your tools: it reads, checks, prepares and logs the routine work. Your customers only see the messages you approved." },
   { q: "Which one should I start with?", a: "It starts with the Free Automation Assessment. We map the tasks that take the most time and you get the top three worth automating first." },
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
   { q: "What does pricing look like?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990 (AUD). See the pricing page for the full breakdown." },
@@ -67,29 +69,40 @@ export default function HowPage() {
     <div>
       <PageIntro
         eyebrow="How it works"
-        title={<>We map the work, build the workflow, and run it <Accent>on our servers</Accent>.</>}
-        lead={<>Cytron automation takes repetitive office tasks off your team. We map the work, build the workflow and run it in the background on our own servers, separate for each company.</>}
-        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What we automate</SecondaryLink></>}
+        title={<>One agent runs the repetitive work, <Accent>safely</Accent>.</>}
+        lead={<>Cytron gives your business an AI agent, hosted on our own servers, that works across your tools. It checks its own work, logs every step and asks a person before anything important goes out.</>}
+        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What it can do</SecondaryLink></>}
       />
+
+      <section className="cytron-on-dark pt-16 sm:pt-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal className="max-w-3xl">
+            <Eyebrow>The agent</Eyebrow>
+            <Heading>Four moves, <Accent>every single task</Accent>.</Heading>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#4B5563]">Whether it is an online order or a missed call, the agent follows the same loop. That is what makes it easier for your team and safer for your customers.</p>
+          </Reveal>
+          <Reveal className="mt-10"><AgentLoop /></Reveal>
+        </div>
+      </section>
 
       <section className="cytron-on-dark pt-20 sm:pt-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <Eyebrow>On our servers</Eyebrow>
-            <Heading>Separate for each company, <Accent>on our own servers</Accent>.</Heading>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#4b5067]">
-              We manage and monitor each company&apos;s flows for you.
+            <Eyebrow>Where it runs</Eyebrow>
+            <Heading>On our servers, <Accent>inside your accounts</Accent>.</Heading>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#4B5563]">
+              You don&apos;t install or maintain anything. We host the agent, connect it to your tools and look after it for you.
             </p>
           </Reveal>
-          <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-px before:bg-[#e7e6f0]">
+          <ol className="relative space-y-3 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:w-px before:bg-[#E5E7EB]">
             {RUNS_ON_OUR_SERVERS.map((c, i) => (
               <Reveal as="li" key={c.t} delay={i * 0.08} className="relative flex gap-4">
-                <span className="relative z-10 mt-5 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border border-[#e7e6f0] bg-white">
+                <span className="relative z-10 mt-5 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border border-[#E5E7EB] bg-white">
                   <span className="h-2 w-2 rounded-full bg-[#3f37a2]" />
                 </span>
                 <LiquidGlass reduced={reduced} lite className="flex-1" panelClassName="p-5" sheenDelay={`${i * 0.8 + 0.6}s`}>
-                  <div className="font-semibold text-[#0f1222]">{c.t}</div>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-[#4b5067]">{c.d}</p>
+                  <div className="font-semibold text-[#111827]">{c.t}</div>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-[#4B5563]">{c.d}</p>
                 </LiquidGlass>
               </Reveal>
             ))}
@@ -102,7 +115,7 @@ export default function HowPage() {
           read-only-first and human approval already live in the server and
           principles sections above and below. */}
       <section id="safe-by-design" className="cytron-on-dark scroll-mt-28 pb-20 sm:pb-24">
-        <div className="mx-auto max-w-6xl border-t border-[#e7e6f0] px-5 pt-16 sm:pt-20">
+        <div className="mx-auto max-w-6xl border-t border-[#E5E7EB] px-5 pt-16 sm:pt-20">
           <Reveal>
             <Eyebrow>Safe by design</Eyebrow>
             <Heading>Safe by design, <Accent>live in weeks</Accent>.</Heading>
@@ -110,14 +123,14 @@ export default function HowPage() {
           <StepSequence steps={STEPS} label="How we work with you, in four steps" />
           <Reveal className="mt-14">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#3f37a2]">Secure by design</p>
-            <h3 className="mt-3 max-w-2xl text-[22px] font-semibold tracking-tight text-[#0f1222] sm:text-[26px]">
+            <h3 className="mt-3 max-w-2xl text-[22px] font-semibold tracking-tight text-[#111827] sm:text-[26px]">
               Secure by design, built by a team with a cyber security practice.
             </h3>
             <ul className="mt-8 grid gap-5 sm:grid-cols-2">
               {SECURITY_EXTRAS.map((item) => (
-                <li key={item.t} className="rounded-xl border border-[#e7e6f0] bg-[#F6F4FA] p-6">
-                  <h4 className="text-[16px] font-semibold text-[#0f1222]">{item.t}</h4>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#4b5067]">{item.d}</p>
+                <li key={item.t} className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-6">
+                  <h4 className="text-[16px] font-semibold text-[#111827]">{item.t}</h4>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#4B5563]">{item.d}</p>
                 </li>
               ))}
             </ul>
@@ -125,16 +138,33 @@ export default function HowPage() {
         </div>
       </section>
 
+      <section className="cytron-on-dark py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <Eyebrow>Our principles</Eyebrow>
+            <Heading>Automation you can trust with real customers.</Heading>
+          </Reveal>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {PRINCIPLES.map(({ icon: Icon, t, d }, i) => (
+              <Reveal key={t} delay={(i % 3) * 0.07} className="flex gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#374151]"><Icon size={18} /></div>
+                <div><h3 className="mb-1.5 text-lg font-semibold text-[#111827]">{t}</h3><p className="text-[15px] leading-relaxed text-[#4B5563]">{d}</p></div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="services" className="cytron-on-dark scroll-mt-28 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
           <Eyebrow>Who it&apos;s for</Eyebrow>
-          <Heading>The same kind of office work, <Accent>across different businesses</Accent>.</Heading>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4b5067]">
-            Pick the one closest to your business.
+          <Heading>Two industries <Accent>we know inside out</Accent>.</Heading>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4B5563]">
+            See what the agent does day to day in each one.
           </p>
           </Reveal>
-          <Reveal className="mt-12"><ServiceCardGrid /></Reveal>
+          <Reveal className="mt-12"><ServiceCardGrid showPhotos={false} slugs={["ecommerce", "trade"]} /></Reveal>
 
         </div>
       </section>
@@ -143,36 +173,19 @@ export default function HowPage() {
         <Reveal className="mx-auto max-w-3xl px-5">
           <Eyebrow>Questions</Eyebrow>
           <Heading>Before you start.</Heading>
-          <div className="mt-8 divide-y divide-[#e7e6f0] border-y border-[#e7e6f0]">
+          <div className="mt-8 divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#0f1222]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#111827]">
                   {f.q}
                   <ChevronRight size={16} aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#4b5067]">{f.a}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#4B5563]">{f.a}</p>
               </details>
             ))}
           </div>
           <p className="mt-6 text-sm"><a href="/pricing" className="font-semibold text-[#3f37a2] hover:text-[#352e8c]">See pricing</a></p>
         </Reveal>
-      </section>
-
-      <section className="cytron-on-dark py-20 pb-28 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <Reveal>
-            <Eyebrow dark soft>Our principles</Eyebrow>
-            <Heading dark>Automation you can trust with real customers.</Heading>
-          </Reveal>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {PRINCIPLES.map(({ icon: Icon, t, d }, i) => (
-              <Reveal key={t} delay={(i % 3) * 0.07} className="flex gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white text-[#2e3248]"><Icon size={18} /></div>
-                <div><h3 className="mb-1.5 text-lg font-semibold text-white">{t}</h3><p className="text-[15px] leading-relaxed text-[#C9CAFF]">{d}</p></div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </section>
 
       <CtaBand secondary={{ href: "/pricing", label: "See pricing" }} />

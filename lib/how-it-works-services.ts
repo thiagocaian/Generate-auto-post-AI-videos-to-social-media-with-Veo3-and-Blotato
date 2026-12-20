@@ -29,6 +29,8 @@ export type ServiceDetail = {
   tasks: { t: string; d: string }[];
   /** 3. What improves (qualitative only). */
   improves: string[];
+  /** Optional agent card (replaces the photo): tools the agent works in, and what it gets done. */
+  agent?: { tools: string[]; done: string[] };
 };
 
 export const serviceHref = (slug: ServiceSlug) => `/how-it-works/${slug}`;
@@ -41,10 +43,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     line: "Calls, messages and invoices pile up.",
     alt: "A small business owner in glasses reading a report beside an open laptop at a table",
     metaTitle: "Office / admin automation | How it works | CYTRON",
-    metaDescription: "How Cytron automation handles repetitive office and admin work: missed calls and messages, bookings, reminders, invoices and lead capture.",
+    metaDescription: "How The Cytron agent handles repetitive office and admin work: missed calls and messages, bookings, reminders, invoices and lead capture.",
     headline: "Office and admin work that",
     headlineAccent: "runs in the background",
-    lead: "Cytron automation takes the repetitive admin off your team and runs it on our own servers. Anything unusual is held for a person.",
+    lead: "The Cytron agent takes the repetitive admin off your team and runs it on our own servers. Anything unusual is held for a person.",
     flow: { trigger: "A call, message, booking or finished job", rules: "Rules you approved, in your tone", action: "Reply, book, remind, invoice, save the lead" },
     tasks: [
       { t: "Missed calls and messages", d: "Every enquiry gets a reply with a link to book." },
@@ -60,11 +62,11 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     line: "You miss calls while you're on a job.",
     alt: "An electrician in a hard hat checking a tablet next to an open switchboard",
     metaTitle: "Trade business automation | How it works | CYTRON",
-    metaDescription: "How Cytron automation handles the repetitive office work behind a trade business: missed calls, bookings, quote follow-up and invoices.",
+    metaDescription: "An AI agent, hosted by Cytron, that answers missed calls, books jobs, follows up quotes and sends invoices for trade businesses. Anything unusual waits for you.",
     headline: "The office work behind a trade business,",
-    headlineAccent: "handled in the background",
-    lead: "When the team is on the tools, the phone still rings and the paperwork still builds up. Cytron automation handles it on our own servers and holds anything unusual for a person.",
-    flow: { trigger: "A missed call, a sent quote or a finished job", rules: "Rules you approved, in your tone", action: "Text back, follow up the quote, send the invoice" },
+    headlineAccent: "made easier and safer",
+    lead: "When the team is on the tools, the phone still rings and the paperwork still builds up. Your Cytron agent, hosted on our servers, handles it across your phone, calendar and accounts, and holds anything unusual for you.",
+    flow: { trigger: "A missed call, a sent quote or a finished job", rules: "The agent checks it against the rules you approved", action: "Text back, book the job, follow up the quote, send the invoice" },
     tasks: [
       { t: "Missed calls", d: "A text goes back straight away with a link to book." },
       { t: "Bookings", d: "Job details are captured up front." },
@@ -72,6 +74,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { t: "Invoices and payments", d: "Sent when the job is done, with a link to pay." },
     ],
     improves: ["Fewer missed jobs", "Less evening paperwork", "Quotes that get followed up", "More time on the tools"],
+    agent: { tools: ["Phone", "SMS", "Google Calendar", "Xero", "HubSpot"], done: ["Missed call texted back", "Job booked in your calendar", "Quote followed up", "Invoice sent, reminders until paid"] },
   },
   {
     slug: "wholesale",
@@ -79,10 +82,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     line: "The same order details get typed twice.",
     alt: "A warehouse worker taking notes on a clipboard between storage racks",
     metaTitle: "Wholesale automation | How it works | CYTRON",
-    metaDescription: "How Cytron automation handles repeat wholesale admin: order intake, stock checks, invoices and follow-up, with a person in the loop.",
+    metaDescription: "How The Cytron agent handles repeat wholesale admin: order intake, stock checks, invoices and follow-up, with a person in the loop.",
     headline: "Repeat wholesale admin,",
     headlineAccent: "off your team's desk",
-    lead: "Orders, stock and invoices follow the same pattern every day. Cytron automation handles that pattern on our own servers and holds unclear orders for a person.",
+    lead: "Orders, stock and invoices follow the same pattern every day. The Cytron agent handles that pattern on our own servers and holds unclear orders for a person.",
     flow: { trigger: "An order arrives or stock changes", rules: "Rules you approved, checked against your reorder point", action: "Pass clean orders on, flag low stock, raise the invoice" },
     tasks: [
       { t: "Order intake", d: "Each order is read as it arrives. Unclear lines are held." },
@@ -98,18 +101,19 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     line: "Order problems turn up at the packing bench.",
     alt: "A man holding a parcel and typing on a laptop to check a customer order",
     metaTitle: "E-commerce automation | How it works | CYTRON",
-    metaDescription: "How Cytron automation handles e-commerce admin: order intake, stock checks, dispatch paperwork and customer status updates.",
-    headline: "Online order admin that",
-    headlineAccent: "keeps up without you",
-    lead: "Online orders bring the same admin every day. Cytron automation handles it on our own servers and holds unusual orders for a person.",
-    flow: { trigger: "A new online order or a dispatch", rules: "Rules you approved, in your tone", action: "Check the order, prepare paperwork, update the customer" },
+    metaDescription: "An AI agent, hosted by Cytron, that checks online orders, watches stock, updates customers and sends your daily report. Anything unusual waits for a person.",
+    headline: "Your online store's repetitive work,",
+    headlineAccent: "made easier and safer",
+    lead: "Every order brings the same checks, updates and reports. Your Cytron agent, hosted on our servers, does them inside your store and accounts, checks its own work and holds anything unusual for a person.",
+    flow: { trigger: "A new order, a stock change or a dispatch", rules: "The agent checks it against the rules you approved", action: "Pass the order on, alert you, update the customer, report" },
     tasks: [
-      { t: "Order intake", d: "Each order is checked before picking. Unclear ones are held." },
-      { t: "Stock and inventory", d: "An alert goes out before a product sells out." },
-      { t: "Dispatch paperwork", d: "Labels and paperwork are ready before the shift." },
-      { t: "Customer status updates", d: "Sent without a chase." },
+      { t: "Order and address checks", d: "Each order is checked before picking. Unclear ones are held, with the reason." },
+      { t: "Stock alerts", d: "You hear about it before a product sells out." },
+      { t: "Customer updates", d: "Status updates go out automatically, in your tone." },
+      { t: "Daily sales and order reports", d: "A plain-English summary lands in your inbox." },
     ],
-    improves: ["Fewer packing-bench surprises", "Fewer where-is-my-order messages", "Less manual paperwork", "Staff time back for real work"],
+    improves: ["Fewer packing-bench surprises", "Fewer where-is-my-order messages", "Less typing orders twice", "Staff time back for real work"],
+    agent: { tools: ["Shopify", "WooCommerce", "Starshipit", "Xero", "Gmail"], done: ["Order checked before picking", "Customer updated", "Low stock flagged", "Daily report sent"] },
   },
   {
     slug: "warehouse",
@@ -117,10 +121,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     line: "Paperwork is still being done after the shift starts.",
     alt: "A warehouse worker scanning a box with a handheld scanner",
     metaTitle: "Warehouse and fulfilment automation | How it works | CYTRON",
-    metaDescription: "How Cytron automation handles warehouse and fulfilment admin: stock checks, order intake, dispatch paperwork and status updates.",
+    metaDescription: "How The Cytron agent handles warehouse and fulfilment admin: stock checks, order intake, dispatch paperwork and status updates.",
     headline: "Warehouse and fulfilment admin,",
     headlineAccent: "ready before the shift",
-    lead: "The office sees what's low before the floor runs out, and the paperwork is ready before the shift. Cytron automation handles it on our own servers.",
+    lead: "The office sees what's low before the floor runs out, and the paperwork is ready before the shift. The Cytron agent handles it on our own servers.",
     flow: { trigger: "An order arrives or a dispatch run is planned", rules: "Rules you approved, checked against your reorder point", action: "Pass clean orders to pick, prepare labels, send updates" },
     tasks: [
       { t: "Stock and inventory", d: "One list for the office and the floor, with a buyer alert." },
@@ -136,10 +140,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     line: "Admin eats into time with participants.",
     alt: "Two men working together on a laptop, one seated in a wheelchair",
     metaTitle: "Admin automation for NDIS providers | How it works | CYTRON",
-    metaDescription: "How Cytron automation can take care of repetitive admin for NDIS providers: bookings, rostering reminders and invoices, with a person in the loop.",
+    metaDescription: "How the Cytron agent can take care of repetitive admin for NDIS providers: bookings, rostering reminders and invoices, with a person in the loop.",
     headline: "Repetitive admin for NDIS providers,",
     headlineAccent: "taken care of in the background",
-    lead: "Cytron automation can handle the repetitive admin around your supports, such as bookings, rostering reminders and invoices. It looks after admin, not care, and anything unusual is held for a person.",
+    lead: "The Cytron agent can handle the repetitive admin around your supports, such as bookings, rostering reminders and invoices. It looks after admin, not care, and anything unusual is held for a person.",
     flow: { trigger: "An enquiry, a booking change or a finished service", rules: "Rules you approved, in your tone", action: "Reply, book, send reminders, raise the invoice" },
     tasks: [
       { t: "Enquiries and messages", d: "Each one gets a reply with a link to book." },

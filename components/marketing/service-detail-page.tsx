@@ -6,6 +6,7 @@ import { Accent, Eyebrow, Heading } from "@/components/site";
 import { Reveal } from "@/components/marketing/reveal";
 import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
 import ServicePhoto from "@/components/marketing/service-photo";
+import AgentLoop, { AgentFlowCard } from "@/components/marketing/agent-loop";
 import type { ServiceDetail } from "@/lib/how-it-works-services";
 
 // Same four steps and week labels as the main /how-it-works process.
@@ -18,22 +19,22 @@ const WAYS_OF_WORKING = [
 
 function Crumb({ title }: { title: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-[#C9CAFF]">
-      <a href="/how-it-works" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-[#4B5563]">
+      <a href="/how-it-works" className="inline-flex items-center gap-1.5 transition-colors hover:text-[#111827]">
         <ArrowLeft size={14} aria-hidden="true" />
         How it works
       </a>
       <ChevronRight size={13} aria-hidden="true" className="opacity-60" />
-      <span aria-current="page" className="text-white">{title}</span>
+      <span aria-current="page" className="text-[#111827]">{title}</span>
     </nav>
   );
 }
 
 function FlowBox({ n, label, text }: { n: string; label: string; text: string }) {
   return (
-    <div className="rounded-xl border border-[#e7e6f0] bg-white p-4">
-      <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5b6078]">{n} · {label}</p>
-      <p className="mt-2 text-[15px] font-medium leading-snug text-[#0f1222]">{text}</p>
+    <div className="rounded-xl border border-[#E5E7EB] bg-white p-4">
+      <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">{n} · {label}</p>
+      <p className="mt-2 text-[15px] font-medium leading-snug text-[#111827]">{text}</p>
     </div>
   );
 }
@@ -55,11 +56,15 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
         eyebrow={`How it works · ${s.title}`}
         title={<>{s.headline} <Accent>{s.headlineAccent}</Accent>.</>}
         lead={s.lead}
-        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/how-it-works#services">All services</SecondaryLink></>}
+        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/use-cases">See examples</SecondaryLink></>}
         aside={
-          <div className="overflow-hidden rounded-[22px] border border-white/20">
-            <ServicePhoto slug={s.slug} alt={s.alt} priority sizes="(min-width: 1024px) 480px, 100vw" />
-          </div>
+          s.agent ? (
+            <AgentFlowCard inputs={s.agent.tools} outputs={s.agent.done} />
+          ) : (
+            <div className="overflow-hidden rounded-[22px] border border-[#E5E7EB]">
+              <ServicePhoto slug={s.slug} alt={s.alt} priority sizes="(min-width: 1024px) 480px, 100vw" />
+            </div>
+          )
         }
       />
 
@@ -68,12 +73,12 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
           <Eyebrow>1 · How it works</Eyebrow>
-          <Heading>It runs in the background, <Accent>on our servers</Accent>.</Heading>
+          <Heading>One agent, on our servers, <Accent>inside your tools</Accent>.</Heading>
           </Reveal>
-          <Reveal className="mt-8 rounded-2xl border border-[#d9d4f0] bg-[#f6f5ff] p-4 sm:p-5">
-            <p className="mb-4 flex items-center gap-2 text-[13px] font-semibold text-[#0f1222]">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#e7e6f0] bg-white text-[#2e3248]"><Server size={14} aria-hidden="true" /></span>
-              Your workspace, on Cytron&apos;s own servers
+          <Reveal className="mt-8 rounded-2xl border border-[#E0E7FF] bg-[#F5F7FF] p-4 sm:p-5">
+            <p className="mb-4 flex items-center gap-2 text-[13px] font-semibold text-[#111827]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#374151]"><Server size={14} aria-hidden="true" /></span>
+              Your agent, hosted on Cytron&apos;s own servers
             </p>
             <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
               <FlowBox n="1" label="Trigger" text={s.flow.trigger} />
@@ -86,19 +91,20 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
               <span className="font-semibold">A person in the loop.</span> Anything unclear or outside the rules is held for a person.
             </p>
           </Reveal>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#4b5067]">
-            Each company&apos;s workflows run separately from every other client&apos;s, and we monitor them for you.
+          <p className="mt-4 text-[15px] leading-relaxed text-[#4B5563]">
+            Each client&apos;s agent runs separately from every other client&apos;s, with full logs, and we monitor it for you.
           </p>
+          <Reveal className="mt-10"><AgentLoop /></Reveal>
 
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="How we work with you">
             {WAYS_OF_WORKING.map((w, i) => (
-              <Reveal as="li" key={w.t} delay={i * 0.07} className="rounded-xl border border-[#e7e6f0] bg-white p-4">
+              <Reveal as="li" key={w.t} delay={i * 0.07} className="rounded-xl border border-[#E5E7EB] bg-white p-4">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#3f37a2] text-[11px] font-semibold text-white">{i + 1}</span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4b5067]">{w.k}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4B5563]">{w.k}</span>
                 </div>
-                <h3 className="mt-2.5 text-[16px] font-semibold text-[#0f1222]">{w.t}</h3>
-                <p className="mt-1 text-[14px] leading-relaxed text-[#4b5067]">{w.d}</p>
+                <h3 className="mt-2.5 text-[16px] font-semibold text-[#111827]">{w.t}</h3>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#4B5563]">{w.d}</p>
               </Reveal>
             ))}
           </ol>
@@ -114,9 +120,9 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
           </Reveal>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {s.tasks.map((t, i) => (
-              <Reveal as="li" key={t.t} delay={(i % 2) * 0.07} className="rounded-xl border border-[#e7e6f0] bg-white p-5">
-                <h3 className="text-[16px] font-semibold text-[#0f1222]">{t.t}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-[#4b5067]">{t.d}</p>
+              <Reveal as="li" key={t.t} delay={(i % 2) * 0.07} className="rounded-xl border border-[#E5E7EB] bg-white p-5">
+                <h3 className="text-[16px] font-semibold text-[#111827]">{t.t}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[#4B5563]">{t.d}</p>
               </Reveal>
             ))}
           </ul>
@@ -132,7 +138,7 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
           </Reveal>
           <Reveal as="ul" className="mt-8 grid gap-3 sm:grid-cols-2">
             {s.improves.map((b) => (
-              <li key={b} className="flex items-center gap-3 text-[16px] font-medium text-[#1a1d33]">
+              <li key={b} className="flex items-center gap-3 text-[16px] font-medium text-[#111827]">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"><Check size={16} aria-hidden="true" /></span>
                 {b}
               </li>

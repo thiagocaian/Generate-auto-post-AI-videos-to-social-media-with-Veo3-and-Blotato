@@ -7,7 +7,7 @@ import { ChevronRight } from "lucide-react";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/site";
 import { Reveal } from "@/components/marketing/reveal";
 
-/** Top block for inner pages: same Canva navy / wave field and light type as the home hero. */
+/** Top block for inner pages: light, same type scale as the clean home hero. */
 export function PageIntro({
   eyebrow,
   title,
@@ -38,11 +38,11 @@ export function PageIntro({
       <div className={`relative z-10 mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-14 sm:pb-20 sm:pt-20 ${aside ? "lg:grid-cols-[1.1fr_0.9fr] lg:items-center" : ""}`}>
         <div>
           {crumb && <div className="mb-6">{crumb}</div>}
-          <motion.p {...rise()} className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#A5A6FF]">{eyebrow}</motion.p>
-          <h1 className="max-w-3xl text-[clamp(2.1rem,6.5vw,3.6rem)] font-semibold leading-[1.06] tracking-tight text-white">
+          <motion.p {...rise()} className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#3f37a2]">{eyebrow}</motion.p>
+          <h1 className="max-w-3xl text-[clamp(2.1rem,6.5vw,3.6rem)] font-bold leading-[1.06] tracking-tight text-[#111827]">
             {title}
           </h1>
-          <motion.p {...rise(0.08)} className="mt-5 max-w-2xl text-[17px] leading-relaxed text-[#C9CAFF] sm:text-lg">{lead}</motion.p>
+          <motion.p {...rise(0.08)} className="mt-5 max-w-2xl text-[17px] leading-relaxed text-[#4B5563] sm:text-lg">{lead}</motion.p>
           {actions && <motion.div {...rise(0.12)} className="mt-8 flex flex-wrap items-center gap-3">{actions}</motion.div>}
         </div>
         {aside && <motion.div {...rise(0.15)} className="relative z-10">{aside}</motion.div>}
@@ -93,11 +93,11 @@ export function CtaBand({
   return (
     <section className="py-16 sm:py-20">
       <Reveal className="mx-auto max-w-6xl px-5">
-        <div className="cytron-inner-dark flex flex-col items-start justify-between gap-8 overflow-hidden rounded-2xl border border-white/15 p-8 sm:p-10 lg:flex-row lg:items-center">
+        <div className="cytron-inner-dark flex flex-col items-start justify-between gap-8 overflow-hidden rounded-[28px] p-8 sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#A5A6FF]">Free Automation Assessment</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#C7D2FE]">Free Automation Assessment</p>
             <h2 className="text-[26px] font-semibold leading-snug tracking-tight text-white sm:text-[32px]">{title}</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#C9CAFF]">{text}</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#E0E7FF]">{text}</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <PrimaryLink href="/contact" onDark>Free Automation Assessment</PrimaryLink>
@@ -109,4 +109,4 @@ export function CtaBand({
   );
 }
 
-export const CARD_CLS = "rounded-xl border border-[#e7e6f0] bg-white p-6 shadow-[0_1px_2px_rgba(15,18,34,0.04),0_10px_28px_-14px_rgba(63,55,162,0.14)]";
+export const CARD_CLS = "rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-[0_1px_2px_rgba(15,18,34,0.04),0_10px_28px_-14px_rgba(63,55,162,0.14)]";
