@@ -12,13 +12,15 @@ const inputClass = "w-full rounded-lg border border-[#e7e6f0] bg-white px-3.5 py
 const labelClass = "mb-1.5 block text-xs font-semibold text-[#2e3248]";
 const errorClass = "mt-1.5 text-xs font-medium text-red-700";
 
-type FieldKey = "name" | "businessName" | "email" | "phone" | "responseProcess";
+type Topic = "security" | "automation";
+type FieldKey = "name" | "businessName" | "email" | "phone" | "website" | "responseProcess";
 type ErrorKey = FieldKey | "consent";
 type FormState = {
   name: string;
   businessName: string;
   email: string;
   phone: string;
+  website: string;
   responseProcess: string;
   consent: boolean;
   honeypot: string;
@@ -29,18 +31,53 @@ const FIELD_IDS: Record<ErrorKey, string> = {
   businessName: "audit-business",
   email: "audit-email",
   phone: "audit-phone",
+  website: "audit-website",
   responseProcess: "audit-task",
   consent: "audit-consent",
 };
 
-function validate(form: FormState): Partial<Record<ErrorKey, string>> {
+const COPY = {
+  security: {
+    title: "Website security check",
+    question: "What would you like us to look at? *",
+    placeholder: "e.g. we take orders online and want to know if customer data is protected...",
+    missing: "Tell us what you would like us to look at.",
+    submit: "Request a security check",
+    done: "We received your website security request. A person at Cytron will review it and contact you.",
+    next: "Next step: we get in touch about your website. Nothing is checked until you confirm in writing.",
+  },
+  automation: {
+    title: "Free Automation Assessment",
+    question: "Which task takes the most time? *",
+    placeholder: "e.g. reconciling invoices at month-end, or typing new enquiries into the CRM...",
+    missing: "Tell us which task takes the most time.",
+    submit: "Request a Free Automation Assessment",
+    done: "We received your Free Automation Assessment request. A person at Cytron will review it and contact you about the task you described.",
+    next: "Next step: we review the task and get in touch to arrange the assessment. Nothing is booked yet.",
+  },
+} as const;
+
+/** "acme.com.au" -> "https://acme.com.au"; empty string when it is not a web address. */
+export function normalizeWebsite(value: string): string {
+  const v = value.trim();
+  if (!v) return "";
+  try {
+    const url = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
+    return /^[^\s.]+(\.[^\s.]+)+$/.test(url.hostname) && !url.username ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function validate(form: FormState, topic: Topic): Partial<Record<ErrorKey, string>> {
   const next: Partial<Record<ErrorKey, string>> = {};
   if (!form.name.trim()) next.name = "Enter your name.";
   if (!form.businessName.trim()) next.businessName = "Enter your business name.";
   if (!form.email.trim()) next.email = "Enter your email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = "Enter a valid email address.";
   if (form.phone.trim() && !/^[0-9+()\-\s]{6,24}$/.test(form.phone.trim())) next.phone = "Enter a valid phone number.";
-  if (!form.responseProcess.trim()) next.responseProcess = "Tell us which task takes the most time.";
+  if (topic === "security" && !normalizeWebsite(form.website)) next.website = "Enter your website address, like acme.com.au.";
+  if (!form.responseProcess.trim()) next.responseProcess = COPY[topic].missing;
   if (!form.consent) next.consent = "Please agree before we send this request.";
   return next;
 }
@@ -48,11 +85,14 @@ function validate(form: FormState): Partial<Record<ErrorKey, string>> {
 export default function AuditForm({ preview = false }: { preview?: boolean }) {
   const reduced = useReducedMotionSafe();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [topic, setTopic] = useState<Topic>("security");
+  const copy = COPY[topic];
   const [form, setForm] = useState<FormState>({
     name: "",
     businessName: "",
     email: "",
     phone: "",
+    website: "",
     responseProcess: "",
     consent: false,
     honeypot: "",
@@ -75,13 +115,15 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
     };
 
   useEffect(() => {
-    const fromHero = new URLSearchParams(window.location.search).get("email");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("topic") === "automation") setTopic("automation");
+    const fromHero = params.get("email");
     if (fromHero) setForm((prev) => (prev.email ? prev : { ...prev, email: fromHero.slice(0, 200) }));
   }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors = validate(form);
+    const nextErrors = validate(form, topic);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setError("");
@@ -105,7 +147,9 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
           businessName: form.businessName,
           email: form.email,
           phone: form.phone || undefined,
-          responseProcess: form.responseProcess,
+          website: topic === "security" ? normalizeWebsite(form.website) : undefined,
+          // The label tells the team (and the internal draft) which service was asked for.
+          responseProcess: `[${copy.title}] ${form.responseProcess.trim()}`,
           consent: true,
           honeypot: form.honeypot,
         }),
@@ -144,15 +188,25 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
             </motion.div>
             <h3 data-testid="audit-success" className="mb-2 text-2xl font-semibold text-[#0f1222]">Request received</h3>
             <p className="mx-auto max-w-sm text-sm leading-relaxed text-[#2e3248]">
-              We received your Free Automation Assessment request. A person at Cytron will review it and contact you about the task you described.
+              {copy.done}
             </p>
             <p className="mx-auto mt-3 max-w-sm text-xs leading-relaxed text-[#4b5067]">
-              Next step: we review the task and get in touch to arrange the assessment. Nothing is booked yet.
+              {copy.next}
             </p>
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={trans} className="relative space-y-5" noValidate aria-busy={status === "loading"}>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#4b5067]">Free Automation Assessment</p>
+            <fieldset>
+              <legend className={labelClass}>What do you need?</legend>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {([["security", "Website security check"], ["automation", "Automation"]] as const).map(([value, label]) => (
+                  <label key={value} className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 text-sm font-semibold text-[#0f1222] transition-colors ${topic === value ? "border-[#3f37a2] bg-[#f6f5ff]" : "border-[#e7e6f0] bg-white hover:bg-[#f6f5ff]"}`}>
+                    <input type="radio" name="topic" value={value} checked={topic === value} onChange={() => { setTopic(value); setErrors({}); }} className="accent-[#3f37a2]" />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label className={labelClass} htmlFor="audit-name">Your name *</label>
@@ -175,9 +229,16 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
                 {errors.phone && <p id="audit-phone-error" className={errorClass}>{errors.phone}</p>}
               </div>
             </div>
+            {topic === "security" && (
+              <div>
+                <label className={labelClass} htmlFor="audit-website">Website address *</label>
+                <input id="audit-website" name="url" type="text" inputMode="url" autoCapitalize="none" autoComplete="url" maxLength={300} className={inputClass} placeholder="acme.com.au" value={form.website} onChange={set("website")} required aria-invalid={invalid("website")} aria-describedby={describedBy("website")} />
+                {errors.website && <p id="audit-website-error" className={errorClass}>{errors.website}</p>}
+              </div>
+            )}
             <div>
-              <label className={labelClass} htmlFor="audit-task">Which task takes the most time? *</label>
-              <textarea id="audit-task" name="responseProcess" className={inputClass + " resize-none"} rows={4} placeholder="e.g. reconciling invoices at month-end, or typing new enquiries into the CRM..." value={form.responseProcess} onChange={set("responseProcess")} required aria-invalid={invalid("responseProcess")} aria-describedby={describedBy("responseProcess")} />
+              <label className={labelClass} htmlFor="audit-task">{copy.question}</label>
+              <textarea id="audit-task" name="responseProcess" className={inputClass + " resize-none"} rows={4} maxLength={900} placeholder={copy.placeholder} value={form.responseProcess} onChange={set("responseProcess")} required aria-invalid={invalid("responseProcess")} aria-describedby={describedBy("responseProcess")} />
               {errors.responseProcess && <p id="audit-task-error" className={errorClass}>{errors.responseProcess}</p>}
             </div>
             <div className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
@@ -216,7 +277,7 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
             {error && <p role="alert" aria-live="polite" className="text-sm font-medium text-red-700">{error}</p>}
             <p role="status" aria-live="polite" className="sr-only">{status === "loading" ? "Sending your request..." : ""}</p>
             <button type="submit" disabled={status === "loading"} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#3f37a2] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#352e8c] disabled:opacity-60">
-              {status === "loading" ? "Sending..." : <>Request a Free Automation Assessment <ArrowRight size={17} /></>}
+              {status === "loading" ? "Sending..." : <>{copy.submit} <ArrowRight size={17} /></>}
             </button>
             {preview && <p className="text-center text-xs text-[#4b5067]">Sketch only — this form does not send a request.</p>}
           </motion.form>

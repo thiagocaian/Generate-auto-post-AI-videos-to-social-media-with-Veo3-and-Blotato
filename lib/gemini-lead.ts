@@ -47,7 +47,7 @@ const RESPONSE_SCHEMA = {
 }
 
 const SYSTEM_RULES = [
-  'You qualify an inbound free-audit request for Cytron, an Australian automation studio.',
+  'You qualify an inbound request for Cytron, an Australian studio for website security checks and automation.',
   'Return only JSON that matches the schema.',
   'Do not invent metrics, customers, revenue, headcount, or pains the lead did not state.',
   'If the submission is too thin to judge, set fit to "unknown" and say what is missing.',

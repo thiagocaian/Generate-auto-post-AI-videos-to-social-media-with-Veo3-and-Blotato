@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "CYTRON — Business automation for Australian businesses";
+export const alt = "CYTRON: website security checks for small businesses";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -37,10 +37,10 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: 2 }}>CYTRON</div>
         </div>
         <div style={{ fontSize: 64, fontWeight: 650, lineHeight: 1.1, maxWidth: 900 }}>
-          Automate the repetitive. Decide what matters.
+          Find the gaps in your website before attackers do.
         </div>
         <div style={{ marginTop: 28, fontSize: 26, color: "rgba(255,255,255,0.82)", maxWidth: 800 }}>
-          Business automation for Australian businesses.
+          Website security checks for small businesses. Gold Coast.
         </div>
       </div>
     ),

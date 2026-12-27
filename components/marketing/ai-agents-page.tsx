@@ -402,7 +402,7 @@ function Split({ reduced }: { reduced: boolean }) {
           ))}
         </div>
         <motion.p {...reveal(reduced, 0.12)} className="mt-10 text-center">
-          <a href="/contact" onClick={() => track("lead_audit_started")} className="text-[15px] font-semibold text-[#C9CAFF] underline-offset-4 hover:underline">
+          <a href="/contact?topic=automation" onClick={() => track("lead_audit_started")} className="text-[15px] font-semibold text-[#C9CAFF] underline-offset-4 hover:underline">
             Shall we talk about what we can automate in your business?
           </a>
         </motion.p>

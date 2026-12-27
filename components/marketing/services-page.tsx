@@ -79,10 +79,10 @@ export default function ServicesPage() {
   return (
     <div>
       <PageIntro
-        eyebrow="Services"
+        eyebrow="Automation services"
         title={<>What your agent can <Accent>take off your plate</Accent>.</>}
         lead="One Cytron agent, hosted on our servers, handles the tasks your team repeats every day, from the first enquiry to the paid invoice. Anything unusual goes to a person first."
-        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/pricing">See pricing</SecondaryLink></>}
+        actions={<><PrimaryLink href="/contact?topic=automation">Free Automation Assessment</PrimaryLink><SecondaryLink href="/pricing">See pricing</SecondaryLink></>}
       />
 
       <nav aria-label="Services on this page" className="cytron-on-dark border-b border-[#E5E7EB]">

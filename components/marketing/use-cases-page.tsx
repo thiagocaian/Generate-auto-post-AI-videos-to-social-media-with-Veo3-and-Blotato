@@ -103,7 +103,7 @@ export default function UseCasesPage() {
         eyebrow="Use cases"
         title={<>What the agent handles, <Accent>day to day</Accent>.</>}
         lead="Real examples of the repetitive work your Cytron agent takes over in an online store or a trade business. It checks its own work and asks a person before anything important goes out."
-        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">All services</SecondaryLink></>}
+        actions={<><PrimaryLink href="/contact?topic=automation">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">All services</SecondaryLink></>}
       />
 
       <nav aria-label="Office tasks" className="cytron-on-dark border-b border-[#E5E7EB]">

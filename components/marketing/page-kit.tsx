@@ -100,7 +100,7 @@ export function CtaBand({
             <p className="mt-3 text-[16px] leading-relaxed text-[#E0E7FF]">{text}</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <PrimaryLink href="/contact" onDark>Free Automation Assessment</PrimaryLink>
+            <PrimaryLink href="/contact?topic=automation" onDark>Free Automation Assessment</PrimaryLink>
             {secondary && <SecondaryLink href={secondary.href} onDark>{secondary.label}</SecondaryLink>}
           </div>
         </div>

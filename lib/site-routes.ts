@@ -4,31 +4,32 @@ import { SERVICE_PATHS } from "@/lib/how-it-works-services";
 // background switch and the auth middleware so they never drift apart.
 
 export const NAV_LINKS = [
-  { label: "Services", href: "/services" },
-  { label: "How it works", href: "/how-it-works" },
+  { label: "Website security", href: "/website-security" },
+  { label: "Automation services", href: "/services" },
+  { label: "How automation works", href: "/how-it-works" },
   { label: "Use cases", href: "/use-cases" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 /**
- * Header / mobile-menu items: four topics. "Services" jumps to the six service
- * cards on /how-it-works, which link on to /how-it-works/<service>. NAV_LINKS
- * stays as the full page list (footer, sitemap, route list), so /services and
- * /use-cases remain live and linked from the footer.
+ * Header / mobile-menu items: security first, automation second. NAV_LINKS stays as the
+ * full page list (footer, sitemap, route list), so every automation page remains linked.
  */
-export const SERVICES_OVERVIEW_HREF = "/how-it-works#services";
 export const HEADER_LINKS: readonly { label: string; href: string }[] = [
-  { label: "Services", href: SERVICES_OVERVIEW_HREF },
-  { label: "How it works", href: "/how-it-works" },
+  { label: "Website security", href: "/website-security" },
+  { label: "Automation", href: "/services" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
-/** Which header item is active. Service pages (and /services) light up "Services". */
+/** Contact link that opens the form on the automation option (security is the default). */
+export const AUTOMATION_CONTACT_HREF = "/contact?topic=automation";
+
+/** Which header item is active. All automation pages light up "Automation". */
 export function headerActiveHref(pathname: string): string | null {
-  if (pathname.startsWith("/how-it-works/") || pathname === "/services") return SERVICES_OVERVIEW_HREF;
-  const hit = HEADER_LINKS.find((l) => !l.href.includes("#") && (pathname === l.href || pathname.startsWith(l.href + "/")));
+  if (/^\/(how-it-works|use-cases)(\/|$)/.test(pathname)) return "/services";
+  const hit = HEADER_LINKS.find((l) => pathname === l.href || pathname.startsWith(l.href + "/"));
   return hit ? hit.href : null;
 }
 

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { HEADER_LINKS, isSiteRoute, headerActiveHref, NAV_LINKS, SERVICES_OVERVIEW_HREF } from "@/lib/site-routes";
+import { HEADER_LINKS, isSiteRoute, headerActiveHref, NAV_LINKS } from "@/lib/site-routes";
 import { TRUST, trustHasFooterDetails } from "@/lib/trust-config";
 
 export const ACCENT = "#3f37a2";
@@ -165,7 +165,7 @@ export function SiteNav() {
               Client login
             </a>
             <a href="/contact" onClick={() => track("lead_audit_started")} className={`hidden min-h-11 sm:inline-flex ${dark ? BTN_ON_DARK : BTN_PRIMARY} !px-4 !py-2.5`}>
-              Free Automation Assessment
+              Request a security check
             </a>
             <button
               type="button"
@@ -225,7 +225,7 @@ export function SiteNav() {
                 onClick={() => { track("lead_audit_started"); setOpen(false); }}
                 className={`${BTN_PRIMARY} mt-3 w-full py-3`}
               >
-                Free Automation Assessment
+                Request a security check
               </a>
             </motion.nav>
           </motion.div>
@@ -242,7 +242,7 @@ export function SiteNav() {
             transition={ease}
           >
             <a href="/contact" onClick={() => track("lead_audit_started")} className={`${BTN_PRIMARY} w-full py-3`}>
-              Free Automation Assessment
+              Request a security check
               <ChevronRight size={16} />
             </a>
           </motion.div>
@@ -263,21 +263,20 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><CytronLogo size={28} /><span className="font-semibold">CYTRON</span></div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">AI automation that makes repetitive work easier and safer, run by one agent on our own servers. For e-commerce and trade businesses on the Gold Coast.</p>
-          <a href="/contact" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white hover:underline">Free Automation Assessment <ChevronRight size={16} /></a>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">Website security checks in plain English for small businesses and online stores on the Gold Coast. We also automate repetitive work.</p>
+          <a href="/contact" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white hover:underline">Request a security check <ChevronRight size={16} /></a>
         </div>
         <div>
           <p className={col}>Company</p>
-          {/* Services goes where the header sends it, so both always agree. */}
-          {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(({ label, href }) => <a key={href} href={label === "Services" ? SERVICES_OVERVIEW_HREF : href} className={link}>{label}</a>)}
+          {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(({ label, href }) => <a key={href} href={href} className={link}>{label}</a>)}
         </div>
         <div>
-          <p className={col}>Industries</p>
+          <p className={col}>Automation</p>
           {[
             ["E-commerce & fulfilment", "/how-it-works/ecommerce"],
             ["Trade businesses", "/how-it-works/trade"],
             ["Examples", "/use-cases"],
-            ["Free assessment", "/contact"],
+            ["Free automation assessment", "/contact?topic=automation"],
           ].map(([label, href]) => <a key={href} href={href} className={link}>{label}</a>)}
         </div>
         <div>
