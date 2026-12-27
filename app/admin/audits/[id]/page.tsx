@@ -1,6 +1,7 @@
 'use client'
 
 import { FormEvent, use, useCallback, useEffect, useState } from 'react'
+import { ClientTemplates } from '@/components/admin/client-templates'
 
 type Activity = { id: string; type: string; payload: unknown; createdAt: string }
 
@@ -179,6 +180,7 @@ export default function AdminAuditDetailPage({ params }: { params: Promise<{ id:
             </>
           ) : <p className="text-sm" style={{ color: '#888' }}>No internal draft yet. The lead is still saved.</p>}
         </section>
+        <ClientTemplates lead={audit} />
         <section className="rounded-xl p-4" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
           <h2 className="text-sm font-bold mb-3">Notes</h2>
           <ul className="space-y-2 mb-4">
