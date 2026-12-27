@@ -68,10 +68,13 @@ const PLANS = [
   },
 ];
 
+const SECURITY = ["Free first call", "Passive check of your website and domain", "Plain-English report, most important fixes first", "Reviewed by a person before you get it"];
+
 const INCLUDED = ["Works with the tools you already use", "Read-only first, one click back to manual", "Your data and accounts stay yours", "Local Gold Coast team"];
 
 const FAQ = [
-  { q: "What does it cost?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990. Growth is $649, Business is $999, and Enterprise is $1,499+ a month with a custom setup. Prices are in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges." },
+  { q: "How much is a website security check?", a: "The first call is free. We then give you a fixed price in writing, based on your website, before any work starts." },
+  { q: "What does automation cost?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990. Growth is $649, Business is $999, and Enterprise is $1,499+ a month with a custom setup. Prices are in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges." },
   { q: "Is there a lock-in contract?", a: "Your workflows, your data, your accounts. No black box and no lock-in." },
   { q: "Do I need to change the software I use?", a: "No. We connect to what you already use: your store, warehouse system, accounting, email and chat." },
   { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
@@ -87,13 +90,35 @@ export default function PricingPage() {
     <div>
       <PageIntro
         eyebrow="Pricing"
-        title={<>Repetitive work, handled. <Accent>Pay for what works</Accent>.</>}
-        lead="Start with a Free Automation Assessment. Then a monthly plan for your Cytron agent, from one workflow to more complex operations, hosted and monitored by us."
-        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="#faq">Read the FAQ</SecondaryLink></>}
+        title={<>Clear prices, <Accent>agreed before we start</Accent>.</>}
+        lead="Website security checks are quoted at a fixed price after a free first call. Automation runs on the monthly plans below."
+        actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#automation">Automation plans</SecondaryLink></>}
       />
 
-      <section className="cytron-on-dark py-16 sm:py-20">
+      <section className="cytron-on-dark pt-16 sm:pt-20">
+        <Reveal className="mx-auto max-w-6xl px-5">
+          <LiquidGlass reduced={reduced} lite className="ring-2 ring-[#3f37a2]" panelClassName="p-7 sm:p-9" sheenDelay="0.6s">
+            <div className="flex flex-wrap items-center justify-between gap-8">
+              <div className="min-w-0 flex-[1_1_420px]">
+                <h2 className="text-xl font-semibold text-[#111827]">Website security check</h2>
+                <p className="mt-2 text-[34px] font-semibold tracking-tight text-[#111827]">Fixed quote</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">The price depends on your website. You see it in writing before any work starts.</p>
+              </div>
+              <ul className="min-w-0 flex-[1_1_320px] space-y-2.5 text-[15px] text-[#374151]">
+                {SECURITY.map((f) => <li key={f} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{f}</li>)}
+              </ul>
+              <PrimaryLink href="/contact">Request a security check</PrimaryLink>
+            </div>
+          </LiquidGlass>
+        </Reveal>
+      </section>
+
+      <section id="automation" className="cytron-on-dark scroll-mt-20 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
+          <div className="mb-10">
+            <Eyebrow>Automation plans</Eyebrow>
+            <Heading>Repetitive work, handled every month.</Heading>
+          </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {PLANS.map((p, i) => (
               <Reveal key={p.t} delay={i * 0.07} className="h-full">
@@ -123,7 +148,7 @@ export default function PricingPage() {
                   <ul className="mt-6 flex-1 space-y-2.5 text-[15px] text-[#374151]">
                     {p.f.map((f) => <li key={f} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{f}</li>)}
                   </ul>
-                  <a href="/contact" className={`mt-8 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.hot ? "bg-[#3f37a2] text-white hover:bg-[#352e8c]" : "border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F5F7FF]"}`}>
+                  <a href="/contact?topic=automation" className={`mt-8 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.hot ? "bg-[#3f37a2] text-white hover:bg-[#352e8c]" : "border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F5F7FF]"}`}>
                     {p.cta} <ChevronRight size={16} />
                   </a>
                 </div>

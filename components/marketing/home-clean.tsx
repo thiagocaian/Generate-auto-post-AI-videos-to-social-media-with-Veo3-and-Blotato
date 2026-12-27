@@ -1,71 +1,74 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarDays, Check, ChevronDown, Mail, PhoneCall, Receipt, ShoppingBag, ShoppingCart, Users, Wrench, X } from "lucide-react";
+import { Check, ChevronDown, Cookie, FileWarning, FormInput, Globe, Lock, Mail, PhoneCall, ShoppingBag, Users, X } from "lucide-react";
 import { Reveal } from "@/components/marketing/reveal";
-import HeroAgent3D, { type AgentNode } from "@/components/marketing/hero-agent-3d";
+import HeroSecurity3D from "@/components/marketing/hero-security-3d";
 import { LEGACY_HASHES } from "@/lib/site-routes";
 import { TRUST } from "@/lib/trust-config";
 
 /*
- * Clean home (Dec 2026): one message, automation services, with the two niches we
- * know best (e-commerce & fulfilment, trade) as highlights. White background, one
- * accent colour, no photos. Motion is light: a live-run panel in the hero, blocks
- * rising in on scroll, card lift on hover. All of it stops under reduced motion
- * (globals.css, "Clean home"). The previous home stays in home.tsx.
- * Claims reuse what the site already states (pricing, no lock-in, shadow test in a few weeks).
+ * Clean home (Dec 2026): website security checks for small businesses and online stores
+ * are the main offer; automation is the second service, further down. White background,
+ * one accent colour, no photos. Motion is light and stops under reduced motion
+ * (globals.css, "Clean home"). The older home stays in home.tsx.
+ *
+ * Claims: the check is passive (public pages and DNS only). Do not describe it as a
+ * penetration test, and do not add prices, client numbers or certifications that
+ * Cytron has not confirmed.
  */
 
 const ACCENT = "#3f37a2";
 
 
 const BEFORE_AFTER = [
-  { before: "Typing order details from one system into another", after: "Captured once, checked, and passed on" },
-  { before: "Missed calls while you are on a job", after: "Every call and message answered and logged" },
-  { before: "Quotes and invoices sent days late", after: "Sent on time, with polite follow-ups" },
-  { before: "Chasing customers for payment", after: "Reminders sent automatically until it is paid" },
-  { before: "End-of-day reports built by hand", after: "A plain-English summary in your inbox" },
+  { before: "Anyone may be able to send email that looks like it came from you", after: "You know if your domain is protected, and the exact record to add" },
+  { before: "Old website software with no more security updates", after: "Outdated versions we can see are listed, with what to update" },
+  { before: "Private files or keys left visible by mistake", after: "We look for common exposed files and keys in public code" },
+  { before: "A privacy policy that misses the services you really use", after: "The gaps between your policy and your website, written down" },
+  { before: "A technical report nobody understands", after: "Plain English, with the most important fix first" },
 ];
 
 const NICHES = [
   {
-    title: "E-commerce & fulfilment",
-    text: "For online stores that handle orders, customers and stock every day.",
-    items: ["Order and address checks", "Customer updates sent automatically", "Stock alerts before you run out", "Daily sales and order reports"],
-    flow: ["Order in", "Checked", "Updated", "Reported"],
-    href: "/how-it-works/ecommerce",
+    title: "Online stores",
+    text: "For e-commerce businesses that hold names, addresses and orders.",
+    items: ["Secure connection on every page", "Cookies and session settings", "Third-party apps and scripts", "Fake order and invoice emails"],
+    flow: ["Store", "Checked", "Explained", "Re-checked"],
+    href: "/website-security#checks",
     Icon: ShoppingBag,
   },
   {
-    title: "Trade services",
-    text: "For plumbers, electricians and builders who lose work while on the tools.",
-    items: ["Missed calls and messages answered", "Bookings and reminders", "Quotes followed up", "Invoices sent and chased"],
-    flow: ["Call in", "Booked", "Quoted", "Paid"],
-    href: "/how-it-works/trade",
-    Icon: Wrench,
+    title: "Local service businesses",
+    text: "For clinics, trades, agencies and offices that take enquiries or bookings online.",
+    items: ["Contact and booking forms", "Client login and admin pages", "Email sent in your name", "Privacy policy and consent"],
+    flow: ["Website", "Checked", "Explained", "Re-checked"],
+    href: "/website-security#checks",
+    Icon: Users,
   },
 ];
 
 const STEPS = [
-  { n: "01", title: "Assess", text: "A free call to map where your team loses hours to repetitive work. You get a clear plan and a quote." },
-  { n: "02", title: "Build", text: "We connect your existing tools and run the automation in shadow mode, next to your team, before it acts on anything." },
-  { n: "03", title: "Run", text: "It goes live on our servers. We monitor it every day, fix what breaks and improve it every month." },
+  { n: "01", title: "You say yes", text: "A free first call. We agree on which website to check and you confirm in writing that you own it. Nothing starts before that." },
+  { n: "02", title: "We check", text: "We look at what your website and domain already show the public. We don't log in, guess passwords or change anything." },
+  { n: "03", title: "You get a clear plan", text: "A plain-English report: what is fine, what needs fixing and what to do first. Once it is fixed, we can check again." },
 ];
 
-const TOOLS = ["Shopify", "WooCommerce", "Starshipit", "Xero", "MYOB", "Google Workspace", "Microsoft 365", "HubSpot"];
+const TOPICS = ["Secure connection", "Browser protections", "Exposed files", "Cookies & forms", "Email spoofing", "Privacy"];
 
 const PRINCIPLES = [
-  { title: "Watch first, then act", text: "Every automation starts read-only. You see its decisions before it makes any." },
-  { title: "A person for anything unusual", text: "Unclear or missing details are held for a person, with the reason written down." },
-  { title: "Your data, your accounts", text: "Each client runs separately, with full logs. No black box, no lock-in, and manual is always one switch away." },
+  { title: "Look, don't touch", text: "The check only reads public pages and domain records. Your website keeps running as normal." },
+  { title: "Your customers' data stays put", text: "We don't sign in to your accounts, and we don't need passwords or customer records." },
+  { title: "AI helps, a person decides", text: "An AI model on our own server helps read the results. Fixed rules check its answers and a person reviews the report before you get it." },
 ];
 
 const FAQ = [
-  { q: "Do I need to change the software I use?", a: "No. We connect to what you already use: your store, warehouse system, accounting, email and chat." },
-  { q: "How long until it runs?", a: "A first workflow usually goes from assessment to shadow test in a few weeks, depending on access to your systems." },
-  { q: "What happens if it gets something wrong?", a: "Anything it is unsure about is held for a person instead of sent. Every action is logged, and you can switch back to manual at any time." },
-  { q: "What does it cost?", a: "The assessment is free. Monthly plans start at $349, plus a setup fee from $990. Prices are in AUD, ex GST where applicable." },
+  { q: "Is this a penetration test?", a: "No. It is a passive check of what your website shows the public. A penetration test actively tries to break in, needs a different agreement and is not part of this service. If your business needs one, we will tell you." },
+  { q: "Can the check break my website?", a: "It is designed not to. We make a small number of normal page requests, slowly, and stop if your website asks us to." },
+  { q: "Do you need my passwords?", a: "No. Please don't send them. We only need your website address and your written permission." },
+  { q: "Does a good result mean my website is 100% secure?", a: "No honest check can promise that. It shows the problems visible from the outside on the day we look. It doesn't cover what sits behind your login." },
+  { q: "What does it cost?", a: "The first call is free. We then give you a fixed price in writing, based on your website, before any work starts." },
 ];
 
 const btnPrimary =
@@ -86,33 +89,29 @@ function LegacyHashRedirect() {
 }
 
 /*
- * Hero visual (Dec 2026): the Cytron agent, hosted on our servers, at the centre of an
- * ecosystem of the client's tools. Pulses travel along each link (tool -> agent -> tool),
- * an approval node shows a person signing off, and a live log under it cycles through
- * what the agent is doing. SVG + CSS only; everything holds still under reduced motion.
- * Tool names only, no third-party logos.
+ * Hero visual (Dec 2026): the client's website at the centre, with the areas we check
+ * around it, and an example list of findings below. SVG + CSS only in 2D; everything
+ * holds still under reduced motion.
  */
 const NODES = [
-  { name: "Shopify", note: "Orders", Icon: ShoppingCart, tint: "#ECFDF5", ink: "#047857", a: -90 },
-  { name: "Gmail", note: "Emails", Icon: Mail, tint: "#FEF2F2", ink: "#B91C1C", a: -30 },
-  { name: "Xero", note: "Invoices", Icon: Receipt, tint: "#ECFEFF", ink: "#0E7490", a: 30 },
-  { name: "Calendar", note: "Bookings", Icon: CalendarDays, tint: "#F5F3FF", ink: "#6D28D9", a: 90 },
-  { name: "Phone", note: "Calls", Icon: PhoneCall, tint: "#EFF6FF", ink: "#1D4ED8", a: 150 },
-  { name: "HubSpot", note: "Leads", Icon: Users, tint: "#FFF7ED", ink: "#C2410C", a: 210 },
+  { name: "HTTPS", note: "Connection", Icon: Lock, tint: "#ECFDF5", ink: "#047857", a: -90 },
+  { name: "Email", note: "Spoofing", Icon: Mail, tint: "#FEF2F2", ink: "#B91C1C", a: -30 },
+  { name: "Forms", note: "Data", Icon: FormInput, tint: "#ECFEFF", ink: "#0E7490", a: 30 },
+  { name: "Cookies", note: "Sessions", Icon: Cookie, tint: "#F5F3FF", ink: "#6D28D9", a: 90 },
+  { name: "Domain", note: "DNS", Icon: Globe, tint: "#EFF6FF", ink: "#1D4ED8", a: 150 },
+  { name: "Files", note: "Exposed", Icon: FileWarning, tint: "#FFF7ED", ink: "#C2410C", a: 210 },
 ];
 const R = 40; // node radius, % of the box
 
+/** Example results. Same six areas, in the same order, as the points in the 3D scene. */
 const LOG = [
-  "Website enquiry → reply drafted",
-  "Invoice #1042 overdue → reminder sent",
-  "Missed call → text sent, job booked",
-  "Unusual refund request → held for a person",
-  "New order → customer updated",
-  "Daily summary → sent to your inbox",
+  { name: "HTTPS", text: "Secure connection → protected", ok: true },
+  { name: "Email", text: "Email spoofing → needs fixing", ok: false },
+  { name: "Files", text: "Private files → not exposed", ok: true },
+  { name: "Cookies", text: "Cookie settings → need fixing", ok: false },
+  { name: "Forms", text: "Contact form → sent securely", ok: true },
+  { name: "Domain", text: "Domain records → protected", ok: true },
 ];
-
-/** Same tools for the 3D scene (module scope so the scene is not rebuilt on re-render). */
-const NODES_3D: AgentNode[] = NODES.map((n) => ({ name: n.name, note: n.note, color: n.ink, angle: n.a }));
 
 /** 2D version of the ecosystem: phones, reduced motion, no WebGL, and while 3D loads. */
 function Ecosystem2D() {
@@ -141,21 +140,21 @@ function Ecosystem2D() {
           ))}
         </svg>
 
-        {/* The agent */}
+        {/* The website */}
         <div className="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5">
           <span className="cytron-agent-ring absolute h-28 w-28 rounded-full border border-[#C7D2FE]" aria-hidden="true" />
           <span className="cytron-agent-ring absolute h-28 w-28 rounded-full border border-[#C7D2FE]" style={{ animationDelay: "1.5s" }} aria-hidden="true" />
           <span className="relative flex h-20 w-20 items-center justify-center rounded-[22px] bg-[#3f37a2] text-white shadow-[0_18px_40px_-12px_rgba(63,55,162,.7)]">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="4" y="7" width="16" height="12" rx="3" /><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5" />
+              <path d="M12 3l7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" />
             </svg>
           </span>
           <span className="relative rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-center text-[11px] font-semibold leading-tight text-[#111827] shadow-sm">
-            Cytron agent<span className="block font-normal text-[#6B7280]">on our servers</span>
+            Your website<span className="block font-normal text-[#6B7280]">checked from outside</span>
           </span>
         </div>
 
-        {/* The client's tools */}
+        {/* What we check */}
         {pts.map((p, i) => (
           <div key={p.name} className="absolute z-10 -translate-x-1/2 -translate-y-1/2" style={{ left: `${p.x}%`, top: `${p.y}%` }}>
             <div className="cytron-node flex items-center gap-2 rounded-2xl border border-[#E5E7EB] bg-white py-1.5 pl-1.5 pr-3 shadow-[0_10px_24px_-12px_rgba(17,24,39,.3)]" style={{ animationDelay: `${i * 0.55}s` }}>
@@ -170,51 +169,41 @@ function Ecosystem2D() {
           </div>
         ))}
 
-        {/* A person approves what matters */}
+        {/* Nothing is changed */}
         <div className="absolute left-1/2 top-[71%] z-20 -translate-x-1/2">
           <div className="cytron-approve flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-semibold text-[#047857] shadow-sm">
-            <Check size={12} strokeWidth={3} aria-hidden="true" />Approved by you
+            <Check size={12} strokeWidth={3} aria-hidden="true" />Nothing changed
           </div>
         </div>
       </div>
   );
 }
 
-/** Hero right column: the 3D agent scene (2D fallback) and the live activity log. */
+/** Hero right column: the 3D scene (2D fallback) and the example findings, which follow it. */
 function HeroEcosystem() {
+  // null until the 3D scene reports a result; until then the list scrolls on its own (CSS).
+  const [result, setResult] = useState<number | null>(null);
   return (
     <div className="cytron-rise flex w-full max-w-[520px] flex-col gap-4" style={{ animationDelay: "0.2s" }}>
-      <HeroAgent3D
-        nodes={NODES_3D}
-        fallback={<Ecosystem2D />}
-        overlay={
-          <>
-            <div className="pointer-events-none absolute left-1/2 top-[60%] z-[4] -translate-x-1/2 rounded-full border border-[#E5E7EB] bg-white/90 px-3 py-1 text-center text-[11px] font-semibold leading-tight text-[#111827] shadow-sm backdrop-blur">
-              Cytron agent<span className="block font-normal text-[#6B7280]">on our servers</span>
-            </div>
-            <div className="pointer-events-none absolute bottom-[8%] left-1/2 z-[4] -translate-x-1/2">
-              <div className="cytron-approve flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-semibold text-[#047857] shadow-sm">
-                <Check size={12} strokeWidth={3} aria-hidden="true" />Approved by you
-              </div>
-            </div>
-          </>
-        }
-      />
+      <HeroSecurity3D nodes={LOG} fallback={<Ecosystem2D />} onResult={setResult} />
 
-      {/* Live log */}
+      {/* Example findings */}
       <div className="rounded-2xl border border-[#E5E7EB] bg-white/90 p-4 shadow-[0_20px_50px_-28px_rgba(17,24,39,.35)] backdrop-blur">
         <div className="mb-2 flex items-center justify-between text-xs font-semibold">
-          <span className="text-[#111827]">Agent activity</span>
-          <span className="inline-flex items-center gap-1.5 text-[#047857]"><span className="cytron-pulse h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />Live</span>
+          <span className="text-[#111827]">Security check</span>
+          <span className="text-[#6B7280]">Example</span>
         </div>
         <div className="relative h-6 overflow-hidden">
-          <ul className="cytron-log text-[13px] text-[#374151]">
+          <ul
+            className={`text-[13px] text-[#374151] ${result === null ? "cytron-log" : "transition-transform duration-500 ease-out"}`}
+            style={result === null ? undefined : { transform: `translateY(-${result * 1.5}rem)` }}
+          >
             {[...LOG, LOG[0]].map((l, i) => (
-              <li key={i} className="flex h-6 items-center gap-2"><Check size={13} className="flex-none" style={{ color: ACCENT }} aria-hidden="true" />{l}</li>
+              <li key={i} className="flex h-6 items-center gap-2">{l.ok ? <Check size={13} className="flex-none text-[#047857]" aria-hidden="true" /> : <X size={13} className="flex-none text-[#B91C1C]" aria-hidden="true" />}{l.text}</li>
             ))}
           </ul>
         </div>
-        <p className="mt-2 text-[11px] text-[#9CA3AF]">Example activity. Your agent follows your own rules.</p>
+        <p className="mt-2 text-[11px] text-[#9CA3AF]">Example only, not a real client.</p>
       </div>
     </div>
   );
@@ -239,15 +228,15 @@ export default function HomeClean() {
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:pb-28 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
           <div className="flex flex-col items-start gap-6">
-            <p className={`cytron-rise ${eyebrow}`} style={{ color: ACCENT }}>AI AUTOMATION · GOLD COAST</p>
+            <p className={`cytron-rise ${eyebrow}`} style={{ color: ACCENT }}>WEBSITE SECURITY · GOLD COAST</p>
             <h1 className="cytron-rise text-[40px] font-bold leading-[1.06] tracking-tight sm:text-[60px]" style={{ animationDelay: "0.08s" }}>
-              Repetitive work, made <span style={{ color: ACCENT }}>easier and safer</span>.
+              Find the gaps in your website <span style={{ color: ACCENT }}>before attackers do</span>.
             </h1>
             <p className="cytron-rise max-w-xl text-lg leading-relaxed text-[#4B5563] sm:text-xl" style={{ animationDelay: "0.16s" }}>
-              Cytron uses AI to take over the tasks your team repeats every day. One agent, hosted on our own servers, runs them across your tools: it checks its own work, logs every step and asks a person before anything important goes out.
+              Cytron checks how well your website protects your business and your customers&apos; data. You get a plain-English report with what is fine, what needs fixing and what to do first.
             </p>
             <div className="cytron-rise mt-2 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
-              <a href="/contact" className={btnPrimary} style={{ backgroundColor: ACCENT }}>Book a free assessment <span className="cytron-arrow" aria-hidden="true">→</span></a>
+              <a href="/contact" className={btnPrimary} style={{ backgroundColor: ACCENT }}>Request a security check <span className="cytron-arrow" aria-hidden="true">→</span></a>
               <a href="#how" className={btnSecondary}>How it works</a>
             </div>
             {TRUST.phone && (
@@ -259,7 +248,7 @@ export default function HomeClean() {
               </p>
             )}
             <ul className="cytron-rise mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#4B5563]" style={{ animationDelay: "0.32s" }}>
-              {["Free assessment", "No lock-in", "Based on the Gold Coast"].map((t) => (
+              {["Only with your permission", "Nothing on your site is changed", "Based on the Gold Coast"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><Check size={16} style={{ color: ACCENT }} aria-hidden="true" />{t}</li>
               ))}
             </ul>
@@ -270,20 +259,20 @@ export default function HomeClean() {
 
       <section className="border-y border-[#E5E7EB] bg-[#F9FAFB] py-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 text-sm font-medium text-[#6B7280]">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">Works with the tools you already use</span>
-          {TOOLS.map((t) => <span key={t}>{t}</span>)}
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">What we check</span>
+          {TOPICS.map((t) => <span key={t}>{t}</span>)}
         </div>
       </section>
 
       <section className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-24">
         <Reveal className="flex max-w-3xl flex-col gap-4">
           <p className={eyebrow} style={{ color: ACCENT }}>THE PROBLEM</p>
-          <h2 className={h2}>The same tasks, every day. Now without the risk.</h2>
-          <p className="text-lg leading-relaxed text-[#4B5563]">Repeated tasks take hours every week, and they are where most mistakes happen. Automation makes them faster and checks every step.</p>
+          <h2 className={h2}>Most gaps stay hidden until someone uses them.</h2>
+          <p className="text-lg leading-relaxed text-[#4B5563]">A website can look perfect and still leave the door open. These are common gaps for small businesses, and what you know after a check.</p>
         </Reveal>
         <Reveal className="overflow-hidden rounded-3xl border border-[#E5E7EB]">
           <div className="grid grid-cols-2 bg-[#F9FAFB] text-sm font-semibold">
-            <span className="px-5 py-4 text-[#6B7280] sm:px-8">Today</span>
+            <span className="px-5 py-4 text-[#6B7280] sm:px-8">Without a check</span>
             <span className="border-l border-[#E5E7EB] px-5 py-4 sm:px-8" style={{ color: ACCENT }}>With Cytron</span>
           </div>
           <ul>
@@ -300,9 +289,9 @@ export default function HomeClean() {
       <section id="solutions" className="scroll-mt-24 bg-[#F9FAFB] py-24">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5">
           <Reveal className="flex max-w-3xl flex-col gap-4">
-            <p className={eyebrow} style={{ color: ACCENT }}>WHO WE WORK WITH</p>
-            <h2 className={h2}>Two industries we know inside out.</h2>
-            <p className="text-lg leading-relaxed text-[#4B5563]">Any business with repetitive admin can use Cytron. These are the two areas where we have built the most.</p>
+            <p className={eyebrow} style={{ color: ACCENT }}>WHO IT IS FOR</p>
+            <h2 className={h2}>Small businesses with real customers to protect.</h2>
+            <p className="text-lg leading-relaxed text-[#4B5563]">You don&apos;t need an IT team. If your website takes orders, bookings or enquiries, it handles personal information.</p>
           </Reveal>
           <div className="grid gap-6 md:grid-cols-2">
             {NICHES.map(({ title, text, items, flow, href, Icon }, idx) => (
@@ -327,7 +316,7 @@ export default function HomeClean() {
                     ))}
                   </ul>
                   <span className="mt-auto inline-flex items-center pt-2 text-base font-semibold" style={{ color: ACCENT }}>
-                    See how it works <span className="cytron-arrow ml-1" aria-hidden="true">→</span>
+                    See what we check <span className="cytron-arrow ml-1" aria-hidden="true">→</span>
                   </span>
                 </a>
               </Reveal>
@@ -339,7 +328,7 @@ export default function HomeClean() {
       <section id="how" className="mx-auto flex max-w-6xl scroll-mt-24 flex-col gap-12 px-5 py-24">
         <Reveal className="flex max-w-3xl flex-col gap-4">
           <p className={eyebrow} style={{ color: ACCENT }}>HOW IT WORKS</p>
-          <h2 className={h2}>Three steps, live in weeks.</h2>
+          <h2 className={h2}>Three steps. No technical knowledge needed.</h2>
         </Reveal>
         <ol className="relative grid gap-10 md:grid-cols-3 md:gap-6">
           <span className="absolute left-0 right-0 top-[27px] hidden h-px bg-[#E5E7EB] md:block" aria-hidden="true" />
@@ -357,7 +346,7 @@ export default function HomeClean() {
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-24">
           <Reveal className="flex max-w-3xl flex-col gap-4">
             <p className="text-sm font-semibold tracking-[0.06em] text-[#A5B4FC]">SAFE BY DESIGN</p>
-            <h2 className={`${h2} text-white`}>Automation you can trust with real customers.</h2>
+            <h2 className={`${h2} text-white`}>A security check that is safe for your website.</h2>
           </Reveal>
           <div className="grid gap-6 md:grid-cols-3">
             {PRINCIPLES.map((p, i) => (
@@ -369,6 +358,17 @@ export default function HomeClean() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pt-24">
+        <Reveal className="flex flex-wrap items-center justify-between gap-8 rounded-3xl border border-[#E5E7EB] bg-[#F9FAFB] p-8 sm:p-10">
+          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+            <p className={eyebrow} style={{ color: ACCENT }}>ALSO FROM CYTRON</p>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-[28px]">Automation for repetitive work</h2>
+            <p className="text-base leading-relaxed text-[#4B5563]">Orders, missed calls, quotes and invoices, handled across the tools you already use, with a person approving anything important.</p>
+          </div>
+          <a href="/services" className={btnSecondary}>See automation services</a>
+        </Reveal>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[1fr_1.4fr]">
@@ -397,11 +397,11 @@ export default function HomeClean() {
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
           <div className="relative flex flex-wrap items-center justify-between gap-8">
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
-              <h2 className="text-[28px] font-semibold leading-tight sm:text-[36px]">Not sure what to automate first?</h2>
-              <p className="text-lg leading-relaxed text-[#E0E7FF]">One free call. We map where your team&apos;s hours go and come back with a clear plan, no obligation.</p>
+              <h2 className="text-[28px] font-semibold leading-tight sm:text-[36px]">Not sure how safe your website is?</h2>
+              <p className="text-lg leading-relaxed text-[#E0E7FF]">Start with a free call. Tell us your website address and we&apos;ll explain what we would check, with no obligation.</p>
             </div>
             <a href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-base font-semibold text-[#111827] transition-colors hover:bg-[#EEF2FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              Book a free assessment <span className="cytron-arrow" aria-hidden="true">→</span>
+              Request a security check <span className="cytron-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </Reveal>

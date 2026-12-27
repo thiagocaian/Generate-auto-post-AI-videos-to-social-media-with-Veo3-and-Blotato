@@ -56,7 +56,7 @@ export default function ServiceDetailPage({ service: s }: { service: ServiceDeta
         eyebrow={`How it works · ${s.title}`}
         title={<>{s.headline} <Accent>{s.headlineAccent}</Accent>.</>}
         lead={s.lead}
-        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/use-cases">See examples</SecondaryLink></>}
+        actions={<><PrimaryLink href="/contact?topic=automation">Free Automation Assessment</PrimaryLink><SecondaryLink href="/use-cases">See examples</SecondaryLink></>}
         aside={
           s.agent ? (
             <AgentFlowCard inputs={s.agent.tools} outputs={s.agent.done} />

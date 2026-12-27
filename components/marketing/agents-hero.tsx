@@ -78,7 +78,7 @@ export function Magnetic({ children, enabled, strength = 0.22 }: { children: Rea
 
 export function AssessmentLink({ className, children }: { className: string; children: React.ReactNode }) {
   return (
-    <a href="/contact" onClick={() => track("lead_audit_started")} className={className}>
+    <a href="/contact?topic=automation" onClick={() => track("lead_audit_started")} className={className}>
       {children}
       <ChevronRight size={16} aria-hidden="true" />
     </a>

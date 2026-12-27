@@ -71,7 +71,7 @@ export default function HowPage() {
         eyebrow="How it works"
         title={<>One agent runs the repetitive work, <Accent>safely</Accent>.</>}
         lead={<>Cytron gives your business an AI agent, hosted on our own servers, that works across your tools. It checks its own work, logs every step and asks a person before anything important goes out.</>}
-        actions={<><PrimaryLink href="/contact">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What it can do</SecondaryLink></>}
+        actions={<><PrimaryLink href="/contact?topic=automation">Free Automation Assessment</PrimaryLink><SecondaryLink href="/services">What it can do</SecondaryLink></>}
       />
 
       <section className="cytron-on-dark pt-16 sm:pt-20">

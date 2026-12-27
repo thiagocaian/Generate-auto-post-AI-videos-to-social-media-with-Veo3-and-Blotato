@@ -7,8 +7,8 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-const title = "CYTRON — Specialists in automating repetitive office tasks";
-const description = "Cytron specialises in automating repetitive office tasks for Australian trade, wholesale, e-commerce and warehouse operations. Back-office work runs on our own servers, with a Free Automation Assessment and a read-only pilot first.";
+const title = "CYTRON | Website security checks on the Gold Coast";
+const description = "Cytron checks how well your website protects your business and your customers' data, and explains what to fix in plain English. For small businesses and online stores on the Gold Coast.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cytron.com.au"),

@@ -3,9 +3,9 @@ import Home from "@/components/marketing/home-clean";
 import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
 
 const SITE = "https://cytron.com.au";
-const TITLE = "CYTRON | Automation services on the Gold Coast";
+const TITLE = "CYTRON | Website security checks on the Gold Coast";
 const DESCRIPTION =
-  "Cytron makes repetitive work easier and safer: automations that check their own work, log every step and ask a person before anything important goes out. For e-commerce and trade businesses on the Gold Coast. Free Automation Assessment.";
+  "Cytron checks how well your website protects your business and your customers' data, and explains what to fix in plain English. For small businesses and online stores on the Gold Coast.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -21,8 +21,8 @@ const AREA_SERVED = [
   { "@type": "Country", name: "Australia" },
 ];
 
-// Only facts the site already states: name, url, logo, description, Gold Coast address, area served, the six
-// services. No phone, email, ABN, rating, hours or price range: those are not published yet (lib/trust-config.ts).
+// Only facts the site already states: name, url, logo, description, Gold Coast address, area served, website
+// security and the six automation services. No phone, email, ABN, rating, hours or price range: those are not published yet (lib/trust-config.ts).
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -33,9 +33,17 @@ const jsonLd = {
       url: SITE,
       logo: `${SITE}/apple-touch-icon.png`,
       image: `${SITE}/apple-touch-icon.png`,
-      description: "Cytron designs, builds and runs automations for Gold Coast businesses, with a focus on e-commerce, fulfilment and trade.",
+      description: "Cytron checks website security for small businesses and online stores on the Gold Coast, and builds automations for repetitive work.",
       areaServed: AREA_SERVED,
       address: { "@type": "PostalAddress", addressLocality: "Gold Coast", addressRegion: "QLD", addressCountry: "AU" },
+    },
+    {
+      "@type": "Service",
+      name: "Cytron website security check",
+      description: DESCRIPTION,
+      url: `${SITE}/website-security`,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: AREA_SERVED,
     },
     ...SERVICE_DETAILS.map((s) => ({
       "@type": "Service",

@@ -9,12 +9,12 @@ import { LiquidGlass } from "@/components/marketing/glass";
 import { TRUST } from "@/lib/trust-config";
 
 const NEXT = [
-  { icon: ClipboardList, t: "Tell us about the business", d: "Two minutes: who you are and which task eats the most time." },
-  { icon: CalendarCheck, t: "We get in touch", d: "A person at Cytron reviews the request, in person on the Coast or online." },
-  { icon: PhoneCall, t: "A clear plan, no obligation", d: "We come back with the tasks worth automating first, and how we would run them." },
+  { icon: ClipboardList, t: "Tell us about the business", d: "Two minutes: who you are, your website address and what worries you." },
+  { icon: CalendarCheck, t: "We get in touch", d: "A person at Cytron replies, explains what we would check and gives you a fixed price." },
+  { icon: PhoneCall, t: "You decide", d: "Nothing is checked until you confirm in writing that the website is yours and we can start." },
 ];
 
-const GET = ["A map of where your team's hours go", "The top 3 tasks worth automating first", "A rough estimate of time and cost saved", "A clear next step, with no obligation"];
+const GET = ["What is already protected", "What needs fixing, most important first", "How to fix each point, in plain English", "What we could not check, stated clearly"];
 
 export default function ContactPage() {
   const reduced = useReducedMotionSafe();
@@ -23,12 +23,12 @@ export default function ContactPage() {
       <section id="audit" className="cytron-page-intro relative overflow-hidden">
         <div className="relative z-10 mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#3f37a2]">Contact · Free Automation Assessment</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#3f37a2]">Contact · Website security</p>
             <h1 className="max-w-xl text-[clamp(2.1rem,6.5vw,3.4rem)] font-semibold leading-[1.06] tracking-tight text-[#111827]">
-              <Accent>One</Accent> call and you&apos;ll know what to automate first.
+              Let&apos;s see how well your website is <Accent>protected</Accent>.
             </h1>
             <p className="mt-5 max-w-md text-[17px] leading-relaxed text-[#4B5563] sm:text-lg">
-              Tell us which repetitive task eats your team&apos;s day, from orders and stock to missed calls, quotes and invoices. We&apos;ll come back with a clear plan for your agent.
+              Send us your website address and what worries you. The first call is free, with no obligation. Looking for automation instead? Choose it in the form.
             </p>
             {TRUST.phone && (
               <p className="mt-4 text-[15px] text-[#4B5563]">
@@ -55,7 +55,7 @@ export default function ContactPage() {
             </ol>
 
             <LiquidGlass reduced={reduced} lite className="mt-10" panelClassName="p-6" sheenDelay="0.8s">
-              <p className="mb-4 text-sm font-semibold text-[#111827]">What you get from the Free Automation Assessment</p>
+              <p className="mb-4 text-sm font-semibold text-[#111827]">What you get in the security report</p>
               <ul className="space-y-2.5 text-[15px] text-[#374151]">
                 {GET.map((g) => <li key={g} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{g}</li>)}
               </ul>
