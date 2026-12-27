@@ -258,6 +258,36 @@ describe('POST /api/lead-audit flow', () => {
     expect(store.activities.some(item => item.type === 'telegram_alert' && JSON.stringify(item.payload) === '{"delivered":false}')).toBe(true)
   })
 
+  it('T-18 answers once the lead is saved, then drafts and alerts in the background', async () => {
+    const store = createRepo()
+    const work: Promise<void>[] = []
+    const alerts: string[] = []
+    let finishGemini = () => {}
+    const gemini = new Promise<void>(resolve => { finishGemini = resolve })
+    const result = await processLeadAudit({
+      raw: payload(),
+      jsonOk: true,
+      ip: IP,
+      userAgent: null,
+      now: NOW,
+      memoryAllow: () => true,
+      repo: store.repo,
+      qualify: async () => { await gemini; return { ok: true, data: draft } },
+      notify: async text => { alerts.push(text) },
+      hashIp: () => null,
+      adminUrl: id => `https://cytron.com.au/admin/audits/${id}`,
+      later: promise => { work.push(promise) },
+    })
+    expect(result.status).toBe(200)
+    expect(store.leads).toHaveLength(1)
+    expect(alerts).toHaveLength(0)
+    finishGemini()
+    await Promise.all(work)
+    expect(work).toHaveLength(1)
+    expect(store.drafts).toHaveLength(1)
+    expect(alerts).toHaveLength(1)
+  })
+
   it('T-30 accepts Brisbane today and today+14, and rejects the days outside that window', async () => {
     const inside = createRepo()
     const today = await submit(inside, { email: 'today@example.com', businessName: 'Today Co', preferredDate: brisbaneDay(NOW, 0) })

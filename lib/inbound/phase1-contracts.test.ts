@@ -101,7 +101,7 @@ describe('phase 1 contracts', () => {
   it('T-31 exposes only POST for lead-audit and GET for keep-alive', async () => {
     const lead = await import('@/app/api/lead-audit/route')
     const keep = await import('@/app/api/internal/supabase-keepalive/route')
-    expect(Object.keys(lead).sort()).toEqual(['GET', 'POST', 'dynamic', 'runtime'])
+    expect(Object.keys(lead).sort()).toEqual(['GET', 'POST', 'dynamic', 'maxDuration', 'runtime'])
     const leadGet = lead.GET()
     expect(leadGet.status).toBe(405)
     expect(await leadGet.text()).toBe('')

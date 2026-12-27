@@ -68,6 +68,8 @@ export async function processLeadAudit(input: {
   adminUrl: (leadId: string) => string
   model?: string | null
   log?: LogFn
+  /** Keeps the qualification and alert running after the response. Without it they are awaited. */
+  later?: (work: Promise<void>) => void
 }): Promise<LeadAuditResult> {
   const now = input.now ?? new Date()
   const log = input.log ?? (() => {})
@@ -162,104 +164,110 @@ export async function processLeadAudit(input: {
   }
 
   log('insert_ok', { lead_id: leadId, status: 'stored' })
-  const workflowId = await safe(() => repo.insertWorkflow({
-    tenant_id: tenantId,
-    lead_id: leadId,
-    workflow: 'lead_intake_v1',
-    status: 'stored',
-    step: 'form_submit',
-  }).then(row => row.id), log, 'workflow_failed')
-  await safe(() => repo.insertActivity({
-    tenant_id: tenantId,
-    lead_id: leadId,
-    type: 'form_submit',
-    payload: { source: 'site_form', consent_version: AUDIT_CONSENT_VERSION },
-  }), log, 'activity_failed')
+  // The lead is saved, so the visitor does not wait for Gemini or Telegram.
+  const work = followUp().catch(() => log('follow_up_failed', { lead_id: leadId }))
+  if (input.later) input.later(work)
+  else await work
+  return { status: 200, body: SUCCESS }
 
-  const qualifyInput: LeadQualifyInput = {
-    name: data.name,
-    company: data.businessName,
-    industry: blank(data.industry),
-    website: blank(data.website),
-    monthlyEnquiries: blank(data.monthlyEnquiries),
-    responseProcess: blank(data.responseProcess),
-    preferredDate: data.preferredDate || null,
-    preferredTime: data.preferredTime || null,
-  }
-
-  let qualification: QualifyResult
-  try {
-    qualification = await input.qualify(qualifyInput)
-  } catch {
-    qualification = { ok: false, error: 'exception' }
-  }
-
-  const link = input.adminUrl(leadId)
-  if (!qualification.ok) {
-    log('gemini_failed', { lead_id: leadId, code: qualification.status ?? null, step: 'gemini' })
+  async function followUp(): Promise<void> {
+    const workflowId = await safe(() => repo.insertWorkflow({
+      tenant_id: tenantId,
+      lead_id: leadId,
+      workflow: 'lead_intake_v1',
+      status: 'stored',
+      step: 'form_submit',
+    }).then(row => row.id), log, 'workflow_failed')
     await safe(() => repo.insertActivity({
       tenant_id: tenantId,
       lead_id: leadId,
-      type: 'qualification',
-      payload: { ok: false },
+      type: 'form_submit',
+      payload: { source: 'site_form', consent_version: AUDIT_CONSENT_VERSION },
     }), log, 'activity_failed')
-    if (workflowId) {
-      await safe(() => repo.updateWorkflow(workflowId, tenantId, {
-        status: 'failed',
-        step: 'gemini',
-        error: qualification.error.slice(0, 200),
-      }), log, 'workflow_failed')
+
+    const qualifyInput: LeadQualifyInput = {
+      name: data.name,
+      company: data.businessName,
+      industry: blank(data.industry),
+      website: blank(data.website),
+      monthlyEnquiries: blank(data.monthlyEnquiries),
+      responseProcess: blank(data.responseProcess),
+      preferredDate: data.preferredDate || null,
+      preferredTime: data.preferredTime || null,
     }
+
+    let qualification: QualifyResult
+    try {
+      qualification = await input.qualify(qualifyInput)
+    } catch {
+      qualification = { ok: false, error: 'exception' }
+    }
+
+    const link = input.adminUrl(leadId)
+    if (!qualification.ok) {
+      log('gemini_failed', { lead_id: leadId, code: qualification.status ?? null, step: 'gemini' })
+      await safe(() => repo.insertActivity({
+        tenant_id: tenantId,
+        lead_id: leadId,
+        type: 'qualification',
+        payload: { ok: false },
+      }), log, 'activity_failed')
+      if (workflowId) {
+        await safe(() => repo.updateWorkflow(workflowId, tenantId, {
+          status: 'failed',
+          step: 'gemini',
+          error: qualification.error.slice(0, 200),
+        }), log, 'workflow_failed')
+      }
+      await deliverAlert(repo, input.notify, log, {
+        tenantId,
+        leadId,
+        workflowId,
+        text: buildLeadAlert({
+          name: data.name,
+          company: data.businessName,
+          fit: null,
+          score: null,
+          summary: null,
+          adminUrl: link,
+          qualificationFailed: true,
+        }),
+        keepFailureStep: 'gemini',
+      })
+      return
+    }
+
+    const drafted = await storeDraft(repo, log, {
+      tenantId,
+      leadId,
+      model,
+      data: qualification.data,
+    })
+    if (!drafted) {
+      if (workflowId) {
+        await safe(() => repo.updateWorkflow(workflowId, tenantId, {
+          status: 'failed',
+          step: 'draft',
+          error: 'draft_insert_failed',
+        }), log, 'workflow_failed')
+      }
+    }
+
     await deliverAlert(repo, input.notify, log, {
       tenantId,
       leadId,
-      workflowId,
+      workflowId: drafted ? workflowId : null,
       text: buildLeadAlert({
         name: data.name,
         company: data.businessName,
-        fit: null,
-        score: null,
-        summary: null,
+        fit: qualification.data.fit,
+        score: qualification.data.score,
+        summary: qualificationSummary(qualification.data),
         adminUrl: link,
-        qualificationFailed: true,
       }),
-      keepFailureStep: 'gemini',
+      keepFailureStep: null,
     })
-    return { status: 200, body: SUCCESS }
   }
-
-  const drafted = await storeDraft(repo, log, {
-    tenantId,
-    leadId,
-    model,
-    data: qualification.data,
-  })
-  if (!drafted) {
-    if (workflowId) {
-      await safe(() => repo.updateWorkflow(workflowId, tenantId, {
-        status: 'failed',
-        step: 'draft',
-        error: 'draft_insert_failed',
-      }), log, 'workflow_failed')
-    }
-  }
-
-  await deliverAlert(repo, input.notify, log, {
-    tenantId,
-    leadId,
-    workflowId: drafted ? workflowId : null,
-    text: buildLeadAlert({
-      name: data.name,
-      company: data.businessName,
-      fit: qualification.data.fit,
-      score: qualification.data.score,
-      summary: qualificationSummary(qualification.data),
-      adminUrl: link,
-    }),
-    keepFailureStep: null,
-  })
-
-  return { status: 200, body: SUCCESS }
 }
 
 async function storeDraft(repo: InboundRepository, log: LogFn, input: {

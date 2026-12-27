@@ -1,3 +1,4 @@
+import { waitUntil } from '@vercel/functions'
 import { NextRequest, NextResponse } from 'next/server'
 import { clientsSupabaseConfigured, getClientsSupabase } from '@/lib/clients-supabase'
 import { qualifyLeadWithGemini } from '@/lib/gemini-lead'
@@ -10,6 +11,8 @@ import { auditAdminUrl, sendTelegramMessage } from '@/lib/telegram-notify'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+// Room for two Gemini attempts and the Telegram alert after the response.
+export const maxDuration = 60
 
 // In-memory limiter (per IP, max 3 requests per hour). Resets on cold start.
 // The durable counter in cytron-clients.rate_limits covers the next warm start.
@@ -43,10 +46,13 @@ export async function POST(req: NextRequest) {
     qualify: lead => qualifyLeadWithGemini(lead, {
       apiKey: process.env.GEMINI_API_KEY,
       model: process.env.GEMINI_MODEL,
+      timeoutMs: 15_000,
+      maxAttempts: 2,
     }),
     notify: text => sendTelegramMessage(text),
     hashIp: value => (secret ? hashIp(value, secret) : null),
     adminUrl: id => auditAdminUrl(id, req.nextUrl.origin),
+    later: waitUntil,
     log: (event, fields) => logRoute('[lead-audit]', event, { ...fields, duration_ms: Date.now() - started }),
   })
 
