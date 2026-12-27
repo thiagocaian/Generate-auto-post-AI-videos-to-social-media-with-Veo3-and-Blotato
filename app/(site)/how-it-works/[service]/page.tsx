@@ -9,8 +9,8 @@ export function generateStaticParams() {
   return SERVICE_SLUGS.map((service) => ({ service }));
 }
 
-export function generateMetadata({ params }: { params: { service: string } }): Metadata {
-  const s = getServiceDetail(params.service);
+export async function generateMetadata({ params }: { params: Promise<{ service: string }> }): Promise<Metadata> {
+  const s = getServiceDetail((await params).service);
   if (!s) return {};
   return {
     title: s.metaTitle,
@@ -20,8 +20,8 @@ export function generateMetadata({ params }: { params: { service: string } }): M
   };
 }
 
-export default function Page({ params }: { params: { service: string } }) {
-  const s = getServiceDetail(params.service);
+export default async function Page({ params }: { params: Promise<{ service: string }> }) {
+  const s = getServiceDetail((await params).service);
   if (!s) notFound();
   return <ServiceDetailPage service={s} />;
 }

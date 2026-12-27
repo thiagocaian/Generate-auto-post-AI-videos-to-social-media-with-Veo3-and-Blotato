@@ -13,7 +13,7 @@ function repoOrNull() {
   return createClientsRepository(getClientsSupabase())
 }
 
-export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireClientsAdmin()
   if (!auth.ok) return auth.response
   const repo = repoOrNull()
@@ -21,11 +21,11 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     logRoute('[admin/audits]', 'not_configured')
     return NextResponse.json({ error: 'Could not load the audit request' }, { status: 500 })
   }
-  const result = await getAdminAudit(repo, params.id, auth.email)
+  const result = await getAdminAudit(repo, (await params).id, auth.email)
   return NextResponse.json(result.body, { status: result.status })
 }
 
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireClientsAdmin()
   if (!auth.ok) return auth.response
   const repo = repoOrNull()
@@ -38,7 +38,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   } catch {
     jsonOk = false
   }
-  const result = await patchAdminAudit(repo, params.id, raw, jsonOk)
+  const result = await patchAdminAudit(repo, (await params).id, raw, jsonOk)
   return NextResponse.json(result.body, { status: result.status })
 }
 

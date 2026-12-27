@@ -100,8 +100,8 @@ describe("protected app routes", () => {
     }
   });
 
-  it("keeps the middleware matcher aligned with the protected prefixes", () => {
-    const src = readFileSync(path.join(root, "middleware.ts"), "utf8");
+  it("keeps the proxy matcher aligned with the protected prefixes", () => {
+    const src = readFileSync(path.join(root, "proxy.ts"), "utf8");
     const matcher = src.slice(src.indexOf("export const config"));
     expect(matcher).toContain("'/login'");
     expect(matcher).toContain("'/auth/signout'");

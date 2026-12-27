@@ -8,8 +8,9 @@ import { postReviewSchema } from '@/lib/portal/validation'
 
 export const dynamic = 'force-dynamic'
 
-export async function PATCH(request: Request, context: { params: { id: string } }) {
-  if (isSamplePostId(context.params.id)) {
+export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params
+  if (isSamplePostId(id)) {
     return NextResponse.json({ error: 'Example posts are not saved.' }, { status: 400 })
   }
 
@@ -29,7 +30,7 @@ export async function PATCH(request: Request, context: { params: { id: string } 
   const { data: row } = await supabase
     .from('scheduled_posts')
     .select('id, status, platforms, is_sample')
-    .eq('id', context.params.id)
+    .eq('id', id)
     .eq('client_id', user.id)
     .maybeSingle()
 
@@ -51,7 +52,7 @@ export async function PATCH(request: Request, context: { params: { id: string } 
   const updated = await supabase
     .from('scheduled_posts')
     .update(decision.patch)
-    .eq('id', context.params.id)
+    .eq('id', id)
     .eq('client_id', user.id)
     .select('id, status')
     .maybeSingle()

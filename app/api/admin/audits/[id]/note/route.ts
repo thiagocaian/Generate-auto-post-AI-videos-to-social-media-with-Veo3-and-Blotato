@@ -7,7 +7,7 @@ import { createClientsRepository } from '@/lib/inbound/clients-repository'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireClientsAdmin()
   if (!auth.ok) return auth.response
   if (!clientsSupabaseConfigured()) {
@@ -20,6 +20,6 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   } catch {
     jsonOk = false
   }
-  const result = await addAdminNote(createClientsRepository(getClientsSupabase()), params.id, raw, jsonOk)
+  const result = await addAdminNote(createClientsRepository(getClientsSupabase()), (await params).id, raw, jsonOk)
   return NextResponse.json(result.body, { status: result.status })
 }
