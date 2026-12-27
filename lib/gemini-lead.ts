@@ -102,6 +102,7 @@ export async function qualifyLeadWithGemini(input: LeadQualifyInput, options: {
   fetchImpl?: typeof fetch
   sleep?: (ms: number) => Promise<void>
   timeoutMs?: number
+  maxAttempts?: number
 }): Promise<QualifyResult> {
   const apiKey = options.apiKey?.trim()
   const model = options.model?.trim()
@@ -110,6 +111,7 @@ export async function qualifyLeadWithGemini(input: LeadQualifyInput, options: {
   const fetchImpl = options.fetchImpl ?? fetch
   const sleep = options.sleep ?? ((ms: number) => new Promise(resolve => setTimeout(resolve, ms)))
   const timeoutMs = options.timeoutMs ?? 20_000
+  const maxAttempts = options.maxAttempts ?? MAX_ATTEMPTS
   let lastStatus = 0
 
   const lead = {
@@ -124,7 +126,7 @@ export async function qualifyLeadWithGemini(input: LeadQualifyInput, options: {
     prompt_version: LEAD_PROMPT_VERSION,
   }
 
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     if (attempt > 1) await sleep(RETRY_DELAYS_MS[attempt - 2] ?? 16_000)
     try {
       const response = await fetchImpl(

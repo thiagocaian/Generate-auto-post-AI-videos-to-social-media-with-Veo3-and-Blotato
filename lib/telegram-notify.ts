@@ -72,6 +72,7 @@ export async function sendTelegramMessage(text: string, options?: {
       text: text.slice(0, 500),
       disable_web_page_preview: true,
     }),
+    signal: AbortSignal.timeout(10_000),
   })
   if (!response.ok) throw new Error(`Telegram HTTP ${response.status}`)
 }
