@@ -17,8 +17,8 @@ describe('retired field-service routes', () => {
     expect(isRetiredAppPath('/warehouse/pick')).toBe(true)
   })
 
-  it('is redirected from middleware after the session check', () => {
-    const src = readFileSync(path.resolve(__dirname, '../../middleware.ts'), 'utf8')
+  it('is redirected from the proxy after the session check', () => {
+    const src = readFileSync(path.resolve(__dirname, '../../proxy.ts'), 'utf8')
     expect(src).toContain('isRetiredAppPath')
     const redirectAt = src.indexOf('isRetiredAppPath(pathname)')
     const sessionAt = src.indexOf('supabase.auth.getUser()')

@@ -5,7 +5,7 @@ import { PORTAL_BUCKET } from '@/lib/portal/files'
 
 export const dynamic = 'force-dynamic'
 
-export async function DELETE(_request: Request, context: { params: { id: string } }) {
+export async function DELETE(_request: Request, context: { params: Promise<{ id: string }> }) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !key) return NextResponse.json({ error: 'Sign-in is not available right now.' }, { status: 503 })
@@ -17,7 +17,7 @@ export async function DELETE(_request: Request, context: { params: { id: string 
   const { data: media } = await supabase
     .from('content_submission_media')
     .select('id, storage_path, submission_id')
-    .eq('id', context.params.id)
+    .eq('id', (await context.params).id)
     .maybeSingle()
   if (!media) return NextResponse.json({ error: 'File not found' }, { status: 404 })
 

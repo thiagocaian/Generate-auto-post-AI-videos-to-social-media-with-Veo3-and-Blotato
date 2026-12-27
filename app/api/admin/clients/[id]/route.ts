@@ -6,7 +6,7 @@ import { clientsStore } from '@/lib/clients/store'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-type RouteContext = { params: { id: string } }
+type RouteContext = { params: Promise<{ id: string }> }
 
 function failure(status: number, error: string) {
   return NextResponse.json({ error }, { status })
@@ -20,7 +20,7 @@ function parseId(id: string) {
 export async function GET(_req: NextRequest, { params }: RouteContext) {
   const auth = await requireClientsAdmin()
   if (!auth.ok) return auth.response
-  const id = parseId(params.id)
+  const id = parseId((await params).id)
   if (!id) return failure(400, 'Invalid client id')
 
   try {
@@ -35,7 +35,7 @@ export async function GET(_req: NextRequest, { params }: RouteContext) {
 export async function PATCH(req: NextRequest, { params }: RouteContext) {
   const auth = await requireClientsAdmin()
   if (!auth.ok) return auth.response
-  const id = parseId(params.id)
+  const id = parseId((await params).id)
   if (!id) return failure(400, 'Invalid client id')
 
   let body: unknown
@@ -57,7 +57,7 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
 export async function DELETE(_req: NextRequest, { params }: RouteContext) {
   const auth = await requireClientsAdmin()
   if (!auth.ok) return auth.response
-  const id = parseId(params.id)
+  const id = parseId((await params).id)
   if (!id) return failure(400, 'Invalid client id')
 
   try {

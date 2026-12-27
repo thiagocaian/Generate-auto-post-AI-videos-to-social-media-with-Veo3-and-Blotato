@@ -1,7 +1,7 @@
 import { SERVICE_PATHS } from "@/lib/how-it-works-services";
 
 // Public marketing routes. Shared by the nav, the page transitions, the
-// background switch and the auth middleware so they never drift apart.
+// background switch and the auth proxy (proxy.ts) so they never drift apart.
 
 export const NAV_LINKS = [
   { label: "Website security", href: "/website-security" },

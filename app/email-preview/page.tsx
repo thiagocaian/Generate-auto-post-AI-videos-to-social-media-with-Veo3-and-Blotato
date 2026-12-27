@@ -1,8 +1,8 @@
 import { welcomeEarlyAccessEmail } from '@/lib/email/templates/welcome-early-access'
 import { accessGrantedEmail } from '@/lib/email/templates/access-granted'
 
-export default function EmailPreviewPage({ searchParams }: { searchParams: { template?: string } }) {
-  const template = searchParams.template || 'welcome'
+export default async function EmailPreviewPage({ searchParams }: { searchParams: Promise<{ template?: string }> }) {
+  const template = (await searchParams).template || 'welcome'
 
   let html = ''
   let subject = ''

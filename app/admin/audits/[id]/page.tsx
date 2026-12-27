@@ -1,6 +1,6 @@
 'use client'
 
-import { FormEvent, useCallback, useEffect, useState } from 'react'
+import { FormEvent, use, useCallback, useEffect, useState } from 'react'
 
 type Activity = { id: string; type: string; payload: unknown; createdAt: string }
 
@@ -31,7 +31,8 @@ type AuditDetail = {
   activities: Activity[]
 }
 
-export default function AdminAuditDetailPage({ params }: { params: { id: string } }) {
+export default function AdminAuditDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params)
   const [audit, setAudit] = useState<AuditDetail | null>(null)
   const [loading, setLoading] = useState(true)
   const [denied, setDenied] = useState(false)
@@ -41,7 +42,7 @@ export default function AdminAuditDetailPage({ params }: { params: { id: string 
   const [saving, setSaving] = useState(false)
 
   const load = useCallback(async () => {
-    const response = await fetch(`/api/admin/audits/${params.id}`, { cache: 'no-store' })
+    const response = await fetch(`/api/admin/audits/${id}`, { cache: 'no-store' })
     if (response.status === 401 || response.status === 403) {
       setDenied(true)
       return
@@ -50,7 +51,7 @@ export default function AdminAuditDetailPage({ params }: { params: { id: string 
     if (!response.ok) throw new Error(typeof body.error === 'string' ? body.error : 'Could not load the audit request')
     setAudit(body.audit)
     setDenied(false)
-  }, [params.id])
+  }, [id])
 
   useEffect(() => {
     load().catch(err => setError(err instanceof Error ? err.message : 'Could not load the audit request')).finally(() => setLoading(false))
@@ -62,7 +63,7 @@ export default function AdminAuditDetailPage({ params }: { params: { id: string 
     setSaving(true)
     setError('')
     try {
-      const response = await fetch(`/api/admin/audits/${params.id}`, {
+      const response = await fetch(`/api/admin/audits/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ notes: note.trim() }),
@@ -86,7 +87,7 @@ export default function AdminAuditDetailPage({ params }: { params: { id: string 
     setSaving(true)
     setError('')
     try {
-      const response = await fetch(`/api/admin/audits/${params.id}`, {
+      const response = await fetch(`/api/admin/audits/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'archived' }),
