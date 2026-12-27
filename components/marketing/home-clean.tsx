@@ -228,7 +228,6 @@ export default function HomeClean() {
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:pb-28 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
           <div className="flex flex-col items-start gap-6">
-            <p className={`cytron-rise ${eyebrow}`} style={{ color: ACCENT }}>WEBSITE SECURITY · GOLD COAST</p>
             <h1 className="cytron-rise text-[40px] font-bold leading-[1.06] tracking-tight sm:text-[60px]" style={{ animationDelay: "0.08s" }}>
               Find the gaps in your website <span style={{ color: ACCENT }}>before attackers do</span>.
             </h1>
