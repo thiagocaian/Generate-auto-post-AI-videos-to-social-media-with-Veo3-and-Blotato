@@ -4,5 +4,10 @@
       "path": "/api/internal/supabase-keepalive",
       "schedule": "0 20 * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "site/website-security-focus": false
+    }
+  }
 }
