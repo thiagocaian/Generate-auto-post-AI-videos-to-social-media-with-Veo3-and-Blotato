@@ -8,22 +8,20 @@ import { LaptopShield } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
 
 /*
- * Security services (Dec 2026). Layout follows established security sites (Vanta, Wiz,
- * Detectify): a dark hero with a product visual, then a bento of four large cards where
- * the product preview carries the message and the text is a title plus one line.
- * No chip lists, no icon tiles, one accent colour; status colours only inside previews.
+ * Security services (Dec 2026 menu). One section per service in the "Services ▾" dropdown, in the same order
+ * and with the anchors it links to: #check, #email, #remediation, #pentest, then #how for "How we work".
  *
- * Services Cytron sells (confirmed by the owner, Dec 2026): the passive Website Security
- * Check, the Authorized Web Application Penetration Test and Remediation & Retest, plus
- * email protection and monitoring as add-ons. Automation gets one line at the end.
+ * Copy approved by the owner (Dec 2026). Thread: find the gaps, fix them, prove they're fixed.
+ * Sold today: the passive Website Security Check, Email Protection, and Remediation & Retest of what those
+ * find. The penetration test is by enquiry only (no coverage list, no promises about what it includes) until
+ * the contract and insurance are in place. Ongoing monitoring is not offered.
  *
- * Claims: the check is passive (public pages and DNS only); the pentest is active and
- * only runs with written authorisation and an agreed scope. Do not add prices, client
- * numbers, past engagements, response times or certifications that Cytron has not
- * confirmed. The terminal and previews are labelled as examples.
+ * Claims: the check is passive (public pages and DNS only) and is never called a pentest. Do not add prices,
+ * client numbers, past engagements, response times or certifications that Cytron has not confirmed. The
+ * previews are labelled as examples.
  */
 
-const ACCENT = "#3f37a2";
+const ACCENT = "#5a3fd1";
 const MONO = MONO_LABEL;
 
 /* ---------------- bento previews ---------------- */
@@ -70,59 +68,29 @@ function EmailPreview() {
   );
 }
 
-function MonitorPreview() {
-  const pts = [12, 14, 13, 15, 14, 16, 15, 15, 9, 15, 16, 16];
-  const max = 18;
-  const path = pts.map((v, i) => `${i === 0 ? "M" : "L"}${(i / (pts.length - 1)) * 300},${60 - (v / max) * 56}`).join(" ");
-  return (
-    <PreviewFrame>
-      <div className="mb-2 flex items-baseline justify-between">
-        <span className="text-[13px] font-semibold text-[#111827]">Watching</span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-700"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />live</span>
-      </div>
-      <svg viewBox="0 0 300 64" className="h-16 w-full" aria-hidden="true">
-        <path d={path} fill="none" stroke={ACCENT} strokeWidth="2" strokeLinejoin="round" />
-        <circle cx={(8 / 11) * 300} cy={60 - (9 / max) * 56} r="4" fill="#F43F5E" />
-      </svg>
-      <p className="mt-2 text-[12px] text-[#374151]"><span className="font-semibold text-[#111827]">Alert:</span> new file visible to the public</p>
-    </PreviewFrame>
-  );
-}
-
-const SEV: Record<"High" | "Med" | "Low", string> = {
-  High: "bg-rose-50 text-rose-700 ring-rose-200",
-  Med: "bg-amber-50 text-amber-800 ring-amber-200",
-  Low: "bg-slate-100 text-slate-600 ring-slate-200",
-};
-
-function PentestPreview() {
-  const rows: ["High" | "Med" | "Low", string, string][] = [
-    ["High", "View other users' orders", "A01"],
-    ["Med", "Session never ends", "A07"],
-    ["Low", "Error pages leak details", "A05"],
-  ];
+function ScopePreview() {
+  const rows: [string, string][] = [["Written authorisation", "signed"], ["Agreed scope", "in writing"], ["Testing", "only then"]];
   return (
     <PreviewFrame>
       <div className="mb-3 flex items-baseline justify-between">
-        <span className="text-[13px] font-semibold text-[#111827]">Findings</span>
-        <span className="font-mono text-[11px] text-[#6B7280]">authorised · in scope</span>
+        <span className="text-[13px] font-semibold text-[#111827]">Before any test</span>
+        <span className="font-mono text-[11px] text-[#6B7280]">by enquiry</span>
       </div>
-      <ul className="divide-y divide-[#F0F1F5]">
-        {rows.map(([sev, t, ref]) => (
-          <li key={t} className="flex items-center gap-2.5 py-2">
-            <span className={`w-11 shrink-0 rounded px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold uppercase ring-1 ring-inset ${SEV[sev]}`}>{sev}</span>
-            <span className="truncate text-[12.5px] text-[#374151]">{t}</span>
-            <span className="ml-auto font-mono text-[10.5px] text-[#9CA3AF]">{ref}</span>
+      <ol className="space-y-2">
+        {rows.map(([t, v], i) => (
+          <li key={t} className="flex items-center gap-3 rounded-md bg-[#F7F7FB] px-2.5 py-2 text-[12.5px] text-[#374151]">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00e0b4] font-mono text-[10px] font-bold text-white">{i + 1}</span>
+            {t}
+            <span className="ml-auto font-mono text-[10.5px] text-[#6B7280]">{v}</span>
           </li>
         ))}
-      </ul>
-      <p className="mt-2 text-[11.5px] text-[#6B7280]">Evidence and a fix for every finding</p>
+      </ol>
     </PreviewFrame>
   );
 }
 
 function RetestPreview() {
-  const rows: [string, boolean][] = [["Orders exposed", true], ["Email in your name", true], ["Session never ends", false]];
+  const rows: [string, boolean][] = [["Email in your name", true], ["Browser protections", true], ["Old software on show", false]];
   return (
     <PreviewFrame>
       <div className="mb-2 grid grid-cols-[1fr_56px_56px] gap-2 font-mono text-[10px] uppercase tracking-wider text-[#9CA3AF]">
@@ -142,29 +110,80 @@ function RetestPreview() {
   );
 }
 
-const SERVICES = [
-  { id: "check", tag: "01 · Assess", t: "Website Security Check", d: "A passive look at what your site shows the internet. No attack, no login.", href: "/website-security", link: "What we check", ui: <AssessPreview /> },
-  { id: "pentest", tag: "02 · Test", t: "Authorized Penetration Test", d: "We test your web app like a real attacker would, only with your written OK.", href: "/contact", link: "Scope a pentest", ui: <PentestPreview /> },
-  { id: "retest", tag: "03 · Fix", t: "Remediation & Retest", d: "We help you fix every finding, then test again to prove it's closed.", href: "/contact", link: "Get help fixing", ui: <RetestPreview /> },
-];
+type Service = {
+  id: string;
+  tag: string;
+  t: string;
+  hook: string;
+  body: string[];
+  get: string;
+  goodFor?: string;
+  cta: { href: string; label: string };
+  more?: { href: string; label: string };
+  ui: React.ReactNode;
+};
 
-const ADDONS = [
-  { id: "email", tag: "Add-on · Email", t: "Email protection", d: "Stop scammers sending fake invoices in your name.", ui: <EmailPreview /> },
-  { id: "monitoring", tag: "Add-on · Watch", t: "Ongoing monitoring", d: "We keep watching and tell you when something changes.", ui: <MonitorPreview /> },
+const SERVICES: Service[] = [
+  {
+    id: "check",
+    tag: "01 · Check",
+    t: "Website Security Check",
+    hook: "See your website the way attackers do.",
+    body: [
+      "We look at what your site shows the internet: your connection, your settings, your email records and the software on show.",
+      "No login, no attack, nothing changed.",
+    ],
+    get: "A plain-English report. What's protected, what isn't, and what to fix first.",
+    goodFor: "Online stores, booking sites, any business that takes customer details.",
+    cta: { href: "/contact", label: "Request a security check" },
+    more: { href: "/website-security", label: "What we check" },
+    ui: <AssessPreview />,
+  },
+  {
+    id: "email",
+    tag: "02 · Email",
+    t: "Email Protection",
+    hook: "Stop scammers sending invoices in your name.",
+    body: ["We check SPF, DKIM and DMARC, then show you or your IT person how to fix them."],
+    get: "A clear yes or no for each record, and the exact change to make.",
+    cta: { href: "/contact", label: "Check my email" },
+    ui: <EmailPreview />,
+  },
+  {
+    id: "remediation",
+    tag: "03 · Fix",
+    t: "Remediation & Retest",
+    hook: "Fixed means tested again.",
+    body: ["We help you or your developer fix what the check found, then check again to prove each gap is closed."],
+    get: "A short before-and-after report.",
+    cta: { href: "/contact", label: "Get help fixing" },
+    ui: <RetestPreview />,
+  },
+  {
+    id: "pentest",
+    tag: "04 · By enquiry",
+    t: "Penetration Test",
+    hook: "Need deeper testing? Let's talk first.",
+    body: [
+      "For web apps with logins, customer accounts or payments, a penetration test goes further: we test the app the way a real attacker would.",
+      "We only start with written authorisation and an agreed scope, so nothing is tested without your OK.",
+    ],
+    get: "A conversation first, then a written scope you approve.",
+    cta: { href: "/contact", label: "Ask about a penetration test" },
+    ui: <ScopePreview />,
+  },
 ];
-
-const PENTEST_SCOPE = ["OWASP Top 10 and WSTG", "Login and sessions", "Access control (IDOR, roles)", "APIs", "File uploads", "Business logic"];
 
 const STEPS = [
-  { t: "You say yes", d: "Written permission and scope." },
-  { t: "We test", d: "Passive check or full pentest." },
-  { t: "You fix", d: "Clear plan, top fix first." },
-  { t: "We retest", d: "Proof that each fix works." },
+  { t: "You say yes", d: "Written permission and an agreed scope." },
+  { t: "We check", d: "From the outside, nothing changed." },
+  { t: "You fix", d: "A clear plan, top fix first." },
+  { t: "We check again", d: "Proof that each fix works." },
 ];
 
 const PRINCIPLES = [
   { t: "Permission first", d: "Nothing starts without your written OK." },
-  { t: "Agreed scope", d: "We only test what you approve. No destructive tests." },
+  { t: "Agreed scope", d: "We only look at what you approve." },
   { t: "Human reviewed", d: "A person checks every report." },
   { t: "Honest limits", d: "Unknown is marked unknown, not safe." },
 ];
@@ -174,69 +193,61 @@ export default function ServicesPage() {
     <div>
       <PageIntro
         eyebrow="Security services"
-        title={<>Find the gaps.<br />Close them.<br /><Accent>Keep them closed.</Accent></>}
-        lead="Website security for small businesses on the Gold Coast, explained in plain English."
+        title={<>Find the gaps.<br />Fix them.<br /><Accent>Prove they&apos;re fixed.</Accent></>}
+        lead="Website security for Australian small businesses, explained in plain English."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#services">See services</SecondaryLink></>}
         aside={<LaptopShield className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
-      {/* Bento */}
+      {/* The four services, in the same order as the "Services ▾" menu */}
       <section id="services" className="scroll-mt-20 bg-white py-24 sm:py-28">
         <div className="mx-auto max-w-6xl px-5">
-          <SectionHead kicker="What we do" title="Find it. Test it. Fix it. Prove it." />
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          <SectionHead kicker="What we do" title="Find the gaps. Fix them. Prove they're fixed." />
+          <div className="mt-14 space-y-5">
             {SERVICES.map((s, i) => (
-              <Reveal key={s.id} delay={i * 0.06} className="h-full">
-                <article id={s.id} className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white transition-colors hover:border-[#00e0b4]">
-                  <div className="flex h-64 items-center justify-center bg-[#F5F5FA] px-5 transition-colors group-hover:bg-[#F1F0FB]">{s.ui}</div>
-                  <div className="flex flex-1 flex-col p-7">
+              <Reveal key={s.id} delay={0.04}>
+                <article id={s.id} className="grid scroll-mt-28 overflow-hidden rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white transition-colors hover:border-[#00e0b4] lg:grid-cols-[1.25fr_1fr]">
+                  <div className={`p-7 sm:p-9 ${i % 2 ? "lg:order-2" : ""}`}>
                     <p className={MONO} style={{ color: ACCENT }}>{s.tag}</p>
-                    <h3 className="mt-3 text-[21px] font-semibold tracking-tight text-[#0B0B1A]">{s.t}</h3>
-                    <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#4B5563]">{s.d}</p>
-                    <a href={s.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B0B1A] underline-offset-4 hover:underline">
-                      {s.link}<ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </a>
+                    <h3 className="mt-3 text-[24px] font-semibold tracking-tight text-[#0B0B1A]">{s.t}</h3>
+                    <p className="mt-2 text-[18px] font-semibold text-[#5a3fd1]">{s.hook}</p>
+                    <div className="mt-4 space-y-2 text-[15px] leading-relaxed text-[#4B5563]">
+                      {s.body.map((line) => <p key={line}>{line}</p>)}
+                    </div>
+                    <dl className="mt-5 space-y-3 text-[15px] leading-relaxed">
+                      <div>
+                        <dt className="font-semibold text-[#0B0B1A]">What you get</dt>
+                        <dd className="text-[#4B5563]">{s.get}</dd>
+                      </div>
+                      {s.goodFor && (
+                        <div>
+                          <dt className="font-semibold text-[#0B0B1A]">Good for</dt>
+                          <dd className="text-[#4B5563]">{s.goodFor}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                      <PrimaryLink href={s.cta.href}>{s.cta.label}</PrimaryLink>
+                      {s.more && (
+                        <a href={s.more.href} className="group inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-[#0B0B1A] underline-offset-4 hover:underline">
+                          {s.more.label}<ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
+                  <div className={`flex min-h-56 items-center justify-center bg-[#F2FDF9] p-6 ${i % 2 ? "lg:order-1" : ""}`}>{s.ui}</div>
                 </article>
               </Reveal>
             ))}
           </div>
-
-          {/* What the pentest covers */}
-          <Reveal className="mt-5">
-            <div className="flex flex-col gap-5 rounded-[20px] bg-[#5a3fd1] p-7 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-sm">
-                <p className={MONO} style={{ color: "#a5a0ff" }}>Pentest coverage</p>
-                <p className="mt-2 text-[15px] text-white/70">Every finding comes with evidence, severity and a fix. Then we retest.</p>
-              </div>
-              <ul className="flex flex-wrap gap-2">
-                {PENTEST_SCOPE.map((x) => <li key={x} className="rounded-md border border-white/15 px-3 py-1.5 font-mono text-[12px] text-white/85">{x}</li>)}
-              </ul>
-            </div>
-          </Reveal>
-
-          {/* Add-ons */}
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            {ADDONS.map((a, i) => (
-              <Reveal key={a.id} delay={i * 0.06} className="h-full">
-                <article id={a.id} className="flex h-full scroll-mt-24 flex-col gap-6 rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 sm:flex-row sm:items-center">
-                  <div className="flex-1">
-                    <p className={MONO} style={{ color: ACCENT }}>{a.tag}</p>
-                    <h3 className="mt-3 text-[19px] font-semibold tracking-tight text-[#0B0B1A]">{a.t}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#4B5563]">{a.d}</p>
-                  </div>
-                  <div className="sm:w-[230px] sm:shrink-0 [&>div]:max-w-none">{a.ui}</div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <p className="mt-5 text-[13px] text-[#6B7280]">Previews are examples, not real client results.</p>
         </div>
       </section>
 
       {/* Process */}
-      <section className="border-y border-[#ECEDF2] bg-[#FAFAFC] py-20">
+      <section id="how" className="scroll-mt-24 border-y border-[#ECEDF2] bg-[#FAFAFC] py-20">
         <div className="mx-auto max-w-6xl px-5">
-          <p className={MONO} style={{ color: ACCENT }}>How it works</p>
+          <p className={MONO} style={{ color: ACCENT }}>How we work</p>
           <div className="mt-10"><StepRow steps={STEPS} /></div>
         </div>
       </section>

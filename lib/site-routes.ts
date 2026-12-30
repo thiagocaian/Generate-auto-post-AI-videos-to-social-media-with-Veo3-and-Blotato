@@ -13,14 +13,25 @@ export const NAV_LINKS = [
 ] as const;
 
 /**
- * Header / mobile-menu items: security services first; automation is reached from /services. NAV_LINKS stays as the
- * full page list (footer, sitemap, route list), so every automation page remains linked.
+ * Header / mobile-menu items (Dec 2026 menu): "Services" opens SERVICE_MENU; the other three are plain links.
+ * Automation is not in the header; NAV_LINKS stays as the full page list (footer, sitemap, route list).
  */
 export const HEADER_LINKS: readonly { label: string; href: string }[] = [
   { label: "Services", href: "/services" },
-  { label: "Security check", href: "/website-security" },
+  { label: "How we work", href: "/services#how" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
+];
+
+/**
+ * The "Services" dropdown: only the security services Cytron sells today, in this order. The penetration test is
+ * offered by enquiry until the contract and insurance are in place (AGENTS.md, "Claims on the site").
+ */
+export const SERVICE_MENU: readonly { label: string; href: string; note: string }[] = [
+  { label: "Website Security Check", href: "/website-security", note: "See what your site shows the internet" },
+  { label: "Email Protection", href: "/services#email", note: "Stop fake invoices in your name" },
+  { label: "Remediation & Retest", href: "/services#remediation", note: "Fix the gaps, then check again" },
+  { label: "Penetration Test", href: "/services#pentest", note: "Deeper testing, by enquiry" },
 ];
 
 /** Contact link that opens the form on the automation option (security is the default). */
@@ -28,7 +39,7 @@ export const AUTOMATION_CONTACT_HREF = "/contact?topic=automation";
 
 /** Which header item is active. Automation pages light up "Services", where they are linked from. */
 export function headerActiveHref(pathname: string): string | null {
-  if (/^\/(how-it-works|use-cases)(\/|$)/.test(pathname)) return "/services";
+  if (/^\/(how-it-works|use-cases|website-security)(\/|$)/.test(pathname)) return "/services";
   const hit = HEADER_LINKS.find((l) => pathname === l.href || pathname.startsWith(l.href + "/"));
   return hit ? hit.href : null;
 }

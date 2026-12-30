@@ -58,14 +58,18 @@ Vercel in production). Names used: `NEXT_PUBLIC_SUPABASE_URL`,
   component or anything under `"use client"`.
 
 ## Claims on the site
-Security services sold today (in this order):
+Security services, in the order of the "Services ▾" menu (Dec 2026):
 1. **Website Security Check** — passive: public pages and DNS only, no login,
    no attack, nothing changed. Never call this check a penetration test.
-2. **Authorized Web Application Penetration Test** — active testing (OWASP
-   Top 10 / WSTG, auth, sessions, access control, APIs, uploads, business
-   logic), only with written authorisation and an agreed scope.
-3. **Remediation & Retest** — help fixing findings, then test again.
-Add-ons: email protection (SPF/DKIM/DMARC) and ongoing monitoring.
+2. **Email Protection** — SPF, DKIM and DMARC: a yes or no per record and the
+   exact change to make.
+3. **Remediation & Retest** — help fixing what the check and email review
+   found, then check again. Only for those findings for now.
+4. **Penetration Test — by enquiry only.** Active testing, only with written
+   authorisation and an agreed scope. Until the owner confirms a contract and
+   insurance, do not list what it covers (OWASP/WSTG, APIs…) or promise
+   evidence, severity or retests for it.
+Ongoing monitoring is **not** offered: do not put it back on the site.
 
 - Do not add prices, client numbers, past engagements, response times or
   certifications the owner has not confirmed.
