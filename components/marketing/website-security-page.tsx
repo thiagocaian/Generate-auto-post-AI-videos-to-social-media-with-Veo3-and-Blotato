@@ -3,6 +3,7 @@
 import React from "react";
 import { Accent } from "@/components/site";
 import { CtaBand, CODE_LABEL, MONO_LABEL, ACCENT, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow, TerminalFrame } from "@/components/marketing/page-kit";
+import { DeskCheck } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
 
 /*
@@ -43,6 +44,7 @@ export default function WebsiteSecurityPage() {
         title={<>Know what your website <Accent>shows to strangers</Accent>.</>}
         lead="We look at your site from the outside, like anyone on the internet can. You get a plain-English answer: what's protected, what isn't, what to fix first."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#checks">What we check</SecondaryLink></>}
+        aside={<DeskCheck className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
       <section id="checks" className="scroll-mt-20 bg-white py-24 sm:py-28">
@@ -51,7 +53,7 @@ export default function WebsiteSecurityPage() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {CHECKS.map((c, i) => (
               <Reveal key={c.t} delay={(i % 3) * 0.06} className="h-full">
-                <article className="flex h-full flex-col rounded-[20px] border border-[#E6E7EE] bg-white p-7 transition-colors hover:border-[#C9C6F2]">
+                <article className="flex h-full flex-col rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 transition-colors hover:border-[#00e0b4]">
                   <p className={MONO_LABEL} style={{ color: ACCENT }}>0{i + 1} · {c.tag}</p>
                   <h3 className="mt-3 text-[20px] font-semibold tracking-tight text-[#0B0B1A]">{c.t}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-[#4B5563]">{c.d}</p>

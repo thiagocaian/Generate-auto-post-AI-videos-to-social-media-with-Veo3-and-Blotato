@@ -119,6 +119,19 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
     if (params.get("topic") === "automation") setTopic("automation");
     const fromHero = params.get("email");
     if (fromHero) setForm((prev) => (prev.email ? prev : { ...prev, email: fromHero.slice(0, 200) }));
+    // Home hero form (home-clean.tsx) leaves website + email in sessionStorage, never in the URL.
+    try {
+      const raw = sessionStorage.getItem("cytron-hero-prefill");
+      if (raw) {
+        sessionStorage.removeItem("cytron-hero-prefill");
+        const v = JSON.parse(raw) as { website?: unknown; email?: unknown };
+        const website = typeof v.website === "string" ? v.website.slice(0, 200) : "";
+        const email = typeof v.email === "string" ? v.email.slice(0, 200) : "";
+        setForm((prev) => ({ ...prev, website: prev.website || website, email: prev.email || email }));
+      }
+    } catch {
+      /* storage blocked or bad JSON: start empty */
+    }
   }, []);
 
   const submit = async (e: React.FormEvent) => {
@@ -276,7 +289,7 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
             </div>
             {error && <p role="alert" aria-live="polite" className="text-sm font-medium text-red-700">{error}</p>}
             <p role="status" aria-live="polite" className="sr-only">{status === "loading" ? "Sending your request..." : ""}</p>
-            <button type="submit" disabled={status === "loading"} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#3f37a2] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#352e8c] disabled:opacity-60">
+            <button type="submit" disabled={status === "loading"} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#5a3fd1] py-3 text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#4a31b8] disabled:opacity-60">
               {status === "loading" ? "Sending..." : <>{copy.submit} <ArrowRight size={17} /></>}
             </button>
             {preview && <p className="text-center text-xs text-[#4b5067]">Sketch only — this form does not send a request.</p>}

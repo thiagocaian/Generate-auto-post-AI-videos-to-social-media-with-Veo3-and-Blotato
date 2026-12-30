@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import { Accent } from "@/components/site";
 import { CtaBand, MONO_LABEL, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow } from "@/components/marketing/page-kit";
+import { LaptopShield } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
 
 /*
@@ -30,7 +31,7 @@ const MONO = MONO_LABEL;
 const DOT: Record<"ok" | "warn" | "bad", string> = { ok: "bg-emerald-500", warn: "bg-amber-400", bad: "bg-rose-500" };
 
 function PreviewFrame({ children }: { children: React.ReactNode }) {
-  return <div className="w-full max-w-[340px] rounded-xl border border-[#E6E7EE] bg-white p-4 shadow-[0_12px_32px_-18px_rgba(17,24,39,0.25)]">{children}</div>;
+  return <div className="w-full max-w-[340px] rounded-xl border-[2.5px] border-[#e6f8f3] bg-white p-4 shadow-[0_12px_32px_-18px_rgba(17,24,39,0.25)]">{children}</div>;
 }
 
 function AssessPreview() {
@@ -176,6 +177,7 @@ export default function ServicesPage() {
         title={<>Find the gaps.<br />Close them.<br /><Accent>Keep them closed.</Accent></>}
         lead="Website security for small businesses on the Gold Coast, explained in plain English."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#services">See services</SecondaryLink></>}
+        aside={<LaptopShield className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
       {/* Bento */}
@@ -185,7 +187,7 @@ export default function ServicesPage() {
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {SERVICES.map((s, i) => (
               <Reveal key={s.id} delay={i * 0.06} className="h-full">
-                <article id={s.id} className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[20px] border border-[#E6E7EE] bg-white transition-colors hover:border-[#C9C6F2]">
+                <article id={s.id} className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white transition-colors hover:border-[#00e0b4]">
                   <div className="flex h-64 items-center justify-center bg-[#F5F5FA] px-5 transition-colors group-hover:bg-[#F1F0FB]">{s.ui}</div>
                   <div className="flex flex-1 flex-col p-7">
                     <p className={MONO} style={{ color: ACCENT }}>{s.tag}</p>
@@ -202,7 +204,7 @@ export default function ServicesPage() {
 
           {/* What the pentest covers */}
           <Reveal className="mt-5">
-            <div className="flex flex-col gap-5 rounded-[20px] bg-[#08081a] p-7 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-5 rounded-[20px] bg-[#5a3fd1] p-7 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-sm">
                 <p className={MONO} style={{ color: "#a5a0ff" }}>Pentest coverage</p>
                 <p className="mt-2 text-[15px] text-white/70">Every finding comes with evidence, severity and a fix. Then we retest.</p>
@@ -217,7 +219,7 @@ export default function ServicesPage() {
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {ADDONS.map((a, i) => (
               <Reveal key={a.id} delay={i * 0.06} className="h-full">
-                <article id={a.id} className="flex h-full scroll-mt-24 flex-col gap-6 rounded-[20px] border border-[#E6E7EE] bg-white p-7 sm:flex-row sm:items-center">
+                <article id={a.id} className="flex h-full scroll-mt-24 flex-col gap-6 rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 sm:flex-row sm:items-center">
                   <div className="flex-1">
                     <p className={MONO} style={{ color: ACCENT }}>{a.tag}</p>
                     <h3 className="mt-3 text-[19px] font-semibold tracking-tight text-[#0B0B1A]">{a.t}</h3>

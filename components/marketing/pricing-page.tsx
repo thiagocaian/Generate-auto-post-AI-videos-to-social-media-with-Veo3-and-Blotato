@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { Accent } from "@/components/site";
 import { ACCENT, CtaBand, MONO_LABEL, PageIntro, PrimaryLink, SecondaryLink, SectionHead } from "@/components/marketing/page-kit";
+import { SecurePayment } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
 
 const PLANS = [
@@ -96,6 +97,7 @@ export default function PricingPage() {
         title={<>Clear prices, <Accent>agreed before we start</Accent>.</>}
         lead="Security work is quoted in writing after a free call. Automation runs on monthly plans."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#automation">Automation plans</SecondaryLink></>}
+        aside={<SecurePayment className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
       {/* Main offer */}
@@ -103,8 +105,8 @@ export default function PricingPage() {
         <div className="mx-auto max-w-6xl px-5">
           <SectionHead kicker="Security services" title="Clear scope. Price in writing first." />
           <Reveal className="mt-12">
-            <article className="grid overflow-hidden rounded-[24px] border border-[#E6E7EE] bg-white lg:grid-cols-[1fr_1fr]">
-              <div className="flex flex-col justify-between gap-10 bg-[#08081a] p-8 text-white sm:p-10">
+            <article className="grid overflow-hidden rounded-[24px] border-[2.5px] border-[#e6f8f3] bg-white lg:grid-cols-[1fr_1fr]">
+              <div className="flex flex-col justify-between gap-10 bg-[#5a3fd1] p-8 text-white sm:p-10">
                 <div>
                   <p className={MONO_LABEL} style={{ color: "#a5a0ff" }}>Website security check</p>
                   <p className="mt-4 text-[44px] font-semibold leading-none tracking-tight">Fixed quote</p>
@@ -127,14 +129,14 @@ export default function PricingPage() {
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {MORE_SECURITY.map((m, i) => (
               <Reveal key={m.t} delay={i * 0.06} className="h-full">
-                <article className="flex h-full flex-col rounded-[20px] border border-[#E6E7EE] bg-white p-7 sm:p-8">
+                <article className="flex h-full flex-col rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 sm:p-8">
                   <p className={MONO_LABEL} style={{ color: ACCENT }}>{m.t}</p>
                   <p className="mt-4 text-[26px] font-semibold leading-tight tracking-tight text-[#0B0B1A]">{m.price}</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{m.d}</p>
                   <ul className="mt-5 flex-1 divide-y divide-[#F0F1F5] text-[14.5px] text-[#374151]">
                     {m.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
                   </ul>
-                  <a href="/contact" className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border border-[#E6E7EE] px-5 py-2.5 text-sm font-semibold text-[#0B0B1A] transition-colors hover:bg-[#F5F5FA]">
+                  <a href="/contact" className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border-[2.5px] border-[#e6f8f3] px-5 py-2.5 text-sm font-semibold text-[#0B0B1A] transition-colors hover:bg-[#F5F5FA]">
                     Talk to us <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </article>
@@ -153,7 +155,7 @@ export default function PricingPage() {
               const dark = !!p.hot;
               return (
                 <Reveal key={p.t} delay={i * 0.06} className="h-full">
-                  <article className={`relative flex h-full flex-col rounded-[20px] border p-7 ${dark ? "border-transparent bg-[#08081a] text-white shadow-[0_30px_70px_-30px_rgba(63,55,162,0.7)]" : "border-[#E6E7EE] bg-white"}`}>
+                  <article className={`relative flex h-full flex-col rounded-[20px] border p-7 ${dark ? "border-transparent bg-[#5a3fd1] text-white shadow-[0_30px_70px_-30px_rgba(63,55,162,0.7)]" : "border-[#E6E7EE] bg-white"}`}>
                     <div className="flex items-center justify-between">
                       <p className={MONO_LABEL} style={{ color: dark ? "#a5a0ff" : ACCENT }}>{p.t}</p>
                       {dark && <span className="rounded-md bg-white/10 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white/80">Recommended</span>}
@@ -166,7 +168,7 @@ export default function PricingPage() {
                     <ul className={`mt-6 flex-1 divide-y text-[14.5px] ${dark ? "divide-white/10 text-white/85" : "divide-[#F0F1F5] text-[#374151]"}`}>
                       {p.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
                     </ul>
-                    <a href="/contact?topic=automation" className={`mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${dark ? "bg-white text-[#0A0038] hover:bg-[#dedcff]" : "border border-[#E6E7EE] text-[#0B0B1A] hover:bg-[#F5F5FA]"}`}>
+                    <a href="/contact?topic=automation" className={`mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${dark ? "bg-white text-[#0A0038] hover:bg-[#dedcff]" : "border-[2.5px] border-[#e6f8f3] text-[#0B0B1A] hover:bg-[#F5F5FA]"}`}>
                       {p.cta} <ArrowRight size={15} aria-hidden="true" />
                     </a>
                   </article>
