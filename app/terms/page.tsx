@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Terms of Service — CYTRON",
   alternates: { canonical: "/terms" },
   description:
-    "Terms of Service for CYTRON. AI and workflow automation for Australian businesses, including publishing a business's approved videos to its own TikTok, Instagram and Facebook accounts. Governing law: Queensland.",
+    "Terms of Service for CYTRON. Cybersecurity services for Australian businesses, and a marketing service that publishes a business's approved videos to its own TikTok, Instagram and Facebook accounts. Governing law: Queensland.",
 };
 
 export default function TermsOfServicePage() {
@@ -44,7 +44,7 @@ export default function TermsOfServicePage() {
           Terms of Service
         </h1>
         <p style={{ color: "#6b7280", fontSize: 14, marginBottom: 48 }}>
-          Last updated: 9 December 2026
+          Last updated: 30 December 2026
         </p>
 
         <Section title="1. Introduction">
@@ -60,8 +60,8 @@ export default function TermsOfServicePage() {
             Queensland, Australia.
           </p>
           <p>
-            By using the website, asking us to automate work, connecting a
-            social account, or approving a post, you agree to these Terms. If
+            By using the website, asking us for a security service, connecting
+            a social account, or approving a post, you agree to these Terms. If
             you do not agree, do not use the Service.
           </p>
         </Section>
@@ -78,12 +78,13 @@ export default function TermsOfServicePage() {
 
         <Section title="3. The services">
           <p>
-            Cytron provides AI and workflow automation services for Australian
-            businesses. We are based on the Gold Coast, Queensland. The work is
-            agreed with you. It can include automating repetitive business and
-            office tasks, and a marketing service that publishes a
-            business&apos;s own videos to that business&apos;s own social
-            accounts.
+            Cytron provides cybersecurity services for Australian businesses.
+            We are based on the Gold Coast, Queensland. The work is agreed with
+            you. It can include a passive website security check, email
+            protection, help fixing what we find and a retest, a penetration
+            test only with your written authorisation and an agreed scope, and
+            a marketing service that publishes a business&apos;s own videos to
+            that business&apos;s own social accounts.
           </p>
           <p>For the marketing service:</p>
           <ul style={listStyle}>
@@ -109,7 +110,7 @@ export default function TermsOfServicePage() {
         <Section title="4. Content you approve">
           <p>
             You are responsible for every video, caption and other item you
-            approve for publication or for use in an automation. Before you
+            approve for publication. Before you
             approve it, you confirm that:
           </p>
           <ul style={listStyle}>
@@ -144,10 +145,12 @@ export default function TermsOfServicePage() {
             and audience behaviour can change without notice.
           </p>
           <p>
-            An automation is an operational aid. It can be wrong. Output from
-            the Service is not legal, financial, tax or other professional
-            advice. We do not guarantee that an automation will be accurate,
-            complete, or fit for a purpose you have not agreed with us.
+            A security check or test covers only what we agreed to look at, at
+            the time we looked. It does not prove that a website or system is
+            secure, and new risks can appear later. Output from the Service is
+            not legal, financial, tax or other professional advice. We do not
+            guarantee that a report will be complete, or fit for a purpose you
+            have not agreed with us.
           </p>
         </Section>
 
@@ -184,7 +187,7 @@ export default function TermsOfServicePage() {
             applies, GST is added on top of the agreed price.
           </p>
           <p>
-            Published prices for workflow automation are on the{" "}
+            Published prices for security services are on the{" "}
             <Link href="/pricing" style={linkStyle}>
               Pricing
             </Link>{" "}
