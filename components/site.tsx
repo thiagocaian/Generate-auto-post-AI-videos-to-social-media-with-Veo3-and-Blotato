@@ -361,10 +361,10 @@ export function SiteFooter() {
   const link = "flex min-h-11 items-center text-sm text-[#c9cbe0] transition-colors hover:text-white";
   return (
     <footer className={`${innerLines ? "" : "bg-[#0A0038] "}pb-24 text-white md:pb-0`}>
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><CytronLogo size={28} /><span className="font-semibold">CYTRON</span></div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">Website security checks in plain English for small businesses and online stores on the Gold Coast. We also automate repetitive work.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">Cybersecurity for Australian small businesses: website security checks, email protection and retests, in plain English.</p>
           <a href="/contact" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white hover:underline">Request a security check <ChevronRight size={16} /></a>
         </div>
         <div>
@@ -374,15 +374,6 @@ export function SiteFooter() {
         <div>
           <p className={col}>Company</p>
           {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(({ label, href }) => <a key={href} href={href} className={link}>{label}</a>)}
-        </div>
-        <div>
-          <p className={col}>Automation</p>
-          {[
-            ["E-commerce & fulfilment", "/how-it-works/ecommerce"],
-            ["Trade businesses", "/how-it-works/trade"],
-            ["Examples", "/use-cases"],
-            ["Free automation assessment", "/contact?topic=automation"],
-          ].map(([label, href]) => <a key={href} href={href} className={link}>{label}</a>)}
         </div>
         <div>
           <p className={col}>Account</p>

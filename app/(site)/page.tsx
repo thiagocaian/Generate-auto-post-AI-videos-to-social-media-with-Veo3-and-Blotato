@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Home from "@/components/marketing/home-clean";
-import { SERVICE_DETAILS, serviceHref } from "@/lib/how-it-works-services";
 
 const SITE = "https://cytron.com.au";
 const TITLE = "CYTRON | Website security checks on the Gold Coast";
@@ -22,7 +21,7 @@ const AREA_SERVED = [
 ];
 
 // Only facts the site already states: name, url, logo, description, Gold Coast address, area served, website
-// security and the six automation services. No phone, email, ABN, rating, hours or price range: those are not published yet (lib/trust-config.ts).
+// security services. No phone, email, ABN, rating, hours or price range: those are not published yet (lib/trust-config.ts).
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -33,7 +32,7 @@ const jsonLd = {
       url: SITE,
       logo: `${SITE}/apple-touch-icon.png`,
       image: `${SITE}/apple-touch-icon.png`,
-      description: "Cytron checks website security for small businesses and online stores on the Gold Coast, and builds automations for repetitive work.",
+      description: "Cytron checks website security for Australian small businesses and online stores, from the Gold Coast: a passive website security check, email protection, and remediation with a retest.",
       areaServed: AREA_SERVED,
       address: { "@type": "PostalAddress", addressLocality: "Gold Coast", addressRegion: "QLD", addressCountry: "AU" },
     },
@@ -45,14 +44,22 @@ const jsonLd = {
       provider: { "@id": BUSINESS_ID },
       areaServed: AREA_SERVED,
     },
-    ...SERVICE_DETAILS.map((s) => ({
+    {
       "@type": "Service",
-      name: `Cytron automation for ${s.title}`,
-      description: s.metaDescription,
-      url: `${SITE}${serviceHref(s.slug)}`,
+      name: "Cytron email protection",
+      description: "SPF, DKIM and DMARC checked, with the exact change to make.",
+      url: `${SITE}/services#email`,
       provider: { "@id": BUSINESS_ID },
       areaServed: AREA_SERVED,
-    })),
+    },
+    {
+      "@type": "Service",
+      name: "Cytron remediation and retest",
+      description: "Help fixing what the check found, then a second check to prove each gap is closed.",
+      url: `${SITE}/services#remediation`,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: AREA_SERVED,
+    },
   ],
 };
 
