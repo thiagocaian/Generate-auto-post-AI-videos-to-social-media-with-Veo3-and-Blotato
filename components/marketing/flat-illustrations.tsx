@@ -66,7 +66,8 @@ export function PhoneScan({ className = "" }: { className?: string }) {
       <rect x="230" y="185" width="160" height="300" rx="4" fill={PURPLE} />
       <rect x="290" y="166" width="40" height="6" rx="3" fill={MINT} />
       <circle cx="310" cy="502" r="12" fill={MINT} />
-      <Mark x={280} y={206} s={60} />
+      <path d="M310 210 L345 222 V248 C345 268 330 282 310 288 C290 282 275 268 275 248 V222 Z" fill="#fff" opacity=".95" />
+      <path className="fl-draw" d="M294 248 L306 260 L328 236" fill="none" stroke={MINT_DEEP} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" pathLength={100} />
       <g>
         {[310, 345, 380, 415].map((y, i) => (
           <g key={y}>

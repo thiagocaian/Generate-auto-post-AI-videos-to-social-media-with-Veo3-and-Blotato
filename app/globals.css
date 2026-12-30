@@ -427,10 +427,10 @@ a:hover .cytron-arrow { transform: translateX(4px); }
   .cytron-approve { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
-/* Light flat style (Dec 2026, owner's choice): mint + purple, Quantico headings, Raleway text.
+/* Light flat style (Dec 2026, owner's choice): mint + purple, Helvetica bold headings, system text.
    Shapes and illustrations come from page-kit.tsx and flat-illustrations.tsx. */
-.cytron-display { font-family: var(--font-display), 'Quantico', ui-sans-serif, system-ui, sans-serif; }
-.cytron-plex { font-family: var(--font-plex), 'Raleway', ui-sans-serif, system-ui, sans-serif; }
+.cytron-text, .cytron-plex { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.cytron-display { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 /* Accent words in a purple heading turn mint-deep; on the purple band they turn mint. */
 .fl-title .text-\[\#3f37a2\] { color: #00a884; }
 .fl-on-purple .text-\[\#3f37a2\] { color: #00e0b4; }

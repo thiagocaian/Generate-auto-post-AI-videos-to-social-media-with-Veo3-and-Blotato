@@ -110,7 +110,7 @@ function HeroForm() {
     <form onSubmit={go} className="mt-7 grid max-w-[340px] gap-3">
       <input className={INPUT} value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="Your website" aria-label="Your website" autoComplete="url" />
       <input className={INPUT} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" type="email" autoComplete="email" />
-      <button type="submit" className="mt-1 min-h-12 w-[220px] rounded-full bg-[#5a3fd1] text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-[background-color,transform] hover:-translate-y-px hover:bg-[#4a31b8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a3fd1]">
+      <button type="submit" className="mt-1 min-h-12 w-[220px] rounded-full bg-[#00e0b4] text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-[background-color,transform] hover:-translate-y-px hover:bg-[#00b893] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a3fd1]">
         Check my site
       </button>
     </form>

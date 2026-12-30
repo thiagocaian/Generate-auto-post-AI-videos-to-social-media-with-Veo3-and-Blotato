@@ -8,8 +8,8 @@ import { Reveal } from "@/components/marketing/reveal";
 import { MINT, PhoneScan, PURPLE } from "@/components/marketing/flat-illustrations";
 
 /*
- * Light flat style (Dec 2026, owner's choice): white and mint-tinted bands, Quantico uppercase
- * headings in purple, Raleway text, pill buttons and scattered ×, ○, + and gear shapes.
+ * Light flat style (Dec 2026, owner's choice): white and mint-tinted bands, Helvetica bold uppercase
+ * headings in purple, system text, pill buttons and scattered ×, ○, + and gear shapes.
  */
 
 /** Links and buttons inside the purple band pick the on-purple style without a prop. */
