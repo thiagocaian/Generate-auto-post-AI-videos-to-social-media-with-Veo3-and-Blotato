@@ -70,19 +70,19 @@ const PLANS = [
 const SECURITY = ["Free first call", "Passive check of your website and domain", "Plain-English report, most important fixes first", "Reviewed by a person before you get it"];
 
 // Dec 2026 menu: Email Protection and Remediation & Retest are sold today; the penetration test is by enquiry.
-// No prices until the owner confirms them (AGENTS.md, "Claims on the site").
+// Prices confirmed by the owner (Dec 2026), AUD ex GST. Change them only with the owner's OK (AGENTS.md).
 const MORE_SECURITY = [
-  { t: "Email Protection", price: "Fixed quote", d: "We check SPF, DKIM and DMARC, then show you or your IT person how to fix them.", f: ["A clear yes or no for each record", "The exact change to make", "In writing, before any work starts"], cta: "Check my email", href: "/contact" },
-  { t: "Remediation & Retest", price: "Quoted with your report", d: "We help you or your developer fix what the check found, then check again.", f: ["Fixes by us or your developer", "A second check of each gap", "A short before-and-after report"], cta: "Get help fixing", href: "/contact" },
-  { t: "Penetration Test", price: "By enquiry", d: "For web apps with logins, customer accounts or payments. Let's talk first.", f: ["Written authorisation first", "An agreed scope you approve", "Nothing is tested without your OK"], cta: "Ask about a penetration test", href: "/contact" },
+  { t: "Email Protection", price: "$390", note: "Review and fix · or $99/month ongoing", d: "We check SPF, DKIM and DMARC, then show you or your IT person how to fix them.", f: ["A clear yes or no for each record", "The exact change to make", "In writing, before any work starts"], cta: "Check my email", href: "/contact" },
+  { t: "Remediation & Retest", price: "$180/hour", note: "Retest of your check: $690", d: "We help you or your developer fix what the check found, then check again.", f: ["Fixes by us or your developer", "A second check of each gap", "A short before-and-after report"], cta: "Get help fixing", href: "/contact" },
+  { t: "Penetration Test", price: "By enquiry", note: "Scope agreed in writing first", d: "For web apps with logins, customer accounts or payments. Let's talk first.", f: ["Written authorisation first", "An agreed scope you approve", "Nothing is tested without your OK"], cta: "Ask about a penetration test", href: "/contact" },
 ];
 
 const INCLUDED = ["Works with the tools you already use", "Read-only first, one click back to manual", "Your data and accounts stay yours", "Local Gold Coast team"];
 
 const FAQ = [
-  { q: "How much is a website security check?", a: "The first call is free. We then give you a fixed price in writing, based on your website, before any work starts." },
+  { q: "How much is a website security check?", a: "$690 per website, ex GST. The first call is free, and nothing starts until you confirm in writing." },
   { q: "Do you do penetration tests?", a: "By enquiry. Tell us about your app first. If a penetration test fits, we agree the scope in writing, and nothing is tested without your written authorisation." },
-  { q: "How much is email protection, or a retest?", a: "Both are quoted in writing before any work starts. A retest is quoted with your report, so you know the cost of fixing before you decide." },
+  { q: "How much is email protection, or a retest?", a: "Email protection is $390 to review and fix your records, or $99 a month if you want us to keep an eye on them. Help fixing is $180 an hour, and a retest of your check is $690. All prices are ex GST." },
   { q: "What does automation cost?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990. Growth is $649, Business is $999, and Enterprise is $1,499+ a month with a custom setup. Prices are in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges." },
   { q: "Is there a lock-in contract?", a: "Your workflows, your data, your accounts. No black box and no lock-in." },
   { q: "Do I need to change the software I use?", a: "No. We connect to what you already use: your store, warehouse system, accounting, email and chat." },
@@ -99,7 +99,7 @@ export default function PricingPage() {
       <PageIntro
         eyebrow="Pricing"
         title={<>Clear prices, <Accent>agreed before we start</Accent>.</>}
-        lead="Security work is quoted in writing after a free call. Automation runs on monthly plans."
+        lead="Clear security prices, confirmed in writing after a free call. Automation runs on monthly plans."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#automation">Automation plans</SecondaryLink></>}
         aside={<SecurePayment className="max-w-[360px] lg:max-w-[500px]" />}
       />
@@ -113,8 +113,8 @@ export default function PricingPage() {
               <div className="flex flex-col justify-between gap-10 bg-[#5a3fd1] p-8 text-white sm:p-10">
                 <div>
                   <p className={MONO_LABEL} style={{ color: "#a5a0ff" }}>Website security check</p>
-                  <p className="mt-4 text-[44px] font-semibold leading-none tracking-tight">Fixed quote</p>
-                  <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-white/70">Depends on your website. In writing, before any work starts.</p>
+                  <p className="mt-4 text-[44px] font-semibold leading-none tracking-tight">$690<span className="ml-2 text-[15px] font-medium text-white/60">per website</span></p>
+                  <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-white/70">One fixed price, agreed in writing before any work starts.</p>
                 </div>
                 <a href="/contact" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#dedcff]">
                   Request a security check <ArrowRight size={16} aria-hidden="true" />
@@ -136,6 +136,7 @@ export default function PricingPage() {
                 <article className="flex h-full flex-col rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 sm:p-8">
                   <p className={MONO_LABEL} style={{ color: ACCENT }}>{m.t}</p>
                   <p className="mt-4 text-[26px] font-semibold leading-tight tracking-tight text-[#0B0B1A]">{m.price}</p>
+                  <p className="mt-1 font-mono text-[12px] text-[#6B7280]">{m.note}</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{m.d}</p>
                   <ul className="mt-5 flex-1 divide-y divide-[#F0F1F5] text-[14.5px] text-[#374151]">
                     {m.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
@@ -147,6 +148,7 @@ export default function PricingPage() {
               </Reveal>
             ))}
           </div>
+          <p className="mt-4 text-xs text-[#6B7280]">Security prices in AUD, ex GST. Every job is confirmed in writing before it starts.</p>
         </div>
       </section>
 
