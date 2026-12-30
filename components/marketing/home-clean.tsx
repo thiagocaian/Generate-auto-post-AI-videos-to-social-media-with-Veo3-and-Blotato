@@ -127,9 +127,9 @@ export default function HomeClean() {
         <FlatBand>
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className={`cytron-rise flex items-center gap-2.5 ${MONO_LABEL}`} style={{ color: KICKER }}>Australia<AustraliaFlag className="h-[14px] w-[28px] flex-none rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,.08)]" /></p>
+              <p className={`cytron-rise flex items-center gap-2.5 ${MONO_LABEL}`} style={{ color: KICKER }}>Website security · Australia<AustraliaFlag className="h-[14px] w-[28px] flex-none rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,.08)]" /></p>
               <h1 className="cytron-rise cytron-display mt-4 text-[clamp(3rem,7vw,5.4rem)] font-bold uppercase leading-[0.96]" style={{ color: PURPLE, animationDelay: "0.06s" }}>
-                Website<br />security
+                Protect<br />your data
               </h1>
               <p className="cytron-rise mt-7 text-[clamp(1.5rem,2.6vw,1.9rem)] font-medium leading-snug" style={{ animationDelay: "0.12s" }}>Find the gaps before attackers do</p>
               <p className="cytron-rise mt-3 max-w-[470px] text-lg leading-relaxed text-[#4b5563]" style={{ animationDelay: "0.16s" }}>
