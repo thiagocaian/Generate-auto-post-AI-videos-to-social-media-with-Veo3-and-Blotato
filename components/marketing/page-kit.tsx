@@ -70,7 +70,8 @@ export function FlatShapes({ tone = "light" }: { tone?: "light" | "purple" }) {
   );
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${op}`} aria-hidden="true">
-      {at("left-[46%] top-10", <Ring color={a} />)}
+      {/* Ring sits by the illustration, never over the headline (top-right corner on phones). */}
+      {at("right-4 top-3 lg:right-auto lg:left-[57%] lg:top-8", <Ring color={a} />)}
       {at("left-[52%] top-[42%] hidden lg:block", <Cross color={a} />, 1)}
       {at("left-[38%] bottom-14 hidden sm:block", <Cross color={b} />, 2)}
       {at("right-[6%] top-8 hidden md:block", <Cross color={b} size={26} />, 0.5)}

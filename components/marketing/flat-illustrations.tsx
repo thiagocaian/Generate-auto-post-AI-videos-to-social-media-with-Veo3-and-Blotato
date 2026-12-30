@@ -241,3 +241,25 @@ export function SofaContact({ className = "" }: { className?: string }) {
     </Frame>
   );
 }
+
+/** Australian flag, drawn inline so it looks the same on every device (no emoji). */
+export function AustraliaFlag({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 30" className={className} role="img" aria-label="Australian flag">
+      <rect width="60" height="30" fill="#012169" />
+      <clipPath id="au-canton"><rect width="30" height="15" /></clipPath>
+      <g clipPath="url(#au-canton)">
+        <path d="M0 0L30 15M30 0L0 15" stroke="#fff" strokeWidth="3" />
+        <path d="M0 0L30 15M30 0L0 15" stroke="#C8102E" strokeWidth="1.2" />
+        <path d="M15 0V15M0 7.5H30" stroke="#fff" strokeWidth="5" />
+        <path d="M15 0V15M0 7.5H30" stroke="#C8102E" strokeWidth="3" />
+      </g>
+      <polygon points="15.00,18.00 15.84,20.76 18.52,19.69 16.88,22.07 19.39,23.50 16.51,23.70 16.95,26.55 15.00,24.43 13.05,26.55 13.49,23.70 10.61,23.50 13.12,22.07 11.48,19.69 14.16,20.76" fill="#fff" />
+      <polygon points="45.00,22.40 45.39,23.69 46.64,23.19 45.88,24.30 47.05,24.97 45.70,25.06 45.91,26.39 45.00,25.40 44.09,26.39 44.30,25.06 42.95,24.97 44.12,24.30 43.36,23.19 44.61,23.69" fill="#fff" />
+      <polygon points="37.50,12.40 37.89,13.69 39.14,13.19 38.38,14.30 39.55,14.97 38.20,15.06 38.41,16.39 37.50,15.40 36.59,16.39 36.80,15.06 35.45,14.97 36.62,14.30 35.86,13.19 37.11,13.69" fill="#fff" />
+      <polygon points="45.00,3.40 45.39,4.69 46.64,4.19 45.88,5.30 47.05,5.97 45.70,6.06 45.91,7.39 45.00,6.40 44.09,7.39 44.30,6.06 42.95,5.97 44.12,5.30 43.36,4.19 44.61,4.69" fill="#fff" />
+      <polygon points="51.50,10.40 51.89,11.69 53.14,11.19 52.38,12.30 53.55,12.97 52.20,13.06 52.41,14.39 51.50,13.40 50.59,14.39 50.80,13.06 49.45,12.97 50.62,12.30 49.86,11.19 51.11,11.69" fill="#fff" />
+      <polygon points="48.00,16.10 48.27,16.93 49.14,16.93 48.43,17.44 48.71,18.27 48.00,17.76 47.29,18.27 47.57,17.44 46.86,16.93 47.73,16.93" fill="#fff" />
+    </svg>
+  );
+}
