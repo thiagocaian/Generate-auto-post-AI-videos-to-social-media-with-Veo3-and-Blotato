@@ -118,6 +118,12 @@ export default function PrivacyPolicyPage() {
               A session cookie if you sign in, so the sign-in can be recognised
             </li>
           </ul>
+          <p>
+            We measure visits and page speed with Vercel Web Analytics and
+            Vercel Speed Insights. They record pages viewed, the referring
+            page, browser, device type, country and loading times. They do not
+            set cookies, and we do not use them to identify you.
+          </p>
         </Section>
 
         <Section title="3. How we use personal information">
@@ -290,8 +296,25 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               To providers who host and operate the Service for us, under a
-              duty to keep it confidential. Storage of that information is
-              encrypted and hosted in Australia
+              duty to keep it confidential:
+              <ul style={listStyle}>
+                <li>
+                  <strong>Vercel</strong> hosts the website and runs Vercel Web
+                  Analytics and Speed Insights. It processes every request to
+                  the website, including what you send in a form
+                </li>
+                <li>
+                  <strong>Supabase</strong> is our database. It stores contact
+                  form requests, client accounts and connected account details,
+                  encrypted and hosted in Australia (see section 6)
+                </li>
+                <li>
+                  <strong>Resend</strong> sends our email, including internal
+                  notices to our team about a request made through the website.
+                  It receives the recipient address and the content of the
+                  email
+                </li>
+              </ul>
             </li>
             <li>
               To Google (Gemini), when you send the contact form and agree to
@@ -309,7 +332,9 @@ export default function PrivacyPolicyPage() {
           <p>
             TikTok and Meta may process a published post outside Australia
             under their own terms. Google and Telegram may process the
-            information above outside Australia under their own terms. Before we disclose personal information to
+            information above outside Australia under their own terms. Vercel
+            and Resend may process it outside Australia, including in the
+            United States. Before we disclose personal information to
             an overseas recipient, we take reasonable steps so that the
             recipient handles it in line with the Australian Privacy
             Principles, as APP 8 requires. The account data we store ourselves
