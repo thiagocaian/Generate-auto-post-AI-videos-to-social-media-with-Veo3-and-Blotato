@@ -21,7 +21,7 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-6xl gap-14 px-5 pb-24 pt-20 sm:pt-24 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div>
             <p className={MONO_LABEL} style={{ color: ACCENT_ON_DARK }}>Contact · Website security</p>
-            <h1 className="mt-5 max-w-xl text-[clamp(2.3rem,6vw,3.6rem)] font-bold leading-[1.04] tracking-tight text-white">
+            <h1 className="cytron-display mt-5 max-w-xl text-[clamp(2.3rem,6vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-white">
               Let&apos;s see how well your website is <span style={{ color: ACCENT_ON_DARK }}>protected</span>.
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">

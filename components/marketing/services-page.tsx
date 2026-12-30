@@ -3,8 +3,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { Accent } from "@/components/site";
-import { CtaBand, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow } from "@/components/marketing/page-kit";
-import { ScanTerminal } from "@/components/marketing/security-visuals";
+import { CtaBand, MONO_LABEL, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow } from "@/components/marketing/page-kit";
 import { Reveal } from "@/components/marketing/reveal";
 
 /*
@@ -24,7 +23,7 @@ import { Reveal } from "@/components/marketing/reveal";
  */
 
 const ACCENT = "#3f37a2";
-const MONO = "font-mono text-[11px] uppercase tracking-[0.14em]";
+const MONO = MONO_LABEL;
 
 /* ---------------- bento previews ---------------- */
 
@@ -177,7 +176,6 @@ export default function ServicesPage() {
         title={<>Find the gaps.<br />Close them.<br /><Accent>Keep them closed.</Accent></>}
         lead="Website security for small businesses on the Gold Coast, explained in plain English."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#services">See services</SecondaryLink></>}
-        aside={<ScanTerminal />}
       />
 
       {/* Bento */}

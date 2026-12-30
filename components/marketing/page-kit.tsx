@@ -3,38 +3,34 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/site";
 import { Reveal } from "@/components/marketing/reveal";
+import { BinaryRain, CyberLock } from "@/components/marketing/cyber-lock";
 
 /** Links and buttons inside a dark block pick the on-dark style without a prop. */
 const OnDark = React.createContext(false);
 
 /** Mono micro-label used above headings (security-site style). */
-export const MONO_LABEL = "font-mono text-[11px] uppercase tracking-[0.14em]";
+/** Small spaced caps label in the geometric display face. */
+export const MONO_LABEL = "cytron-plex text-[11px] font-semibold uppercase tracking-[0.3em]";
+/** Code-style label, kept for terminal and report panels. */
+export const CODE_LABEL = "font-mono text-[11px] uppercase tracking-[0.14em]";
+/** Heading face for h1/h2. */
+export const DISPLAY = "cytron-display";
 export const INK = "#0B0B1A";
 export const ACCENT = "#3f37a2";
-export const ACCENT_ON_DARK = "#a5a0ff";
+export const ACCENT_ON_DARK = "#22e4ff";
+export const PINK_ON_DARK = "#ff2bb4";
 
-/** Dark band with a faint grid and an indigo glow. Shared by the page intro and CTA. */
+/** Neon dark band: violet glow, scanlines and falling binary. Shared by the page intro and CTA. */
 export function DarkBand({ children, className = "", glow = "right" }: { children: React.ReactNode; className?: string; glow?: "right" | "center" }) {
   return (
     <OnDark.Provider value={true}>
-      <div className={`cytron-dark-band relative overflow-hidden bg-[#08081a] text-white ${className}`}>
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage: "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage: "radial-gradient(ellipse at 70% 40%, black 30%, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(ellipse at 70% 40%, black 30%, transparent 75%)",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className={`pointer-events-none absolute h-[520px] w-[520px] rounded-full bg-[#5b52ff] opacity-25 blur-[140px] ${glow === "center" ? "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" : "-right-40 top-0"}`}
-          aria-hidden="true"
-        />
+      <div className={`cytron-dark-band cy-band relative overflow-hidden text-white ${className}`}>
+        <div className="cy-scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
+        {glow === "right" ? <BinaryRain /> : <BinaryRain className="!w-full opacity-60" />}
+        <div className="pointer-events-none absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[#ff2bb4] opacity-[0.12] blur-[140px]" aria-hidden="true" />
         <div className="relative">{children}</div>
       </div>
     </OnDark.Provider>
@@ -68,17 +64,17 @@ export function PageIntro({
   return (
     <section className="cytron-page-intro-dark">
       <DarkBand>
-        <div className={`mx-auto grid max-w-6xl gap-14 px-5 pb-24 pt-20 sm:pt-28 ${aside ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center" : ""}`}>
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-24 pt-20 sm:pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <div>
             {crumb && <div className="mb-6">{crumb}</div>}
             <motion.p {...rise()} className={MONO_LABEL} style={{ color: ACCENT_ON_DARK }}>{eyebrow}</motion.p>
-            <h1 className="cytron-dark-title mt-5 max-w-3xl text-[clamp(2.3rem,6vw,3.9rem)] font-bold leading-[1.04] tracking-tight text-white">
+            <h1 className="cytron-dark-title cytron-display mt-5 max-w-3xl text-[clamp(2.3rem,6vw,3.9rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-white">
               {title}
             </h1>
             <motion.p {...rise(0.08)} className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{lead}</motion.p>
             {actions && <motion.div {...rise(0.12)} className="mt-9 flex flex-wrap items-center gap-3">{actions}</motion.div>}
           </div>
-          {aside && <motion.div {...rise(0.15)} className="relative flex justify-center lg:justify-end">{aside}</motion.div>}
+          <motion.div {...rise(0.15)} className="relative flex justify-center lg:justify-end">{aside ?? <CyberLock className="max-w-[360px] lg:max-w-[520px]" />}</motion.div>
         </div>
       </DarkBand>
     </section>
@@ -90,7 +86,7 @@ export function SectionHead({ kicker, title, lead, dark = false, className = "" 
   return (
     <Reveal className={`max-w-2xl ${className}`}>
       <p className={MONO_LABEL} style={{ color: dark ? ACCENT_ON_DARK : ACCENT }}>{kicker}</p>
-      <h2 className={`mt-4 text-[clamp(1.9rem,4vw,2.75rem)] font-semibold leading-tight tracking-tight ${dark ? "text-white" : "text-[#0B0B1A]"}`}>{title}</h2>
+      <h2 className={`cytron-display mt-4 text-[clamp(1.9rem,4vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em] ${dark ? "text-white" : "text-[#0B0B1A]"}`}>{title}</h2>
       {lead && <p className={`mt-4 text-[17px] leading-relaxed ${dark ? "text-white/70" : "text-[#4B5563]"}`}>{lead}</p>}
     </Reveal>
   );
@@ -104,7 +100,7 @@ export function TerminalFrame({ label, children, className = "" }: { label: stri
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
-        <span className={`${MONO_LABEL} ml-2 text-white/45`}>{label}</span>
+        <span className={`${CODE_LABEL} ml-2 text-white/45`}>{label}</span>
       </div>
       {children}
     </div>
@@ -154,18 +150,36 @@ export function ArrowLink({ href, children }: { href: string; children: React.Re
 
 // On the deep-indigo CTA band the buttons invert: white with indigo text, and a
 // translucent white secondary.
-const BTN_PRIMARY_ON_DARK =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#C9CAFF]";
-const BTN_SECONDARY_ON_DARK =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/45 bg-transparent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+/*
+ * Neon buttons for dark bands (Dec 2026): an icon tile on the left, spaced mono caps, square-ish
+ * corners and a cyan glow, after the "icon tile + label" buttons in the owner's reference pack.
+ * Light sections keep the existing site buttons.
+ */
+const NEON_PRIMARY =
+  "cy-btn group relative inline-flex min-h-12 items-stretch overflow-hidden rounded-md border border-[#22e4ff] bg-[#0b0a3a]/80 text-[#22e4ff] shadow-[0_0_0_1px_rgba(34,228,255,.15),0_0_24px_-6px_rgba(34,228,255,.6)] transition-shadow hover:shadow-[0_0_0_1px_rgba(34,228,255,.4),0_0_34px_-4px_rgba(34,228,255,.85)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22e4ff]";
+const NEON_SECONDARY =
+  "group relative inline-flex min-h-12 items-stretch overflow-hidden rounded-md border border-white/25 text-white transition-colors hover:border-[#ff2bb4] hover:text-[#ffd1ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const NEON_LABEL = "cytron-plex flex items-center px-4 text-[12px] font-semibold uppercase tracking-[0.16em]";
 
 export function PrimaryLink({ href, children, onDark }: { href: string; children: React.ReactNode; onDark?: boolean }) {
   const ctx = React.useContext(OnDark);
   onDark = onDark ?? ctx;
+  if (!onDark) {
+    return (
+      <a href={href} className={BTN_PRIMARY}>
+        {children}
+        <ChevronRight size={16} />
+      </a>
+    );
+  }
   return (
-    <a href={href} className={onDark ? BTN_PRIMARY_ON_DARK : BTN_PRIMARY}>
-      {children}
-      <ChevronRight size={16} />
+    <a href={href} className={NEON_PRIMARY}>
+      <span className="flex w-12 items-center justify-center bg-[#22e4ff] text-[#0b0a3a]" aria-hidden="true">
+        <ShieldCheck size={18} strokeWidth={2.2} />
+      </span>
+      <span className={NEON_LABEL}>{children}</span>
+      <span className="flex items-center pr-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"><ChevronRight size={16} /></span>
     </a>
   );
 }
@@ -173,7 +187,15 @@ export function PrimaryLink({ href, children, onDark }: { href: string; children
 export function SecondaryLink({ href, children, onDark }: { href: string; children: React.ReactNode; onDark?: boolean }) {
   const ctx = React.useContext(OnDark);
   onDark = onDark ?? ctx;
-  return <a href={href} className={onDark ? BTN_SECONDARY_ON_DARK : BTN_SECONDARY}>{children}</a>;
+  if (!onDark) return <a href={href} className={BTN_SECONDARY}>{children}</a>;
+  return (
+    <a href={href} className={NEON_SECONDARY}>
+      <span className="flex w-12 items-center justify-center border-r border-white/20 transition-colors group-hover:border-[#ff2bb4] group-hover:text-[#ff2bb4]" aria-hidden="true">
+        <ArrowDownRight size={17} />
+      </span>
+      <span className={NEON_LABEL}>{children}</span>
+    </a>
+  );
 }
 
 export function TextLink({ href, children, onDark }: { href: string; children: React.ReactNode; onDark?: boolean }) {
@@ -208,7 +230,7 @@ export function CtaBand({
           <div className="flex flex-col items-start justify-between gap-8 p-8 sm:p-12 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className={`mb-3 ${MONO_LABEL}`} style={{ color: ACCENT_ON_DARK }}>{eyebrow}</p>
-              <h2 className="text-[26px] font-semibold leading-snug tracking-tight text-white sm:text-[34px]">{title}</h2>
+              <h2 className="cytron-display text-[26px] font-semibold leading-snug tracking-[-0.02em] text-white sm:text-[34px]">{title}</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-white/70">{text}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">

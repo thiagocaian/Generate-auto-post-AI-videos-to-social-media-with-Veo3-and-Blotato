@@ -2,9 +2,8 @@
 
 import React from "react";
 import { Accent } from "@/components/site";
-import { CtaBand, MONO_LABEL, ACCENT, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow, TerminalFrame } from "@/components/marketing/page-kit";
+import { CtaBand, CODE_LABEL, MONO_LABEL, ACCENT, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow, TerminalFrame } from "@/components/marketing/page-kit";
 import { Reveal } from "@/components/marketing/reveal";
-import { ScanTerminal } from "@/components/marketing/security-visuals";
 
 /*
  * What the check covers. Every point below is something the passive collector really
@@ -44,7 +43,6 @@ export default function WebsiteSecurityPage() {
         title={<>Know what your website <Accent>shows to strangers</Accent>.</>}
         lead="We look at your site from the outside, like anyone on the internet can. You get a plain-English answer: what's protected, what isn't, what to fix first."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#checks">What we check</SecondaryLink></>}
-        aside={<ScanTerminal />}
       />
 
       <section id="checks" className="scroll-mt-20 bg-white py-24 sm:py-28">
@@ -86,11 +84,11 @@ export default function WebsiteSecurityPage() {
             <TerminalFrame label="security-check.scope">
               <div className="grid gap-0 font-mono text-[13px] leading-relaxed sm:grid-cols-2">
                 <ul className="space-y-2 border-b border-white/10 p-5 sm:border-b-0 sm:border-r">
-                  <li className={`${MONO_LABEL} mb-3 text-emerald-300/80`}>We do</li>
+                  <li className={`${CODE_LABEL} mb-3 text-emerald-300/80`}>We do</li>
                   {DO.map((d) => <li key={d} className="flex gap-2 text-white/85"><span className="text-emerald-400">+</span>{d}</li>)}
                 </ul>
                 <ul className="space-y-2 p-5">
-                  <li className={`${MONO_LABEL} mb-3 text-rose-300/80`}>We don&apos;t</li>
+                  <li className={`${CODE_LABEL} mb-3 text-rose-300/80`}>We don&apos;t</li>
                   {DONT.map((d) => <li key={d} className="flex gap-2 text-white/60"><span className="text-rose-400">−</span>{d}</li>)}
                 </ul>
               </div>

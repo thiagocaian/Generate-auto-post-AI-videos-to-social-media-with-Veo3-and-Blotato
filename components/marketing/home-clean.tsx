@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, ChevronDown, Cookie, FileWarning, FormInput, Globe, Lock, Mail, PhoneCall, ShoppingBag, Users, X } from "lucide-react";
 import { Reveal } from "@/components/marketing/reveal";
 import HeroSecurity3D from "@/components/marketing/hero-security-3d";
+import { ACCENT_ON_DARK, DarkBand, MONO_LABEL, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
 import { LEGACY_HASHES } from "@/lib/site-routes";
 import { TRUST } from "@/lib/trust-config";
 
@@ -220,45 +221,39 @@ export default function HomeClean() {
       <LegacyHashRedirect />
 
       {/* id="hero": the mobile sticky CTA in SiteNav appears once this scrolls away. */}
-      <section id="hero" className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="cytron-grid-bg absolute inset-0" />
-          <div className="cytron-glow-a absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#E0E7FF] blur-3xl" />
-          <div className="cytron-glow-b absolute -left-32 bottom-0 h-[380px] w-[380px] rounded-full bg-[#F3E8FF] opacity-70 blur-3xl" />
-          {/* Light pulses travelling along grid lines (top values are multiples of the 40px grid). */}
-          <span className="cytron-beam-x" style={{ top: 160 }} />
-          <span className="cytron-beam-x" style={{ top: 400, animationDelay: "3.5s" }} />
-          <span className="cytron-beam-y" style={{ left: "60%", animationDelay: "1.5s" }} />
-          <span className="cytron-beam-y" style={{ left: "85%", animationDelay: "5s" }} />
-        </div>
+      <section id="hero" className="relative">
+        {/* Dark band with the rings artwork, shared with every other page (page-kit). The 3D scene is unchanged. */}
+        <DarkBand>
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:pb-28 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
           <div className="flex flex-col items-start gap-6">
-            <h1 className="cytron-rise text-[40px] font-bold leading-[1.06] tracking-tight sm:text-[60px]" style={{ animationDelay: "0.08s" }}>
-              Find the gaps in your website <span style={{ color: ACCENT }}>before attackers do</span>.
+            <p className={`cytron-rise ${MONO_LABEL}`} style={{ color: ACCENT_ON_DARK }}>Website security · Gold Coast</p>
+            <h1 className="cytron-rise cytron-display text-[40px] font-semibold leading-[1.06] tracking-[-0.02em] text-white sm:text-[60px]" style={{ animationDelay: "0.08s" }}>
+              Find the gaps in your website <span style={{ color: ACCENT_ON_DARK }}>before attackers do</span>.
             </h1>
-            <p className="cytron-rise max-w-xl text-lg leading-relaxed text-[#4B5563] sm:text-xl" style={{ animationDelay: "0.16s" }}>
+            <p className="cytron-rise max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl" style={{ animationDelay: "0.16s" }}>
               Cytron checks how well your website protects your business and your customers&apos; data. You get a plain-English report with what is fine, what needs fixing and what to do first.
             </p>
             <div className="cytron-rise mt-2 flex flex-wrap gap-3" style={{ animationDelay: "0.24s" }}>
-              <a href="/contact" className={btnPrimary} style={{ backgroundColor: ACCENT }}>Request a security check <span className="cytron-arrow" aria-hidden="true">→</span></a>
-              <a href="#how" className={btnSecondary}>How it works</a>
+              <PrimaryLink href="/contact">Request a security check</PrimaryLink>
+              <SecondaryLink href="#how">How it works</SecondaryLink>
             </div>
             {TRUST.phone && (
-              <p className="cytron-rise text-sm text-[#4B5563]" style={{ animationDelay: "0.28s" }}>
+              <p className="cytron-rise text-sm text-white/60" style={{ animationDelay: "0.28s" }}>
                 Prefer to talk?{" "}
-                <a href={`tel:${TRUST.phoneHref || TRUST.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 font-semibold text-[#111827] underline-offset-4 hover:underline">
-                  <PhoneCall size={14} style={{ color: ACCENT }} aria-hidden="true" />Call {TRUST.phone}
+                <a href={`tel:${TRUST.phoneHref || TRUST.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 font-semibold text-white underline-offset-4 hover:underline">
+                  <PhoneCall size={14} style={{ color: ACCENT_ON_DARK }} aria-hidden="true" />Call {TRUST.phone}
                 </a>
               </p>
             )}
-            <ul className="cytron-rise mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#4B5563]" style={{ animationDelay: "0.32s" }}>
+            <ul className="cytron-rise mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70" style={{ animationDelay: "0.32s" }}>
               {["Only with your permission", "Nothing on your site is changed", "Based on the Gold Coast"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><Check size={16} style={{ color: ACCENT }} aria-hidden="true" />{t}</li>
+                <li key={t} className="flex items-center gap-2"><Check size={16} style={{ color: ACCENT_ON_DARK }} aria-hidden="true" />{t}</li>
               ))}
             </ul>
           </div>
           <div className="flex justify-center lg:justify-end"><HeroEcosystem /></div>
         </div>
+        </DarkBand>
       </section>
 
       <section className="border-y border-[#E5E7EB] bg-[#F9FAFB] py-6">
