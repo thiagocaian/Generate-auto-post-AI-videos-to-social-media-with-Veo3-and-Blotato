@@ -17,7 +17,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <div className="relative z-10">
+        {/* z-20: the header, its Services dropdown and the mobile menu must paint above the page (z-10). */}
+        <div className="relative z-20">
           <AnnouncementBar />
           <SiteNav />
         </div>

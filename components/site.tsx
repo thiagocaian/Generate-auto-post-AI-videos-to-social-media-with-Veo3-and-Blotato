@@ -4,9 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
-import { ChevronRight, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { HEADER_LINKS, isSiteRoute, headerActiveHref, NAV_LINKS } from "@/lib/site-routes";
+import { HEADER_LINKS, isSiteRoute, headerActiveHref, NAV_LINKS, SERVICE_MENU } from "@/lib/site-routes";
 import { TRUST, trustHasFooterDetails } from "@/lib/trust-config";
 
 export const ACCENT = "#3f37a2";
@@ -67,6 +67,87 @@ export function Heading({ children, dark = false }: { children: React.ReactNode;
 
 export function Accent({ children }: { children: React.ReactNode }) {
   return <span className="text-[#3f37a2]">{children}</span>;
+}
+
+/**
+ * Header "Services ▾": opens on hover or click, closes on Escape, outside click, leaving it or a route change.
+ * The button keeps working without a pointer: Enter/Space toggle it and Tab moves through the links.
+ */
+function ServicesMenu({ label, on, reduced, pathname }: { label: string; on: boolean; reduced: boolean; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+
+  // Hover opens it just before the click lands; ignore that click so it does not close the menu again.
+  const openedAt = useRef(0);
+  const enter = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (!open) openedAt.current = Date.now();
+    setOpen(true);
+  };
+  const leave = () => { closeTimer.current = setTimeout(() => setOpen(false), 120); };
+
+  return (
+    <div
+      ref={wrap}
+      className="relative"
+      onMouseEnter={enter}
+      onMouseLeave={leave}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false); }}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="services-menu"
+        onClick={() => { if (Date.now() - openedAt.current > 400) setOpen((v) => !v); }}
+        className={`relative inline-flex min-h-11 items-center gap-1 rounded-md px-3 transition-colors ${
+          on ? "font-semibold text-[#0f1222]" : "text-[#4b5067] hover:bg-[#f6f5ff] hover:text-[#0f1222]"
+        }`}
+      >
+        {label}
+        <ChevronDown size={15} aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`} />
+        {on && <span className="absolute inset-x-3 -bottom-[10px] h-[2px] rounded-full bg-[#3f37a2]" aria-hidden="true" />}
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="services-menu"
+            className="absolute left-1/2 top-full z-50 w-[340px] -translate-x-1/2 pt-3"
+            initial={reduced ? false : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: reduced ? 0 : 0.16, ease: "easeOut" }}
+          >
+            <ul className="rounded-[18px] border-[2.5px] border-[#e6f8f3] bg-white p-2 shadow-[0_24px_48px_-24px_rgba(90,63,209,.35)]">
+              {SERVICE_MENU.map((m) => (
+                <li key={m.href}>
+                  <a href={m.href} onClick={() => setOpen(false)} className="flex flex-col rounded-xl px-3 py-2.5 transition-colors hover:bg-[#f2fdf9] focus-visible:bg-[#f2fdf9]">
+                    <span className="text-[15px] font-semibold text-[#1f2030]">{m.label}</span>
+                    <span className="text-[13px] text-[#6b7280]">{m.note}</span>
+                  </a>
+                </li>
+              ))}
+              <li className="mt-1 border-t border-[#e6f8f3] pt-1">
+                <a href="/services" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-[14px] font-bold text-[#5a3fd1] hover:bg-[#f2fdf9]">
+                  All services <ChevronRight size={15} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
 
 export function SiteNav() {
@@ -140,6 +221,7 @@ export function SiteNav() {
           <nav className="hidden items-center gap-0.5 text-sm md:flex" aria-label="Primary">
             {HEADER_LINKS.map(({ label, href }) => {
               const on = active === href;
+              if (href === "/services") return <ServicesMenu key={href} label={label} on={on} reduced={reduced} pathname={pathname} />;
               return (
                 <a
                   key={href}
@@ -218,7 +300,23 @@ export function SiteNav() {
                     <ChevronRight size={20} className={on ? "text-[#3f37a2]" : "text-slate-400"} />
                   </a>
                 );
-              })}
+              }).flatMap((el, i) =>
+                HEADER_LINKS[i].href !== "/services"
+                  ? [el]
+                  : [
+                      el,
+                      <ul key="service-menu" aria-label="Services" className="mb-2 ml-2 border-l-[3px] border-[#aaf5e6] pl-3">
+                        {SERVICE_MENU.map((m) => (
+                          <li key={m.href}>
+                            <a href={m.href} onClick={() => setOpen(false)} className="flex min-h-11 flex-col justify-center rounded-md px-2 py-1.5 hover:bg-[#f2fdf9]">
+                              <span className="text-[16px] font-semibold text-[#1f2030]">{m.label}</span>
+                              <span className="text-[13px] text-[#6b7280]">{m.note}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>,
+                    ],
+              )}
               <a href="/login" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-md px-2 py-3 text-[15px] font-medium text-[#4b5067] hover:bg-[#f6f5ff]">
                 Client login
                 <ChevronRight size={16} className="text-slate-400" />
@@ -263,11 +361,15 @@ export function SiteFooter() {
   const link = "flex min-h-11 items-center text-sm text-[#c9cbe0] transition-colors hover:text-white";
   return (
     <footer className={`${innerLines ? "" : "bg-[#0A0038] "}pb-24 text-white md:pb-0`}>
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5"><CytronLogo size={28} /><span className="font-semibold">CYTRON</span></div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#c9cbe0]">Website security checks in plain English for small businesses and online stores on the Gold Coast. We also automate repetitive work.</p>
           <a href="/contact" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white hover:underline">Request a security check <ChevronRight size={16} /></a>
+        </div>
+        <div>
+          <p className={col}>Security</p>
+          {SERVICE_MENU.map(({ label, href }) => <a key={href} href={href} className={link}>{label}</a>)}
         </div>
         <div>
           <p className={col}>Company</p>

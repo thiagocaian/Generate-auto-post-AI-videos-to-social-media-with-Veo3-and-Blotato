@@ -69,16 +69,20 @@ const PLANS = [
 
 const SECURITY = ["Free first call", "Passive check of your website and domain", "Plain-English report, most important fixes first", "Reviewed by a person before you get it"];
 
+// Dec 2026 menu: Email Protection and Remediation & Retest are sold today; the penetration test is by enquiry.
+// No prices until the owner confirms them (AGENTS.md, "Claims on the site").
 const MORE_SECURITY = [
-  { t: "Authorized Penetration Test", price: "Quoted after scoping", d: "Active testing of your web app, with your written authorisation.", f: ["Agreed scope in writing", "Evidence and severity for each finding", "Retest included in the plan"] },
-  { t: "Remediation & Retest", price: "Quoted with your report", d: "We help fix each finding, then test again to confirm.", f: ["Fixes by us or your developer", "Retest of every finding", "Updated report when it's closed"] },
+  { t: "Email Protection", price: "Fixed quote", d: "We check SPF, DKIM and DMARC, then show you or your IT person how to fix them.", f: ["A clear yes or no for each record", "The exact change to make", "In writing, before any work starts"], cta: "Check my email", href: "/contact" },
+  { t: "Remediation & Retest", price: "Quoted with your report", d: "We help you or your developer fix what the check found, then check again.", f: ["Fixes by us or your developer", "A second check of each gap", "A short before-and-after report"], cta: "Get help fixing", href: "/contact" },
+  { t: "Penetration Test", price: "By enquiry", d: "For web apps with logins, customer accounts or payments. Let's talk first.", f: ["Written authorisation first", "An agreed scope you approve", "Nothing is tested without your OK"], cta: "Ask about a penetration test", href: "/contact" },
 ];
 
 const INCLUDED = ["Works with the tools you already use", "Read-only first, one click back to manual", "Your data and accounts stay yours", "Local Gold Coast team"];
 
 const FAQ = [
   { q: "How much is a website security check?", a: "The first call is free. We then give you a fixed price in writing, based on your website, before any work starts." },
-  { q: "How is a penetration test priced?", a: "We agree the scope with you first: which app, which environment and what is off limits. You get the price in writing before testing starts, and nothing is tested without your written authorisation." },
+  { q: "Do you do penetration tests?", a: "By enquiry. Tell us about your app first. If a penetration test fits, we agree the scope in writing, and nothing is tested without your written authorisation." },
+  { q: "How much is email protection, or a retest?", a: "Both are quoted in writing before any work starts. A retest is quoted with your report, so you know the cost of fixing before you decide." },
   { q: "What does automation cost?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990. Growth is $649, Business is $999, and Enterprise is $1,499+ a month with a custom setup. Prices are in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges." },
   { q: "Is there a lock-in contract?", a: "Your workflows, your data, your accounts. No black box and no lock-in." },
   { q: "Do I need to change the software I use?", a: "No. We connect to what you already use: your store, warehouse system, accounting, email and chat." },
@@ -126,7 +130,7 @@ export default function PricingPage() {
               </ul>
             </article>
           </Reveal>
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
             {MORE_SECURITY.map((m, i) => (
               <Reveal key={m.t} delay={i * 0.06} className="h-full">
                 <article className="flex h-full flex-col rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 sm:p-8">
@@ -136,8 +140,8 @@ export default function PricingPage() {
                   <ul className="mt-5 flex-1 divide-y divide-[#F0F1F5] text-[14.5px] text-[#374151]">
                     {m.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
                   </ul>
-                  <a href="/contact" className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border-[2.5px] border-[#e6f8f3] px-5 py-2.5 text-sm font-semibold text-[#0B0B1A] transition-colors hover:bg-[#F5F5FA]">
-                    Talk to us <ArrowRight size={15} aria-hidden="true" />
+                  <a href={m.href} className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border-[2.5px] border-[#e6f8f3] px-5 py-2.5 text-sm font-semibold text-[#0B0B1A] transition-colors hover:bg-[#F5F5FA]">
+                    {m.cta} <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </article>
               </Reveal>

@@ -22,28 +22,28 @@ export const HERO_PREFILL_KEY = "cytron-hero-prefill";
 
 const SERVICES = [
   {
-    tag: "01 · Assess",
+    tag: "01 · Check",
     t: "Website Security Check",
-    d: "A passive look at what your site shows the internet. No attack, no login.",
+    d: "See your website the way attackers do. No login, no attack, nothing changed.",
     href: "/website-security",
     icon: (
       <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="15" cy="15" r="10" fill="none" stroke={PURPLE} strokeWidth="4" /><path d="M23 23L31 31" stroke={PURPLE} strokeWidth="4" strokeLinecap="round" /></svg>
     ),
   },
   {
-    tag: "02 · Test",
-    t: "Authorized Penetration Test",
-    d: "We test your web app like a real attacker would, only with your written OK.",
-    href: "/services",
+    tag: "02 · Email",
+    t: "Email Protection",
+    d: "Stop scammers sending invoices in your name. We check SPF, DKIM and DMARC.",
+    href: "/services#email",
     icon: (
-      <svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 3L30 8V17C30 25 24 30 17 32C10 30 4 25 4 17V8Z" fill="none" stroke={PURPLE} strokeWidth="4" /><path d="M12 17L16 21L23 13" stroke="#00b893" strokeWidth="4" fill="none" strokeLinecap="round" /></svg>
+      <svg width="34" height="34" viewBox="0 0 34 34"><rect x="3" y="7" width="28" height="20" rx="4" fill="none" stroke={PURPLE} strokeWidth="4" /><path d="M5 10L17 19L29 10" stroke="#00b893" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
     ),
   },
   {
     tag: "03 · Fix",
     t: "Remediation & Retest",
-    d: "We help you fix every finding, then test again to prove it's closed.",
-    href: "/services",
+    d: "We help you fix what the check found, then check again to prove it's closed.",
+    href: "/services#remediation",
     icon: (
       <svg width="34" height="34" viewBox="0 0 34 34"><path d="M6 18L13 25L28 9" stroke={PURPLE} strokeWidth="4.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
     ),
@@ -75,9 +75,9 @@ const RISKS = [
 
 const STEPS = [
   { t: "You say yes", d: "Written permission and an agreed scope." },
-  { t: "We test", d: "A passive check or a full pentest." },
+  { t: "We check", d: "From the outside, nothing changed." },
   { t: "You fix", d: "A clear plan, top fix first." },
-  { t: "We retest", d: "Proof that each fix works." },
+  { t: "We check again", d: "Proof that each fix works." },
 ];
 
 function LegacyHashRedirect() {
@@ -147,7 +147,7 @@ export default function HomeClean() {
 
       <section id="services" className="scroll-mt-24 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <SectionHead kicker="What we do" title="Find it. Test it. Fix it." />
+          <SectionHead kicker="What we do" title="Find the gaps. Fix them. Prove they're fixed." />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {SERVICES.map((s, i) => (
               <Reveal key={s.t} delay={i * 0.06} className="h-full">
@@ -160,6 +160,10 @@ export default function HomeClean() {
               </Reveal>
             ))}
           </div>
+          <p className="mt-6 text-[15px] text-[#4b5563]">
+            Need deeper testing for an app with logins or payments?{" "}
+            <a href="/services#pentest" className="font-semibold text-[#5a3fd1] underline-offset-4 hover:underline">Ask about a penetration test</a>, by enquiry.
+          </p>
         </div>
       </section>
 
