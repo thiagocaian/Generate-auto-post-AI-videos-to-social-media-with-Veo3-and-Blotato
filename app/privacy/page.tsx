@@ -130,6 +130,10 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>Show you which accounts are connected</li>
             <li>Reply to you and administer an engagement</li>
+            <li>
+              Review a request sent through the contact form, with the help of
+              Google Gemini and a Telegram alert to our team (see section 9)
+            </li>
             <li>Protect the Service against misuse</li>
             <li>Meet legal and tax obligations</li>
           </ul>
@@ -289,11 +293,23 @@ export default function PrivacyPolicyPage() {
               duty to keep it confidential. Storage of that information is
               encrypted and hosted in Australia
             </li>
+            <li>
+              To Google (Gemini), when you send the contact form and agree to
+              it. We send your name, business name, website and what you asked
+              us to look at, so Gemini can draft an internal assessment for our
+              team. We do not send your email address or phone number
+            </li>
+            <li>
+              To Telegram, to alert our team about a new contact form request.
+              The alert holds your name, business name, a short summary of the
+              request and a link to our admin page
+            </li>
             <li>Where Australian law requires us to</li>
           </ul>
           <p>
             TikTok and Meta may process a published post outside Australia
-            under their own terms. Before we disclose personal information to
+            under their own terms. Google and Telegram may process the
+            information above outside Australia under their own terms. Before we disclose personal information to
             an overseas recipient, we take reasonable steps so that the
             recipient handles it in line with the Australian Privacy
             Principles, as APP 8 requires. The account data we store ourselves
