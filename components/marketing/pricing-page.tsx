@@ -7,20 +7,23 @@ import { ACCENT, CtaBand, MONO_LABEL, PageIntro, PrimaryLink, SecondaryLink, Sec
 import { SecurePayment } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
 
-const SECURITY = ["Free first call", "Passive check of your website and domain", "Plain-English report, most important fixes first", "Reviewed by a person before you get it"];
+const SECURITY = ["Free first call", "No login requested, nothing changed on your site", "Plain-English report, most important fixes first", "Reviewed by a person before you get it"];
 
-// Dec 2026 menu: Email Protection and Remediation & Retest are sold today; the penetration test is by enquiry.
-// Prices confirmed by the owner (Dec 2026), AUD ex GST. Change them only with the owner's OK (AGENTS.md).
+// Offer ladder: the check is the entry point, Fix + Retest the next step, Monthly Website Care the recurring plan;
+// the penetration test is by enquiry. Prices confirmed by the owner (30 Dec 2026), AUD ex GST, same as
+// services-page.tsx. Change them only with the owner's OK (AGENTS.md).
 const MORE_SECURITY = [
-  { t: "Email Protection", price: "$390", note: "Review and fix · or $99/month ongoing", d: "We check SPF, DKIM and DMARC, then show you or your IT person how to fix them.", f: ["A clear yes or no for each record", "The exact change to make", "In writing, before any work starts"], cta: "Check my email", href: "/contact" },
-  { t: "Remediation & Retest", price: "$180/hour", note: "Retest of your check: $690", d: "We help you or your developer fix what the check found, then check again.", f: ["Fixes by us or your developer", "A second check of each gap", "A short before-and-after report"], cta: "Get help fixing", href: "/contact" },
-  { t: "Penetration Test", price: "By enquiry", note: "Scope agreed in writing first", d: "For web apps with logins, customer accounts or payments. Let's talk first.", f: ["Written authorisation first", "An agreed scope you approve", "Nothing is tested without your OK"], cta: "Ask about a penetration test", href: "/contact" },
+  { t: "Email Protection Fix", price: "From $349", note: "One-off", d: "Stop scammers sending invoices in your name. We check SPF, DKIM and DMARC, then help fix them.", f: ["SPF, DKIM and DMARC check", "Exact DNS changes explained clearly", "Retest after the fix"], cta: "Check my email", href: "/contact" },
+  { t: "Fix + Retest", price: "From $990", note: "Next step after the check", d: "We help you or your developer fix the gaps found in the check, then test again.", f: ["Priority fix plan", "Support during remediation", "Before-and-after retest report"], cta: "Get help fixing", href: "/contact" },
+  { t: "Monthly Website Care", price: "$149/month", note: "Keep watch", d: "A monthly check for the basics that drift: email records, exposed files, browser protections and software.", f: ["Monthly website and email check", "Short plain-English update", "Priority list when something changes"], cta: "Ask about monthly care", href: "/contact" },
+  { t: "Penetration Test", price: "From $3,500", note: "By enquiry · scope agreed in writing first", d: "For web apps with logins, customer accounts or payments. Testing only starts with written authorisation.", f: ["Scope agreed in writing first", "Testing only inside the approved scope", "Findings explained with fix priorities"], cta: "Ask about a penetration test", href: "/contact" },
 ];
 
 const FAQ = [
-  { q: "How much is a website security check?", a: "$690 per website, ex GST. The first call is free, and nothing starts until you confirm in writing." },
-  { q: "Do you do penetration tests?", a: "By enquiry. Tell us about your app first. If a penetration test fits, we agree the scope in writing, and nothing is tested without your written authorisation." },
-  { q: "How much is email protection, or a retest?", a: "Email protection is $390 to review and fix your records, or $99 a month if you want us to keep an eye on them. Help fixing is $180 an hour, and a retest of your check is $690. All prices are ex GST." },
+  { q: "How much is a website security check?", a: "From $249 per website, one-off, ex GST. The first call is free, and the final price is confirmed in writing before anything starts." },
+  { q: "Do you do penetration tests?", a: "By enquiry, from $3,500. Tell us about your app first. If a penetration test fits, we agree the scope in writing, and nothing is tested without your written authorisation." },
+  { q: "How much is email protection, a fix or monthly care?", a: "Email Protection Fix starts at $349. Fix + Retest starts at $990. Monthly Website Care is $149 a month. All prices are ex GST, and the final price is confirmed in writing first." },
+  { q: "Do you guarantee my site cannot be hacked?", a: "No honest provider can guarantee that. We find common gaps, help fix them and retest." },
   { q: "Is the check a penetration test?", a: "No. The Website Security Check is passive: we only look at what your site and domain show the public. No login, no attack, nothing changed." },
   { q: "Will you change anything on my website?", a: "Not during the check. If you want help fixing what we find, we agree the work with you first, in writing." },
   { q: "Who is it for?", a: "Australian small businesses with a website, especially online stores, booking sites and any business that takes customer details." },
@@ -46,8 +49,8 @@ export default function PricingPage() {
               <div className="flex flex-col justify-between gap-10 bg-[#5a3fd1] p-8 text-white sm:p-10">
                 <div>
                   <p className={MONO_LABEL} style={{ color: "#a5a0ff" }}>Website security check</p>
-                  <p className="mt-4 text-[44px] font-semibold leading-none tracking-tight">$690<span className="ml-2 text-[15px] font-medium text-white/60">per website</span></p>
-                  <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-white/70">One fixed price, agreed in writing before any work starts.</p>
+                  <p className="mt-4 text-[44px] font-semibold leading-none tracking-tight"><span className="mr-2 text-[18px] font-medium text-white/60">From</span>$249<span className="ml-2 text-[15px] font-medium text-white/60">one-off, per website</span></p>
+                  <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-white/70">Start here. The final price is agreed in writing before any work starts.</p>
                 </div>
                 <a href="/contact" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#dedcff]">
                   Request a security check <ArrowRight size={16} aria-hidden="true" />
@@ -63,7 +66,7 @@ export default function PricingPage() {
               </ul>
             </article>
           </Reveal>
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
+          <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {MORE_SECURITY.map((m, i) => (
               <Reveal key={m.t} delay={i * 0.06} className="h-full">
                 <article className="flex h-full flex-col rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 sm:p-8">

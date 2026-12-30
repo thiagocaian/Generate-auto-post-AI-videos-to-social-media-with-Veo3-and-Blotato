@@ -20,13 +20,14 @@ export const HEADER_LINKS: readonly { label: string; href: string }[] = [
 ];
 
 /**
- * The "Services" dropdown: only the security services Cytron sells today, in this order. The penetration test is
- * offered by enquiry until the contract and insurance are in place (AGENTS.md, "Claims on the site").
+ * The "Services" dropdown: only the security services Cytron sells today, in this order. Monthly Website Care is
+ * the recurring plan; the penetration test is by enquiry (AGENTS.md, "Claims on the site").
  */
 export const SERVICE_MENU: readonly { label: string; href: string; note: string }[] = [
   { label: "Website Security Check", href: "/website-security", note: "See what your site shows the internet" },
   { label: "Email Protection", href: "/services#email", note: "Stop fake invoices in your name" },
   { label: "Remediation & Retest", href: "/services#remediation", note: "Fix the gaps, then check again" },
+  { label: "Monthly Website Care", href: "/services#care", note: "A check every month, $149" },
   { label: "Penetration Test", href: "/services#pentest", note: "Deeper testing, by enquiry" },
 ];
 
