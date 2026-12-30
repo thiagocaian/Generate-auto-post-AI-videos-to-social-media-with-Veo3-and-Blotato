@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { Accent } from "@/components/site";
 import { CtaBand, MONO_LABEL, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow } from "@/components/marketing/page-kit";
 import { LaptopShield } from "@/components/marketing/flat-illustrations";
@@ -11,14 +11,15 @@ import { Reveal } from "@/components/marketing/reveal";
  * Security services (Dec 2026 menu). One section per service in the "Services ▾" dropdown, in the same order
  * and with the anchors it links to: #check, #email, #remediation, #pentest, then #how for "How we work".
  *
- * Copy approved by the owner (Dec 2026). Thread: find the gaps, fix them, prove they're fixed.
- * Sold today: the passive Website Security Check, Email Protection, and Remediation & Retest of what those
- * find. The penetration test is by enquiry only (no coverage list, no promises about what it includes) until
- * the contract and insurance are in place. Ongoing monitoring is not offered.
+ * Copy and prices approved by the owner (30 Dec 2026). Thread: find the gaps, fix them, prove they're fixed.
+ * Offer ladder: the check is the entry point, Fix + Retest is the next step, Monthly Website Care is the
+ * recurring plan (done by hand by the owner each month). The penetration test is by enquiry, with written
+ * authorisation and an agreed scope before any test.
  *
- * Claims: the check is passive (public pages and DNS only) and is never called a pentest. Do not add prices,
- * client numbers, past engagements, response times or certifications that Cytron has not confirmed. The
- * previews are labelled as examples.
+ * Claims: the check is passive (public pages and DNS only) and is never called a pentest. Never say "100%
+ * secure", "hack-proof" or "guaranteed", and never promise legal compliance, 24/7 monitoring or incident
+ * response. Do not add client numbers, past engagements, response times or certifications that Cytron has
+ * not confirmed. Prices change only with the owner's OK (AGENTS.md). The previews are labelled as examples.
  */
 
 const ACCENT = "#5a3fd1";
@@ -110,10 +111,32 @@ function RetestPreview() {
   );
 }
 
+function CarePreview() {
+  const rows: [string, keyof typeof DOT, string][] = [["Email records", "ok", "no change"], ["Browser protections", "ok", "no change"], ["Software on show", "warn", "new version out"]];
+  return (
+    <PreviewFrame>
+      <div className="mb-3 flex items-baseline justify-between">
+        <span className="text-[13px] font-semibold text-[#111827]">Monthly update</span>
+        <span className="font-mono text-[11px] text-[#6B7280]">1 thing changed</span>
+      </div>
+      <ul className="divide-y divide-[#F0F1F5]">
+        {rows.map(([t, d, note]) => (
+          <li key={t} className="flex items-center gap-3 py-2 text-[12.5px] text-[#374151]">
+            <span className={`h-2 w-2 shrink-0 rounded-full ${DOT[d]}`} aria-hidden="true" />
+            {t}
+            <span className="ml-auto font-mono text-[10.5px] text-[#6B7280]">{note}</span>
+          </li>
+        ))}
+      </ul>
+    </PreviewFrame>
+  );
+}
+
 type Service = {
   id: string;
   tag: string;
   t: string;
+  price: string;
   hook: string;
   body: string[];
   get: string;
@@ -128,6 +151,7 @@ const SERVICES: Service[] = [
     id: "check",
     tag: "01 · Check",
     t: "Website Security Check",
+    price: "From $249 one-off",
     hook: "See your website the way attackers do.",
     body: [
       "We look at what your site shows the internet: your connection, your settings, your email records and the software on show.",
@@ -143,9 +167,10 @@ const SERVICES: Service[] = [
     id: "email",
     tag: "02 · Email",
     t: "Email Protection",
+    price: "From $349",
     hook: "Stop scammers sending invoices in your name.",
-    body: ["We check SPF, DKIM and DMARC, then show you or your IT person how to fix them."],
-    get: "A clear yes or no for each record, and the exact change to make.",
+    body: ["We check SPF, DKIM and DMARC, then help fix the records that let fake email look real."],
+    get: "A clear yes or no for each record, the exact DNS change to make, and a retest after the fix.",
     cta: { href: "/contact", label: "Check my email" },
     ui: <EmailPreview />,
   },
@@ -153,25 +178,55 @@ const SERVICES: Service[] = [
     id: "remediation",
     tag: "03 · Fix",
     t: "Remediation & Retest",
+    price: "Fix + Retest from $990",
     hook: "Fixed means tested again.",
-    body: ["We help you or your developer fix what the check found, then check again to prove each gap is closed."],
-    get: "A short before-and-after report.",
+    body: ["We help you or your developer fix the gaps the check found, then test again to prove each fix works."],
+    get: "A priority fix plan, support while you fix, and a before-and-after retest report.",
     cta: { href: "/contact", label: "Get help fixing" },
     ui: <RetestPreview />,
   },
   {
+    id: "care",
+    tag: "04 · Monthly",
+    t: "Monthly Website Care",
+    price: "$149/month",
+    hook: "The basics drift. We keep watch.",
+    body: ["A monthly check for the basics that drift: email records, exposed files, browser protections, outdated software signals and new public risks."],
+    get: "A monthly website and email check, a short plain-English update, and a priority list when something changes.",
+    cta: { href: "/contact", label: "Ask about monthly care" },
+    ui: <CarePreview />,
+  },
+  {
     id: "pentest",
-    tag: "04 · By enquiry",
+    tag: "05 · By enquiry",
     t: "Penetration Test",
+    price: "By enquiry, from $3,500",
     hook: "Need deeper testing? Let's talk first.",
     body: [
       "For web apps with logins, customer accounts or payments, a penetration test goes further: we test the app the way a real attacker would.",
       "We only start with written authorisation and an agreed scope, so nothing is tested without your OK.",
     ],
-    get: "A conversation first, then a written scope you approve.",
+    get: "A written scope you approve first, testing only inside it, and findings explained with fix priorities.",
     cta: { href: "/contact", label: "Ask about a penetration test" },
     ui: <ScopePreview />,
   },
+];
+
+/* Pricing cards: the check is the way in, Fix + Retest the next step, monthly care the recurring plan. */
+const PRICES: { id: string; t: string; price: string; unit: string; d: string; f: string[]; cta: string; step?: string; featured?: boolean }[] = [
+  { id: "check", t: "Website Security Check", price: "From $249", unit: "one-off", step: "Start here", featured: true, d: "See what your website shows the internet: connection, browser protections, exposed files, email records and software on show.", f: ["Plain-English report", "What is protected, what is not, and what to fix first", "No login requested", "Nothing changed on your site"], cta: "Request a security check" },
+  { id: "email", t: "Email Protection Fix", price: "From $349", unit: "one-off", d: "Stop scammers sending invoices in your name. We check SPF, DKIM and DMARC, then help fix the records that let fake email look real.", f: ["SPF, DKIM and DMARC check", "Exact DNS changes explained clearly", "Retest after the fix"], cta: "Check my email" },
+  { id: "remediation", t: "Fix + Retest", price: "From $990", unit: "one-off", step: "Next step", d: "We help you or your developer fix the gaps found in the check, then test again to prove each fix works.", f: ["Priority fix plan", "Support during remediation", "Before-and-after retest report"], cta: "Get help fixing" },
+  { id: "care", t: "Monthly Website Care", price: "$149", unit: "/month", step: "Keep watch", d: "A monthly check for the basics that drift: email records, exposed files, browser protections, outdated software signals and new public risks.", f: ["Monthly website and email check", "Short plain-English update", "Priority list when something changes"], cta: "Ask about monthly care" },
+  { id: "pentest", t: "Penetration Test", price: "From $3,500", unit: "by enquiry", d: "For web apps with logins, customer accounts or payments. Deeper testing only starts with written authorisation and an agreed scope.", f: ["Scope agreed in writing first", "Testing only inside the approved scope", "Findings explained with fix priorities"], cta: "Ask about a penetration test" },
+];
+
+const FAQ = [
+  { q: "Do you need my password?", a: "No. The first check does not ask for your password." },
+  { q: "Will you change my website?", a: "No. The check is read-only, from the outside." },
+  { q: "Is the price fixed?", a: "The starting price is shown here. The final price is confirmed in writing before work starts." },
+  { q: "Do you guarantee my site cannot be hacked?", a: "No honest provider can guarantee that. We find common gaps, help fix them and retest." },
+  { q: "When is a penetration test needed?", a: "When your site has logins, customer accounts, payments or an API that needs deeper, authorised testing." },
 ];
 
 const STEPS = [
@@ -186,6 +241,7 @@ const PRINCIPLES = [
   { t: "Agreed scope", d: "We only look at what you approve." },
   { t: "Human reviewed", d: "A person checks every report." },
   { t: "Honest limits", d: "Unknown is marked unknown, not safe." },
+  { t: "Price in writing", d: "The final price is confirmed before work starts." },
 ];
 
 export default function ServicesPage() {
@@ -194,12 +250,40 @@ export default function ServicesPage() {
       <PageIntro
         eyebrow="Security services"
         title={<>Find the gaps.<br />Fix them.<br /><Accent>Prove they&apos;re fixed.</Accent></>}
-        lead="Website security for Australian small businesses, explained in plain English."
-        actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#services">See services</SecondaryLink></>}
+        lead={<>Clear pricing for small businesses that take customer details online. Start with a website security check, fix what matters first, then keep watch every month.<span className="mt-3 block text-[15px] font-medium text-[#0B0B1A]">Free first call. Written permission first. Fixed price confirmed in writing before we start.</span></>}
+        actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#pricing">See prices</SecondaryLink></>}
         aside={<LaptopShield className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
-      {/* The four services, in the same order as the "Services ▾" menu */}
+      {/* Pricing, right after the intro */}
+      <section id="pricing" className="scroll-mt-20 border-b border-[#ECEDF2] bg-[#FAFAFC] py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHead kicker="Pricing" title="Start with a check. Fix what matters. Keep watch." />
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {PRICES.map((p, i) => (
+              <Reveal key={p.id} delay={i * 0.04} className="h-full">
+                <article className={`flex h-full flex-col rounded-[20px] border-[2.5px] bg-white p-7 ${p.featured ? "border-[#00e0b4]" : "border-[#e6f8f3]"}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className={MONO} style={{ color: ACCENT }}>{p.t}</p>
+                    {p.step && <span className="shrink-0 rounded-full bg-[#F2FDF9] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#007a62]">{p.step}</span>}
+                  </div>
+                  <p className="mt-4 text-[32px] font-semibold leading-none tracking-tight text-[#0B0B1A]">{p.price}<span className="ml-1.5 text-[14px] font-medium text-[#6B7280]">{p.unit}</span></p>
+                  <p className="mt-4 text-[15px] leading-relaxed text-[#4B5563]">{p.d}</p>
+                  <ul className="mt-5 flex-1 divide-y divide-[#F0F1F5] text-[14.5px] text-[#374151]">
+                    {p.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
+                  </ul>
+                  <a href="/contact" className={`mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.featured ? "bg-[#5a3fd1] text-white hover:bg-[#4a32b8]" : "border-[2.5px] border-[#e6f8f3] text-[#0B0B1A] hover:bg-[#F5F5FA]"}`}>
+                    {p.cta} <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-5 text-[13px] text-[#6B7280]">Prices in AUD, ex GST. Free first call. The final price is confirmed in writing before work starts. Nothing is tested without written authorisation and an agreed scope.</p>
+        </div>
+      </section>
+
+      {/* The services in detail, in the same order as the "Services ▾" menu, with monthly care before the pentest */}
       <section id="services" className="scroll-mt-20 bg-white py-24 sm:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <SectionHead kicker="What we do" title="Find the gaps. Fix them. Prove they're fixed." />
@@ -210,6 +294,7 @@ export default function ServicesPage() {
                   <div className={`p-7 sm:p-9 ${i % 2 ? "lg:order-2" : ""}`}>
                     <p className={MONO} style={{ color: ACCENT }}>{s.tag}</p>
                     <h3 className="mt-3 text-[24px] font-semibold tracking-tight text-[#0B0B1A]">{s.t}</h3>
+                    <p className="mt-1 font-mono text-[13px] font-semibold text-[#007a62]">{s.price}</p>
                     <p className="mt-2 text-[18px] font-semibold text-[#5a3fd1]">{s.hook}</p>
                     <div className="mt-4 space-y-2 text-[15px] leading-relaxed text-[#4B5563]">
                       {s.body.map((line) => <p key={line}>{line}</p>)}
@@ -262,10 +347,27 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-20 border-t border-[#ECEDF2] bg-[#FAFAFC] py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionHead kicker="FAQ" title="Before you ask." />
+          <div className="divide-y divide-[#E6E7EE] border-y border-[#E6E7EE]">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#0B0B1A]">
+                  {f.q}<ChevronRight size={18} className="shrink-0 text-[#9CA3AF] transition group-open:rotate-90" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CtaBand
         eyebrow="Free first call"
-        title="Find out what your website shows to strangers."
-        text="Send us your website address. We'll explain what we'd check and give you a fixed price."
+        title="Not sure how safe your website is?"
+        text="Send us your website address. We'll explain what we would check and confirm the price in writing before anything starts."
         primary={{ href: "/contact", label: "Request a security check" }}
         secondary={{ href: "/website-security", label: "What we check" }}
       />

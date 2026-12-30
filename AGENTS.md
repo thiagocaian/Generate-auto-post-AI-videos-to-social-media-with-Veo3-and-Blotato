@@ -61,22 +61,30 @@ Vercel in production). Names used: `NEXT_PUBLIC_SUPABASE_URL`,
   component or anything under `"use client"`.
 
 ## Claims on the site
-Security services, in the order of the "Services ▾" menu (Dec 2026):
+Security services, in the order of the "Services ▾" menu (30 Dec 2026):
 1. **Website Security Check** — passive: public pages and DNS only, no login,
    no attack, nothing changed. Never call this check a penetration test.
-2. **Email Protection** — SPF, DKIM and DMARC: a yes or no per record and the
-   exact change to make.
-3. **Remediation & Retest** — help fixing what the check and email review
-   found, then check again. Only for those findings for now.
-4. **Penetration Test — by enquiry only.** Active testing, only with written
-   authorisation and an agreed scope. Until the owner confirms a contract and
-   insurance, do not list what it covers (OWASP/WSTG, APIs…) or promise
-   evidence, severity or retests for it.
-Ongoing monitoring is **not** offered: do not put it back on the site.
+2. **Email Protection (Fix)** — SPF, DKIM and DMARC: a yes or no per record,
+   the exact DNS change, and a retest after the fix.
+3. **Remediation & Retest ("Fix + Retest")** — a priority fix plan, help while
+   the client or their developer fixes the gaps, then a before-and-after retest.
+4. **Monthly Website Care** — a monthly passive check of email records, exposed
+   files, browser protections and software on show, with a short update. Done
+   by hand by the owner; no automation exists yet. Never promise 24/7
+   monitoring, a SOC or incident response.
+5. **Penetration Test — by enquiry.** Active testing, only with written
+   authorisation and an agreed scope. The site may say: scope agreed in writing
+   first, testing only inside it, findings explained with fix priorities. Do
+   not list what it covers (OWASP/WSTG, APIs…) or promise unlimited testing.
 
-Prices confirmed by the owner (Dec 2026, AUD ex GST): Website Security Check
-$690 per website; Email Protection $390 (review and fix) or $99/month ongoing;
-Remediation $180/hour, retest of a check $690; Penetration Test by enquiry.
+Prices confirmed by the owner (30 Dec 2026, AUD ex GST; these replace the
+earlier $690 / $390 / $180 prices): Website Security Check from $249 one-off;
+Email Protection Fix from $349; Fix + Retest from $990; Monthly Website Care
+$149/month; Penetration Test by enquiry, from $3,500. Free first call; the final
+price is confirmed in writing before work starts.
+
+- Never write "100% secure", "hack-proof", "guaranteed protection", or promise
+  legal compliance or certifications Cytron does not hold.
 
 - Do not add prices, client numbers, past engagements, response times or
   certifications the owner has not confirmed.
