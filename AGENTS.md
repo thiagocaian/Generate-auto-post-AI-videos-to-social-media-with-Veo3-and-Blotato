@@ -71,6 +71,10 @@ Security services, in the order of the "Services ▾" menu (Dec 2026):
    evidence, severity or retests for it.
 Ongoing monitoring is **not** offered: do not put it back on the site.
 
+Prices confirmed by the owner (Dec 2026, AUD ex GST): Website Security Check
+$690 per website; Email Protection $390 (review and fix) or $99/month ongoing;
+Remediation $180/hour, retest of a check $690; Penetration Test by enquiry.
+
 - Do not add prices, client numbers, past engagements, response times or
   certifications the owner has not confirmed.
 - Keep copy short: one idea per line, plain English.
