@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ServicesPage from "@/components/marketing/services-page";
 
 export const metadata: Metadata = {
-  title: "Automation services | What your AI agent handles | CYTRON",
-  description: "What a Cytron agent takes off your plate: missed calls, bookings, reminders, invoices and lead capture, with human review built in. For e-commerce and trade businesses on the Gold Coast.",
+  title: "Security services | Website check, penetration testing & retest | CYTRON",
+  description: "Cytron security services for small businesses on the Gold Coast: passive website security checks, authorised web application penetration tests, and remediation with retest to prove each fix works.",
   alternates: { canonical: "/services" },
 };
 

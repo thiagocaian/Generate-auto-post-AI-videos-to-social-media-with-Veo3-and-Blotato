@@ -426,3 +426,6 @@ a:hover .cytron-arrow { transform: translateX(4px); }
   .cytron-pulse-in, .cytron-pulse-out, .cytron-agent-ring { display: none; }
   .cytron-approve { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* Dec 2026 security refresh: accent words inside dark intros use the light indigo. */
+.cytron-dark-title .text-\[\#3f37a2\] { color: #a5a0ff; }

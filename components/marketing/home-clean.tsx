@@ -14,21 +14,26 @@ import { TRUST } from "@/lib/trust-config";
  * one accent colour, no photos. Motion is light and stops under reduced motion
  * (globals.css, "Clean home"). The older home stays in home.tsx.
  *
- * Claims: the check is passive (public pages and DNS only). Do not describe it as a
- * penetration test, and do not add prices, client numbers or certifications that
- * Cytron has not confirmed.
+ * Claims: the check is passive (public pages and DNS only). Do not describe the check as a
+ * penetration test (that is a separate, authorised service on /services), and do not add
+ * prices, client numbers or certifications that Cytron has not confirmed.
  */
 
 const ACCENT = "#3f37a2";
 
 
-const BEFORE_AFTER = [
-  { before: "Anyone may be able to send email that looks like it came from you", after: "You know if your domain is protected, and the exact record to add" },
-  { before: "Old website software with no more security updates", after: "Outdated versions we can see are listed, with what to update" },
-  { before: "Private files or keys left visible by mistake", after: "We look for common exposed files and keys in public code" },
-  { before: "A privacy policy that misses the services you really use", after: "The gaps between your policy and your website, written down" },
-  { before: "A technical report nobody understands", after: "Plain English, with the most important fix first" },
+const FINDINGS: { level: "High" | "Medium" | "Low"; risk: string; fix: string }[] = [
+  { level: "High", risk: "Anyone can send email as you", fix: "The record that stops it" },
+  { level: "High", risk: "Private files left public", fix: "Exposed files and keys found" },
+  { level: "Medium", risk: "Outdated website software", fix: "What to update, in order" },
+  { level: "Low", risk: "Privacy policy gaps", fix: "Every gap written down" },
 ];
+
+const LEVEL_CLS = {
+  High: "bg-rose-500/15 text-rose-300 ring-rose-400/30",
+  Medium: "bg-amber-400/15 text-amber-200 ring-amber-300/30",
+  Low: "bg-white/10 text-white/70 ring-white/20",
+} as const;
 
 const NICHES = [
   {
@@ -64,7 +69,7 @@ const PRINCIPLES = [
 ];
 
 const FAQ = [
-  { q: "Is this a penetration test?", a: "No. It is a passive check of what your website shows the public. A penetration test actively tries to break in, needs a different agreement and is not part of this service. If your business needs one, we will tell you." },
+  { q: "Is this a penetration test?", a: "No. The security check is passive: it only looks at what your website shows the public. If you need active testing, we also run an authorized penetration test, under a separate written agreement and an agreed scope." },
   { q: "Can the check break my website?", a: "It is designed not to. We make a small number of normal page requests, slowly, and stop if your website asks us to." },
   { q: "Do you need my passwords?", a: "No. Please don't send them. We only need your website address and your written permission." },
   { q: "Does a good result mean my website is 100% secure?", a: "No honest check can promise that. It shows the problems visible from the outside on the day we look. It doesn't cover what sits behind your login." },
@@ -267,21 +272,31 @@ export default function HomeClean() {
         <Reveal className="flex max-w-3xl flex-col gap-4">
           <p className={eyebrow} style={{ color: ACCENT }}>THE PROBLEM</p>
           <h2 className={h2}>Most gaps stay hidden until someone uses them.</h2>
-          <p className="text-lg leading-relaxed text-[#4B5563]">A website can look perfect and still leave the door open. These are common gaps for small businesses, and what you know after a check.</p>
+          <p className="text-lg leading-relaxed text-[#4B5563]">A website can look perfect and still leave the door open. Common gaps, and what a check tells you.</p>
         </Reveal>
-        <Reveal className="overflow-hidden rounded-3xl border border-[#E5E7EB]">
-          <div className="grid grid-cols-2 bg-[#F9FAFB] text-sm font-semibold">
-            <span className="px-5 py-4 text-[#6B7280] sm:px-8">Without a check</span>
-            <span className="border-l border-[#E5E7EB] px-5 py-4 sm:px-8" style={{ color: ACCENT }}>With Cytron</span>
+        <Reveal className="overflow-hidden rounded-[24px] bg-[#08081a] text-white shadow-[0_40px_90px_-40px_rgba(63,55,162,0.6)]">
+          <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5 sm:px-8">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
+            <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">Example findings · yourbusiness.com.au</span>
+          </div>
+          <div className="hidden grid-cols-[110px_1fr_1fr] gap-6 px-8 pb-2 pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/40 md:grid">
+            <span>Severity</span><span>Without a check</span><span>What you get</span>
           </div>
           <ul>
-            {BEFORE_AFTER.map((r) => (
-              <li key={r.before} className="grid grid-cols-2 border-t border-[#E5E7EB] text-[15px] sm:text-base">
-                <span className="flex items-start gap-3 px-5 py-5 text-[#4B5563] sm:px-8"><X size={18} className="mt-0.5 flex-none text-[#9CA3AF]" aria-hidden="true" />{r.before}</span>
-                <span className="flex items-start gap-3 border-l border-[#E5E7EB] px-5 py-5 font-medium sm:px-8"><Check size={18} className="mt-0.5 flex-none" style={{ color: ACCENT }} aria-hidden="true" />{r.after}</span>
+            {FINDINGS.map((f) => (
+              <li key={f.risk} className="grid gap-2 border-t border-white/[0.07] px-5 py-5 first:border-t-0 sm:px-8 md:grid-cols-[110px_1fr_1fr] md:items-center md:gap-6 md:first:border-t">
+                <span className={`w-fit rounded-md px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider ring-1 ring-inset ${LEVEL_CLS[f.level]}`}>{f.level}</span>
+                <span className="text-[17px] font-semibold text-white">{f.risk}</span>
+                <span className="flex items-center gap-2 text-[15px] text-white/70"><span className="text-[#a5a0ff]" aria-hidden="true">→</span>{f.fix}</span>
               </li>
             ))}
           </ul>
+          <div className="flex flex-col gap-4 border-t border-white/10 bg-white/[0.03] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <span className="text-[15px] text-white/70">Plain English, most important fix first.</span>
+            <a href="/contact" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#dedcff]">Check my website <span className="cytron-arrow" aria-hidden="true">→</span></a>
+          </div>
         </Reveal>
       </section>
 
