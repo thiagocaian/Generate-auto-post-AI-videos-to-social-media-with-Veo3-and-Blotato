@@ -262,16 +262,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Second offer, one line */}
-      <section id="agents" className="scroll-mt-20 bg-white">
-        <div className="mx-auto max-w-6xl px-5">
-          <a href="/how-it-works" className="group flex flex-col gap-2 border-y border-[#ECEDF2] py-7 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-[15px] text-[#4B5563]"><span className="font-semibold text-[#0B0B1A]">Also from Cytron:</span> secure automation that answers enquiries, books jobs and sends invoices.</span>
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B0B1A]">How it works<ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>
-          </a>
-        </div>
-      </section>
-
       <CtaBand
         eyebrow="Free first call"
         title="Find out what your website shows to strangers."

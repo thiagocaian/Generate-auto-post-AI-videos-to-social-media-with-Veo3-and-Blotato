@@ -26,7 +26,7 @@ export default function ContactPage() {
               Let&apos;s see how well your website is <span className="text-[#00a884]">protected</span>.
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-[#4b5563]">
-              Free first call, no obligation. Looking for automation instead? Choose it in the form.
+              Free first call, no obligation.
             </p>
             {TRUST.phone && (
               <p className="mt-4 text-[15px] text-[#6b7280]">

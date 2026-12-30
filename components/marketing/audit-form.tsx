@@ -12,7 +12,8 @@ const inputClass = "w-full rounded-lg border border-[#e7e6f0] bg-white px-3.5 py
 const labelClass = "mb-1.5 block text-xs font-semibold text-[#2e3248]";
 const errorClass = "mt-1.5 text-xs font-medium text-red-700";
 
-type Topic = "security" | "automation";
+// Cytron is cybersecurity only (Dec 2026): the form has one topic. The API still accepts the field as before.
+type Topic = "security";
 type FieldKey = "name" | "businessName" | "email" | "phone" | "website" | "responseProcess";
 type ErrorKey = FieldKey | "consent";
 type FormState = {
@@ -46,15 +47,6 @@ const COPY = {
     done: "We received your website security request. A person at Cytron will review it and contact you.",
     next: "Next step: we get in touch about your website. Nothing is checked until you confirm in writing.",
   },
-  automation: {
-    title: "Free Automation Assessment",
-    question: "Which task takes the most time? *",
-    placeholder: "e.g. reconciling invoices at month-end, or typing new enquiries into the CRM...",
-    missing: "Tell us which task takes the most time.",
-    submit: "Request a Free Automation Assessment",
-    done: "We received your Free Automation Assessment request. A person at Cytron will review it and contact you about the task you described.",
-    next: "Next step: we review the task and get in touch to arrange the assessment. Nothing is booked yet.",
-  },
 } as const;
 
 /** "acme.com.au" -> "https://acme.com.au"; empty string when it is not a web address. */
@@ -85,7 +77,7 @@ function validate(form: FormState, topic: Topic): Partial<Record<ErrorKey, strin
 export default function AuditForm({ preview = false }: { preview?: boolean }) {
   const reduced = useReducedMotionSafe();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [topic, setTopic] = useState<Topic>("security");
+  const topic: Topic = "security";
   const copy = COPY[topic];
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -116,7 +108,6 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("topic") === "automation") setTopic("automation");
     const fromHero = params.get("email");
     if (fromHero) setForm((prev) => (prev.email ? prev : { ...prev, email: fromHero.slice(0, 200) }));
     // Home hero form (home-clean.tsx) leaves website + email in sessionStorage, never in the URL.
@@ -209,17 +200,6 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={trans} className="relative space-y-5" noValidate aria-busy={status === "loading"}>
-            <fieldset>
-              <legend className={labelClass}>What do you need?</legend>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {([["security", "Website security check"], ["automation", "Automation"]] as const).map(([value, label]) => (
-                  <label key={value} className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 text-sm font-semibold text-[#0f1222] transition-colors ${topic === value ? "border-[#3f37a2] bg-[#f6f5ff]" : "border-[#e7e6f0] bg-white hover:bg-[#f6f5ff]"}`}>
-                    <input type="radio" name="topic" value={value} checked={topic === value} onChange={() => { setTopic(value); setErrors({}); }} className="accent-[#3f37a2]" />
-                    {label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label className={labelClass} htmlFor="audit-name">Your name *</label>

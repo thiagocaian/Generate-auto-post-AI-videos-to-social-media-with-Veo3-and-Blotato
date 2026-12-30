@@ -12,7 +12,10 @@ Antigravity, DeepSeek Harness, Cursor, Grok…). Read this before changing code.
 Cytron's marketing site and internal platform: Next.js 16 (App Router),
 React 19, TypeScript, Tailwind CSS, Supabase, Stripe, Resend.
 Main offer: security services for small businesses on the Gold Coast.
-Automation is the second offer. Site copy is about security first.
+Since Dec 2026 Cytron is a cybersecurity-only company: business automation
+(CRM, leads, invoices, orders) is off the public site, and its old pages
+redirect to `/services` (`next.config.mjs`). Security automation, such as a
+recurring check with alerts, can come later once it is built and priced.
 The live site (cytron.com.au) comes from the branch
 `cursor/cytronai-audit-booking-1b52`, not from `main` (`main` is an old
 version). Start new work from that branch.
