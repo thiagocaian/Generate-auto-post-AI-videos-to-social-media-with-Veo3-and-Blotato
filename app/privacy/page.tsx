@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy — CYTRON",
   alternates: { canonical: "/privacy" },
   description:
-    "Privacy Policy for CYTRON. How Cytron handles personal information for AI and workflow automation, including TikTok and Meta account data used only to publish posts a business has approved.",
+    "Privacy Policy for CYTRON. How Cytron handles personal information for its cybersecurity services, and TikTok and Meta account data used only to publish posts a business has approved.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p style={{ color: "#6b7280", fontSize: 14, marginBottom: 48 }}>
-          Last updated: 9 December 2026
+          Last updated: 30 December 2026
         </p>
 
         <Section title="1. Introduction">
@@ -55,16 +55,16 @@ export default function PrivacyPolicyPage() {
             <a href="https://cytron.com.au" style={linkStyle}>
               cytron.com.au
             </a>{" "}
-            and provides AI and workflow automation services for Australian
-            businesses (&quot;Service&quot;). The Service includes a marketing
+            and provides cybersecurity services for Australian businesses
+            (&quot;Service&quot;). The Service includes a marketing
             service that publishes a business&apos;s own videos to that
             business&apos;s own TikTok, Instagram and Facebook accounts, and
             only after the business approves each post.
           </p>
           <p>
             This Privacy Policy explains how we collect, use, store and
-            disclose personal information when you use the website, ask us to
-            automate work, or connect a social account.
+            disclose personal information when you use the website, ask us for
+            a security service, or connect a social account.
           </p>
           <p>
             We handle personal information in accordance with the Privacy Act
