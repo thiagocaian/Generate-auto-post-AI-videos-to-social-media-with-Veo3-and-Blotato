@@ -1,12 +1,11 @@
 "use client";
 
 import React from "react";
-import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
-import { Check, ChevronRight } from "lucide-react";
-import { Accent, Eyebrow, Heading } from "@/components/site";
-import { CtaBand, PageIntro, PrimaryLink, SecondaryLink } from "@/components/marketing/page-kit";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { Accent } from "@/components/site";
+import { ACCENT, CtaBand, MONO_LABEL, PageIntro, PrimaryLink, SecondaryLink, SectionHead } from "@/components/marketing/page-kit";
+import { SecurePayment } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
-import { LiquidGlass } from "@/components/marketing/glass";
 
 const PLANS = [
   {
@@ -70,10 +69,16 @@ const PLANS = [
 
 const SECURITY = ["Free first call", "Passive check of your website and domain", "Plain-English report, most important fixes first", "Reviewed by a person before you get it"];
 
+const MORE_SECURITY = [
+  { t: "Authorized Penetration Test", price: "Quoted after scoping", d: "Active testing of your web app, with your written authorisation.", f: ["Agreed scope in writing", "Evidence and severity for each finding", "Retest included in the plan"] },
+  { t: "Remediation & Retest", price: "Quoted with your report", d: "We help fix each finding, then test again to confirm.", f: ["Fixes by us or your developer", "Retest of every finding", "Updated report when it's closed"] },
+];
+
 const INCLUDED = ["Works with the tools you already use", "Read-only first, one click back to manual", "Your data and accounts stay yours", "Local Gold Coast team"];
 
 const FAQ = [
   { q: "How much is a website security check?", a: "The first call is free. We then give you a fixed price in writing, based on your website, before any work starts." },
+  { q: "How is a penetration test priced?", a: "We agree the scope with you first: which app, which environment and what is off limits. You get the price in writing before testing starts, and nothing is tested without your written authorisation." },
   { q: "What does automation cost?", a: "The Free Automation Assessment is free. Monthly plans start at $349, plus a setup fee from $990. Growth is $649, Business is $999, and Enterprise is $1,499+ a month with a custom setup. Prices are in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges." },
   { q: "Is there a lock-in contract?", a: "Your workflows, your data, your accounts. No black box and no lock-in." },
   { q: "Do I need to change the software I use?", a: "No. We connect to what you already use: your store, warehouse system, accounting, email and chat." },
@@ -85,107 +90,124 @@ const FAQ = [
 ];
 
 export default function PricingPage() {
-  const reduced = useReducedMotionSafe();
   return (
     <div>
       <PageIntro
         eyebrow="Pricing"
         title={<>Clear prices, <Accent>agreed before we start</Accent>.</>}
-        lead="Website security checks are quoted at a fixed price after a free first call. Automation runs on the monthly plans below."
+        lead="Security work is quoted in writing after a free call. Automation runs on monthly plans."
         actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#automation">Automation plans</SecondaryLink></>}
+        aside={<SecurePayment className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
-      <section className="cytron-on-dark pt-16 sm:pt-20">
-        <Reveal className="mx-auto max-w-6xl px-5">
-          <LiquidGlass reduced={reduced} lite className="ring-2 ring-[#3f37a2]" panelClassName="p-7 sm:p-9" sheenDelay="0.6s">
-            <div className="flex flex-wrap items-center justify-between gap-8">
-              <div className="min-w-0 flex-[1_1_420px]">
-                <h2 className="text-xl font-semibold text-[#111827]">Website security check</h2>
-                <p className="mt-2 text-[34px] font-semibold tracking-tight text-[#111827]">Fixed quote</p>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">The price depends on your website. You see it in writing before any work starts.</p>
-              </div>
-              <ul className="min-w-0 flex-[1_1_320px] space-y-2.5 text-[15px] text-[#374151]">
-                {SECURITY.map((f) => <li key={f} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{f}</li>)}
-              </ul>
-              <PrimaryLink href="/contact">Request a security check</PrimaryLink>
-            </div>
-          </LiquidGlass>
-        </Reveal>
-      </section>
-
-      <section id="automation" className="cytron-on-dark scroll-mt-20 py-16 sm:py-20">
+      {/* Main offer */}
+      <section className="bg-white pt-24">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-10">
-            <Eyebrow>Automation plans</Eyebrow>
-            <Heading>Repetitive work, handled every month.</Heading>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {PLANS.map((p, i) => (
-              <Reveal key={p.t} delay={i * 0.07} className="h-full">
-              <LiquidGlass
-                reduced={reduced}
-                lite
-                fill
-                className={p.hot ? "ring-2 ring-[#3f37a2]" : ""}
-                panelClassName="p-7"
-                sheenDelay={`${i * 0.9 + 0.6}s`}
-              >
-                <div className="relative flex h-full flex-col">
-                  <div className="flex min-h-[26px] items-center justify-between">
-                    {p.hot ? (
-                      <p className="rounded-full bg-[#efedfb] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#3f37a2]">Recommended</p>
-                    ) : (
-                      <span aria-hidden className="h-[26px]" />
-                    )}
-                  </div>
-                  <h2 className="mt-4 text-xl font-semibold text-[#111827]">{p.t}</h2>
-                  <p className="mt-2 text-[34px] font-semibold tracking-tight text-[#111827]">
-                    {p.price}
-                    {p.unit && <span className="text-base font-medium text-[#4B5563]">{p.unit}</span>}
-                  </p>
-                  {"note" in p && p.note && <p className="mt-1 text-sm font-medium text-[#4B5563]">{p.note}</p>}
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{p.d}</p>
-                  <ul className="mt-6 flex-1 space-y-2.5 text-[15px] text-[#374151]">
-                    {p.f.map((f) => <li key={f} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{f}</li>)}
-                  </ul>
-                  <a href="/contact?topic=automation" className={`mt-8 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.hot ? "bg-[#3f37a2] text-white hover:bg-[#352e8c]" : "border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F5F7FF]"}`}>
-                    {p.cta} <ChevronRight size={16} />
-                  </a>
+          <SectionHead kicker="Security services" title="Clear scope. Price in writing first." />
+          <Reveal className="mt-12">
+            <article className="grid overflow-hidden rounded-[24px] border-[2.5px] border-[#e6f8f3] bg-white lg:grid-cols-[1fr_1fr]">
+              <div className="flex flex-col justify-between gap-10 bg-[#5a3fd1] p-8 text-white sm:p-10">
+                <div>
+                  <p className={MONO_LABEL} style={{ color: "#a5a0ff" }}>Website security check</p>
+                  <p className="mt-4 text-[44px] font-semibold leading-none tracking-tight">Fixed quote</p>
+                  <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-white/70">Depends on your website. In writing, before any work starts.</p>
                 </div>
-              </LiquidGlass>
+                <a href="/contact" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#dedcff]">
+                  Request a security check <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+              <ul className="divide-y divide-[#F0F1F5] p-8 sm:p-10">
+                {SECURITY.map((f, i) => (
+                  <li key={f} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
+                    <span className="font-mono text-[12px] font-semibold" style={{ color: ACCENT }}>0{i + 1}</span>
+                    <span className="text-[16px] font-medium text-[#0B0B1A]">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {MORE_SECURITY.map((m, i) => (
+              <Reveal key={m.t} delay={i * 0.06} className="h-full">
+                <article className="flex h-full flex-col rounded-[20px] border-[2.5px] border-[#e6f8f3] bg-white p-7 sm:p-8">
+                  <p className={MONO_LABEL} style={{ color: ACCENT }}>{m.t}</p>
+                  <p className="mt-4 text-[26px] font-semibold leading-tight tracking-tight text-[#0B0B1A]">{m.price}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{m.d}</p>
+                  <ul className="mt-5 flex-1 divide-y divide-[#F0F1F5] text-[14.5px] text-[#374151]">
+                    {m.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
+                  </ul>
+                  <a href="/contact" className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border-[2.5px] border-[#e6f8f3] px-5 py-2.5 text-sm font-semibold text-[#0B0B1A] transition-colors hover:bg-[#F5F5FA]">
+                    Talk to us <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                </article>
               </Reveal>
             ))}
           </div>
-          <LiquidGlass reduced={reduced} lite className="mt-8" panelClassName="px-6 py-5" sheenDelay="4s">
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14.5px] text-[#374151]">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">Every plan</span>
-              {INCLUDED.map((t) => <span key={t} className="flex items-center gap-2"><Check size={16} className="text-emerald-700" />{t}</span>)}
-            </div>
-          </LiquidGlass>
-          <p className="mt-4 text-center text-xs text-[#4B5563]">Prices in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges.</p>
         </div>
       </section>
 
-      <section id="faq" className="cytron-on-dark scroll-mt-20 py-20 sm:py-24">
-        <Reveal className="mx-auto max-w-3xl px-5">
-          <Eyebrow>FAQ</Eyebrow>
-          <Heading>Questions we hear a lot.</Heading>
-          <LiquidGlass reduced={reduced} tall className="mt-10" panelClassName="px-6" sheenDelay="1.5s">
-            <div className="divide-y divide-slate-900/[0.08]">
-                {FAQ.map((f) => (
-                  <details key={f.q} className="group py-5">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#111827]">
-                      {f.q}<ChevronRight size={18} className="shrink-0 text-slate-400 transition group-open:rotate-90" />
-                    </summary>
-                    <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{f.a}</p>
-                  </details>
-                ))}
-            </div>
-          </LiquidGlass>
-        </Reveal>
+      {/* Automation */}
+      <section id="automation" className="scroll-mt-20 bg-white py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionHead kicker="Automation plans" title="Repetitive work, handled every month." />
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {PLANS.map((p, i) => {
+              const dark = !!p.hot;
+              return (
+                <Reveal key={p.t} delay={i * 0.06} className="h-full">
+                  <article className={`relative flex h-full flex-col rounded-[20px] border p-7 ${dark ? "border-transparent bg-[#5a3fd1] text-white shadow-[0_30px_70px_-30px_rgba(63,55,162,0.7)]" : "border-[#E6E7EE] bg-white"}`}>
+                    <div className="flex items-center justify-between">
+                      <p className={MONO_LABEL} style={{ color: dark ? "#a5a0ff" : ACCENT }}>{p.t}</p>
+                      {dark && <span className="rounded-md bg-white/10 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white/80">Recommended</span>}
+                    </div>
+                    <p className={`mt-5 text-[38px] font-semibold leading-none tracking-tight ${dark ? "text-white" : "text-[#0B0B1A]"}`}>
+                      {p.price}<span className={`ml-1 text-[15px] font-medium ${dark ? "text-white/60" : "text-[#6B7280]"}`}>{p.unit}</span>
+                    </p>
+                    <p className={`mt-2 font-mono text-[12px] ${dark ? "text-white/55" : "text-[#6B7280]"}`}>{p.note}</p>
+                    <p className={`mt-5 text-[15px] leading-relaxed ${dark ? "text-white/75" : "text-[#4B5563]"}`}>{p.d}</p>
+                    <ul className={`mt-6 flex-1 divide-y text-[14.5px] ${dark ? "divide-white/10 text-white/85" : "divide-[#F0F1F5] text-[#374151]"}`}>
+                      {p.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
+                    </ul>
+                    <a href="/contact?topic=automation" className={`mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${dark ? "bg-white text-[#0A0038] hover:bg-[#dedcff]" : "border-[2.5px] border-[#e6f8f3] text-[#0B0B1A] hover:bg-[#F5F5FA]"}`}>
+                      {p.cta} <ArrowRight size={15} aria-hidden="true" />
+                    </a>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-[#ECEDF2] py-5 text-[14.5px] text-[#374151]">
+            <span className={MONO_LABEL} style={{ color: ACCENT }}>Every plan</span>
+            {INCLUDED.map((t) => <span key={t}>{t}</span>)}
+          </div>
+          <p className="mt-4 text-xs text-[#6B7280]">Prices in AUD, ex GST where applicable. API usage, phone and SMS are subject to included allowances or additional charges.</p>
+        </div>
       </section>
 
-      <CtaBand title="Not sure which plan fits?" text="It starts with the Free Automation Assessment. We'll recommend the right plan for your business." />
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-20 border-t border-[#ECEDF2] bg-[#FAFAFC] py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionHead kicker="FAQ" title="Questions we hear a lot." />
+          <div className="divide-y divide-[#E6E7EE] border-y border-[#E6E7EE]">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-[#0B0B1A]">
+                  {f.q}<ChevronRight size={18} className="shrink-0 text-[#9CA3AF] transition group-open:rotate-90" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand
+        eyebrow="Free first call"
+        title="Not sure where to start?"
+        text="Start with a security check. If automation fits too, we'll tell you which plan."
+        primary={{ href: "/contact", label: "Request a security check" }}
+        secondary={{ href: "/contact?topic=automation", label: "Automation assessment" }}
+      />
     </div>
   );
 }

@@ -426,3 +426,51 @@ a:hover .cytron-arrow { transform: translateX(4px); }
   .cytron-pulse-in, .cytron-pulse-out, .cytron-agent-ring { display: none; }
   .cytron-approve { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* Light flat style (Dec 2026, owner's choice): mint + purple, Helvetica bold headings, system text.
+   Shapes and illustrations come from page-kit.tsx and flat-illustrations.tsx. */
+.cytron-text, .cytron-plex { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.cytron-display { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+/* Accent words in a purple heading turn mint-deep; on the purple band they turn mint. */
+.fl-title .text-\[\#3f37a2\] { color: #00a884; }
+.fl-on-purple .text-\[\#3f37a2\] { color: #00e0b4; }
+.fl-band { background: linear-gradient(180deg, #ffffff 0%, #f2fdf9 100%); }
+.fl-purple { background: #5a3fd1; }
+
+@keyframes fl-float { 50% { transform: translateY(-10px) rotate(8deg); } }
+@keyframes fl-spin { to { transform: rotate(360deg); } }
+@keyframes fl-hook { 0%,100% { transform: translateY(0); } 40%,60% { transform: translateY(-70px); } }
+@keyframes fl-card { 0%,30% { transform: translateY(0); } 40%,55% { transform: translateY(-70px); } 70%,100% { transform: translateY(0); } }
+@keyframes fl-shackle { 0%,55% { transform: translateY(0); } 68%,100% { transform: translateY(18px); } }
+@keyframes fl-scan { from { transform: translateY(0); } to { transform: translateY(300px); } }
+@keyframes fl-tick { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes fl-bob { 50% { transform: translateY(12px); } }
+@keyframes fl-pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes fl-draw { 0%,15% { stroke-dashoffset: 100; } 45%,100% { stroke-dashoffset: 0; } }
+@keyframes fl-sweep { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-150px,-30px); } 50% { transform: translate(-120px,40px); } 75% { transform: translate(-30px,20px); } }
+@keyframes fl-tilt { 50% { transform: rotate(-3deg) translateY(-6px); } }
+@keyframes fl-coin { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes fl-send { 0%,100% { transform: translate(0,0); opacity: 1; } 45% { transform: translate(10px,-12px); } }
+
+.fl-float { animation: fl-float 6s ease-in-out infinite; }
+.fl-spin { animation: fl-spin 12s linear infinite; transform-box: fill-box; transform-origin: center; }
+.fl-hook { animation: fl-hook 5s ease-in-out infinite; }
+.fl-card { animation: fl-card 5s ease-in-out infinite; }
+.fl-shackle { animation: fl-shackle 5s cubic-bezier(.6,0,.2,1.3) infinite; }
+.fl-scan { animation: fl-scan 2.6s ease-in-out infinite alternate; }
+.fl-tick { animation: fl-tick 2.4s ease-in-out infinite; }
+.fl-bob { animation: fl-bob 4s ease-in-out infinite; }
+.fl-pop { animation: fl-pop 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.fl-draw { stroke-dasharray: 100; animation: fl-draw 4s ease-out infinite; }
+.fl-sweep { animation: fl-sweep 7s ease-in-out infinite; }
+.fl-card-tilt { animation: fl-tilt 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.fl-coin { animation: fl-coin 3s ease-in-out infinite; }
+.fl-send { animation: fl-send 4s ease-in-out infinite; }
+.fl-tile { transition: border-color .2s, transform .2s; }
+.fl-tile:hover { border-color: #00e0b4; transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.fl-float,.fl-spin,.fl-hook,.fl-card,.fl-shackle,.fl-scan,.fl-tick,.fl-bob,.fl-pop,.fl-draw,.fl-sweep,.fl-card-tilt,.fl-coin,.fl-send) { animation: none !important; }
+  .fl-draw { stroke-dashoffset: 0; }
+  .fl-tile:hover { transform: none; }
+}

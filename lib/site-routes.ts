@@ -5,7 +5,7 @@ import { SERVICE_PATHS } from "@/lib/how-it-works-services";
 
 export const NAV_LINKS = [
   { label: "Website security", href: "/website-security" },
-  { label: "Automation services", href: "/services" },
+  { label: "Security services", href: "/services" },
   { label: "How automation works", href: "/how-it-works" },
   { label: "Use cases", href: "/use-cases" },
   { label: "Pricing", href: "/pricing" },
@@ -13,12 +13,12 @@ export const NAV_LINKS = [
 ] as const;
 
 /**
- * Header / mobile-menu items: security first, automation second. NAV_LINKS stays as the
+ * Header / mobile-menu items: security services first; automation is reached from /services. NAV_LINKS stays as the
  * full page list (footer, sitemap, route list), so every automation page remains linked.
  */
 export const HEADER_LINKS: readonly { label: string; href: string }[] = [
-  { label: "Website security", href: "/website-security" },
-  { label: "Automation", href: "/services" },
+  { label: "Services", href: "/services" },
+  { label: "Security check", href: "/website-security" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
@@ -26,7 +26,7 @@ export const HEADER_LINKS: readonly { label: string; href: string }[] = [
 /** Contact link that opens the form on the automation option (security is the default). */
 export const AUTOMATION_CONTACT_HREF = "/contact?topic=automation";
 
-/** Which header item is active. All automation pages light up "Automation". */
+/** Which header item is active. Automation pages light up "Services", where they are linked from. */
 export function headerActiveHref(pathname: string): string | null {
   if (/^\/(how-it-works|use-cases)(\/|$)/.test(pathname)) return "/services";
   const hit = HEADER_LINKS.find((l) => pathname === l.href || pathname.startsWith(l.href + "/"));

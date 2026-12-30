@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import AppBackground from "@/components/marketing/app-background";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+// Fonts (Dec 2026, owner's choice): the system face for text and Helvetica bold for headings,
+// exactly as the approved design-lab/flat-test.html renders. No web fonts to load.
 
 const title = "CYTRON | Website security checks on the Gold Coast";
 const description = "Cytron checks how well your website protects your business and your customers' data, and explains what to fix in plain English. For small businesses and online stores on the Gold Coast.";
@@ -45,7 +45,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="theme-color" content="#5b5cf6" />
       </head>
-      <body className={`${inter.className} antialiased`} style={{ backgroundColor: "#ffffff", color: "#0f172a" }}>
+      <body className="cytron-text antialiased" style={{ backgroundColor: "#ffffff", color: "#0f172a" }}>
         <AppBackground />
         <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
         <Analytics />

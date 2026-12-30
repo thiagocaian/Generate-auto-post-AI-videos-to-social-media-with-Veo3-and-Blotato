@@ -1,72 +1,68 @@
 "use client";
 
 import React from "react";
-import { useReducedMotionSafe } from "@/lib/use-reduced-motion-safe";
-import { CalendarCheck, Check, ClipboardList, MapPin, PhoneCall } from "lucide-react";
-import { Accent } from "@/components/site";
+import { MapPin } from "lucide-react";
 import AuditForm from "@/components/marketing/audit-form";
-import { LiquidGlass } from "@/components/marketing/glass";
+import { FlatBand, KICKER, MONO_LABEL } from "@/components/marketing/page-kit";
+import { SofaContact } from "@/components/marketing/flat-illustrations";
 import { TRUST } from "@/lib/trust-config";
 
 const NEXT = [
-  { icon: ClipboardList, t: "Tell us about the business", d: "Two minutes: who you are, your website address and what worries you." },
-  { icon: CalendarCheck, t: "We get in touch", d: "A person at Cytron replies, explains what we would check and gives you a fixed price." },
-  { icon: PhoneCall, t: "You decide", d: "Nothing is checked until you confirm in writing that the website is yours and we can start." },
+  { t: "Tell us about the business", d: "Two minutes: your website and what worries you." },
+  { t: "We get in touch", d: "A person explains the check and gives a fixed price." },
+  { t: "You decide", d: "Nothing starts until you confirm in writing." },
 ];
 
-const GET = ["What is already protected", "What needs fixing, most important first", "How to fix each point, in plain English", "What we could not check, stated clearly"];
+const GET = ["What is already protected", "What needs fixing, top first", "How to fix it, in plain English", "What we could not check"];
 
 export default function ContactPage() {
-  const reduced = useReducedMotionSafe();
   return (
-    <div>
-      <section id="audit" className="cytron-page-intro relative overflow-hidden">
-        <div className="relative z-10 mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+    <section id="audit">
+      <FlatBand>
+        <div className="mx-auto grid max-w-6xl gap-14 px-5 pb-24 pt-20 sm:pt-24 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#3f37a2]">Contact · Website security</p>
-            <h1 className="max-w-xl text-[clamp(2.1rem,6.5vw,3.4rem)] font-semibold leading-[1.06] tracking-tight text-[#111827]">
-              Let&apos;s see how well your website is <Accent>protected</Accent>.
+            <p className={MONO_LABEL} style={{ color: KICKER }}>Contact · Website security</p>
+            <h1 className="cytron-display mt-5 max-w-xl text-[clamp(2.3rem,6vw,3.6rem)] font-bold uppercase leading-[1] text-[#5a3fd1]">
+              Let&apos;s see how well your website is <span className="text-[#00a884]">protected</span>.
             </h1>
-            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-[#4B5563] sm:text-lg">
-              Send us your website address and what worries you. The first call is free, with no obligation. Looking for automation instead? Choose it in the form.
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-[#4b5563]">
+              Free first call, no obligation. Looking for automation instead? Choose it in the form.
             </p>
             {TRUST.phone && (
-              <p className="mt-4 text-[15px] text-[#4B5563]">
+              <p className="mt-4 text-[15px] text-[#6b7280]">
                 Prefer to talk?{" "}
-                <a
-                  href={`tel:${TRUST.phoneHref || TRUST.phone.replace(/[^+\d]/g, "")}`}
-                  className="inline-flex min-h-11 items-center font-semibold text-[#111827] underline decoration-[#3f37a2]/40 underline-offset-4 hover:decoration-[#3f37a2]"
-                >
+                <a href={`tel:${TRUST.phoneHref || TRUST.phone.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-11 items-center font-bold text-[#1f2030] underline decoration-[#00e0b4] decoration-2 underline-offset-4 hover:decoration-[#5a3fd1]">
                   Call {TRUST.phone}
                 </a>
               </p>
             )}
 
-            <ol className="mt-10 space-y-5">
-              {NEXT.map(({ icon: Icon, t, d }, i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#374151]"><Icon size={18} /></span>
+            <ol className="mt-12 space-y-0 border-t-[3px] border-[#aaf5e6]">
+              {NEXT.map(({ t, d }, i) => (
+                <li key={t} className="flex gap-5 border-b border-[#e6f8f3] py-5">
+                  <span className="cytron-display text-[24px] font-bold leading-none text-[#00b893]">0{i + 1}</span>
                   <div>
-                    <p className="text-[15.5px] font-semibold text-[#111827]"><span className="mr-2 text-[#3f37a2]">{i + 1}.</span>{t}</p>
-                    <p className="mt-0.5 text-[14.5px] leading-relaxed text-[#4B5563]">{d}</p>
+                    <p className="text-[16px] font-bold text-[#1f2030]">{t}</p>
+                    <p className="mt-1 text-[14.5px] text-[#6b7280]">{d}</p>
                   </div>
                 </li>
               ))}
             </ol>
 
-            <LiquidGlass reduced={reduced} lite className="mt-10" panelClassName="p-6" sheenDelay="0.8s">
-              <p className="mb-4 text-sm font-semibold text-[#111827]">What you get in the security report</p>
-              <ul className="space-y-2.5 text-[15px] text-[#374151]">
-                {GET.map((g) => <li key={g} className="flex gap-2.5"><Check size={17} className="mt-0.5 shrink-0 text-emerald-700" />{g}</li>)}
+            <div className="mt-10">
+              <p className={`${MONO_LABEL} text-[#007a62]`}>Your report includes</p>
+              <ul className="mt-4 grid gap-x-6 gap-y-2.5 text-[14px] font-medium text-[#374151] sm:grid-cols-2">
+                {GET.map((g) => <li key={g} className="flex gap-2"><span className="text-[#00b893]" aria-hidden="true">✓</span>{g}</li>)}
               </ul>
-              <p className="mt-5 flex items-center gap-2 border-t border-slate-900/[0.08] pt-4 text-[13.5px] text-[#4B5563]"><MapPin size={15} /> Gold Coast, Queensland · in person or online</p>
-            </LiquidGlass>
+              <p className="mt-8 flex items-center gap-2 text-[13.5px] text-[#6b7280]"><MapPin size={15} aria-hidden="true" /> Gold Coast, Queensland · in person or online</p>
+              <SofaContact className="mt-6 hidden max-w-[300px] lg:block" />
+            </div>
           </div>
-          <div className="relative z-10 lg:sticky lg:top-24">
+          <div className="relative lg:sticky lg:top-24">
             <AuditForm />
           </div>
         </div>
-      </section>
-    </div>
+      </FlatBand>
+    </section>
   );
 }
