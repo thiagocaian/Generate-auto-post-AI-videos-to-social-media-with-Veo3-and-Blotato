@@ -6,6 +6,7 @@ import { Accent } from "@/components/site";
 import { CtaBand, MONO_LABEL, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow } from "@/components/marketing/page-kit";
 import { LaptopShield } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
+import { contactHref, type ContactServiceId } from "@/lib/contact-services";
 
 /*
  * Security services (Dec 2026 menu). One section per service in the "Services ▾" dropdown, in the same order
@@ -168,7 +169,7 @@ const SERVICES: Service[] = [
     tag: "02 · Email",
     t: "Email Protection",
     price: "From $349",
-    hook: "Stop scammers sending invoices in your name.",
+    hook: "Make fake invoices in your name harder to send.",
     body: ["We check SPF, DKIM and DMARC, then help fix the records that let fake email look real."],
     get: "A clear yes or no for each record, the exact DNS change to make, and a retest after the fix.",
     cta: { href: "/contact", label: "Check my email" },
@@ -192,7 +193,7 @@ const SERVICES: Service[] = [
     price: "$149/month",
     hook: "The basics drift. We keep watch.",
     body: ["A monthly check for the basics that drift: email records, exposed files, browser protections, outdated software signals and new public risks."],
-    get: "A monthly website and email check, a short plain-English update, and a priority list when something changes.",
+    get: "A monthly website and email check, a short plain-English update, and a priority list when something changes. Starts after a Website Security Check. Month to month: cancel any time by email, billing stops at the end of the paid month. Fixes, penetration testing and 24/7 or emergency response are not included.",
     cta: { href: "/contact", label: "Ask about monthly care" },
     ui: <CarePreview />,
   },
@@ -213,9 +214,12 @@ const SERVICES: Service[] = [
 ];
 
 /* Pricing cards: the check is the way in, Fix + Retest the next step, monthly care the recurring plan. */
+/** Section id on this page -> service preselected on the contact form. */
+const CONTACT_FOR: Record<string, ContactServiceId> = { check: "website-security-check", email: "email-protection", remediation: "fix-retest", care: "monthly-care", pentest: "penetration-test" };
+
 const PRICES: { id: string; t: string; price: string; unit: string; d: string; f: string[]; cta: string; step?: string; featured?: boolean }[] = [
   { id: "check", t: "Website Security Check", price: "From $249", unit: "one-off", step: "Start here", featured: true, d: "See what your website shows the internet: connection, browser protections, exposed files, email records and software on show.", f: ["Plain-English report", "What is protected, what is not, and what to fix first", "No login requested", "Nothing changed on your site"], cta: "Request a security check" },
-  { id: "email", t: "Email Protection Fix", price: "From $349", unit: "one-off", d: "Stop scammers sending invoices in your name. We check SPF, DKIM and DMARC, then help fix the records that let fake email look real.", f: ["SPF, DKIM and DMARC check", "Exact DNS changes explained clearly", "Retest after the fix"], cta: "Check my email" },
+  { id: "email", t: "Email Protection Fix", price: "From $349", unit: "one-off", d: "Make fake invoices in your name harder to send. We check SPF, DKIM and DMARC, then help fix the records that let fake email look real.", f: ["SPF, DKIM and DMARC check", "Exact DNS changes explained clearly", "Retest after the fix"], cta: "Check my email" },
   { id: "remediation", t: "Fix + Retest", price: "From $990", unit: "one-off", step: "Next step", d: "We help you or your developer fix the gaps found in the check, then test again to prove each fix works.", f: ["Priority fix plan", "Support during remediation", "Before-and-after retest report"], cta: "Get help fixing" },
   { id: "care", t: "Monthly Website Care", price: "$149", unit: "/month", step: "Keep watch", d: "A monthly check for the basics that drift: email records, exposed files, browser protections, outdated software signals and new public risks.", f: ["Monthly website and email check", "Short plain-English update", "Priority list when something changes"], cta: "Ask about monthly care" },
   { id: "pentest", t: "Penetration Test", price: "From $3,500", unit: "by enquiry", d: "For web apps with logins, customer accounts or payments. Deeper testing only starts with written authorisation and an agreed scope.", f: ["Scope agreed in writing first", "Testing only inside the approved scope", "Findings explained with fix priorities"], cta: "Ask about a penetration test" },
@@ -224,8 +228,10 @@ const PRICES: { id: string; t: string; price: string; unit: string; d: string; f
 const FAQ = [
   { q: "Do you need my password?", a: "No. The first check does not ask for your password." },
   { q: "Will you change my website?", a: "No. The check is read-only, from the outside." },
+  { q: "How long does the check take?", a: "Typically 3–7 business days after you say yes. A person reviews the report before you get it." },
   { q: "Is the price fixed?", a: "The starting price is shown here. The final price is confirmed in writing before work starts." },
   { q: "Do you guarantee my site cannot be hacked?", a: "No honest provider can guarantee that. We find common gaps, help fix them and retest." },
+  { q: "What does Monthly Website Care include?", a: "A monthly passive check of your website and email records, a short plain-English update, and a priority list when something changes. It starts after a Website Security Check and runs month to month: cancel any time by email, and billing stops at the end of the paid month. Fixes, penetration testing and 24/7 or emergency response are not included." },
   { q: "When is a penetration test needed?", a: "When your site has logins, customer accounts, payments or an API that needs deeper, authorised testing." },
 ];
 
@@ -251,7 +257,7 @@ export default function ServicesPage() {
         eyebrow="Security services"
         title={<>Find the gaps.<br />Fix them.<br /><Accent>Prove they&apos;re fixed.</Accent></>}
         lead={<>Clear pricing for small businesses that take customer details online. Start with a website security check, fix what matters first, then keep watch every month.<span className="mt-3 block text-[15px] font-medium text-[#0B0B1A]">Free first call. Written permission first. Fixed price confirmed in writing before we start.</span></>}
-        actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#pricing">See prices</SecondaryLink></>}
+        actions={<><PrimaryLink href={contactHref("website-security-check")}>Request a security check</PrimaryLink><SecondaryLink href="#pricing">See prices</SecondaryLink></>}
         aside={<LaptopShield className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
@@ -272,7 +278,7 @@ export default function ServicesPage() {
                   <ul className="mt-5 flex-1 divide-y divide-[#F0F1F5] text-[14.5px] text-[#374151]">
                     {p.f.map((f) => <li key={f} className="py-2.5">{f}</li>)}
                   </ul>
-                  <a href="/contact" className={`mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.featured ? "bg-[#5a3fd1] text-white hover:bg-[#4a32b8]" : "border-[2.5px] border-[#e6f8f3] text-[#0B0B1A] hover:bg-[#F5F5FA]"}`}>
+                  <a href={contactHref(CONTACT_FOR[p.id])} className={`mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${p.featured ? "bg-[#5a3fd1] text-white hover:bg-[#4a32b8]" : "border-[2.5px] border-[#e6f8f3] text-[#0B0B1A] hover:bg-[#F5F5FA]"}`}>
                     {p.cta} <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </article>
@@ -312,7 +318,7 @@ export default function ServicesPage() {
                       )}
                     </dl>
                     <div className="mt-7 flex flex-wrap items-center gap-3">
-                      <PrimaryLink href={s.cta.href}>{s.cta.label}</PrimaryLink>
+                      <PrimaryLink href={CONTACT_FOR[s.id] ? contactHref(CONTACT_FOR[s.id]) : s.cta.href}>{s.cta.label}</PrimaryLink>
                       {s.more && (
                         <a href={s.more.href} className="group inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-[#0B0B1A] underline-offset-4 hover:underline">
                           {s.more.label}<ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -368,7 +374,7 @@ export default function ServicesPage() {
         eyebrow="Free first call"
         title="Not sure how safe your website is?"
         text="Send us your website address. We'll explain what we would check and confirm the price in writing before anything starts."
-        primary={{ href: "/contact", label: "Request a security check" }}
+        primary={{ href: contactHref("website-security-check"), label: "Request a security check" }}
         secondary={{ href: "/website-security", label: "What we check" }}
       />
     </div>

@@ -9,7 +9,7 @@ import { Reveal } from "@/components/marketing/reveal";
 /*
  * What the check covers. Every point below is something the passive collector really
  * looks at (public pages and DNS). Keep it that way: add a line here only after the
- * check does it. Active testing is a separate service (the authorized penetration test on
+ * check does it. Active testing is a separate service (the authorised penetration test on
  * /services), so the "we don't" list describes this check only. Layout: Dec 2026 security refresh (dark intro, bento, diff-style limits).
  */
 const CHECKS = [
@@ -21,19 +21,22 @@ const CHECKS = [
   { tag: "Privacy", t: "Privacy and third parties", d: "Who else receives data from your site?", points: ["Third-party scripts we can see", "Privacy policy and terms", "Services your policy misses"] },
 ];
 
+// Report structure (31 Dec 2026). Delivery time approved by the owner: typically 3–7 business days after the yes.
 const REPORT = [
-  { t: "What is fine", d: "So you know what not to touch." },
-  { t: "What needs fixing", d: "How serious it is, and why it matters." },
-  { t: "What to do first", d: "A short list, ready for your developer." },
-  { t: "What we couldn't check", d: "Marked unknown, never safe." },
+  { t: "Summary", d: "One page: what's protected, what isn't, what to fix first." },
+  { t: "Findings", d: "Each gap in plain English, and what we couldn't check (marked unknown, never safe)." },
+  { t: "Risk", d: "How serious each finding is, and why it matters to your business." },
+  { t: "Evidence", d: "What we saw, so your developer can confirm it." },
+  { t: "What to do", d: "A short fix list, top priority first." },
+  { t: "Retest", d: "After you fix, we can check again and mark each item fixed or not." },
 ];
 
 const DO = ["Read public pages and domain records", "Start only with your written permission", "Go slowly, and stop if your site asks us to", "Have a person review the report"];
 const DONT = ["Guess passwords or try to log in", "Inject code or try to break in", "Change, copy or delete your data", "Promise a website is 100% secure"];
 
 const RULES = [
-  { t: "Passive check", d: "Nothing behind your login is tested. Need that? Ask for our authorized penetration test." },
-  { t: "AI, checked twice", d: "An AI model on our server reads the results. Fixed rules and a person check it." },
+  { t: "Passive check", d: "Nothing behind your login is tested. Need that? Ask about an authorised penetration test." },
+  { t: "A person checks every finding", d: "Tools collect what your site shows the public. A person reviews every result before it goes in your report." },
 ];
 
 export default function WebsiteSecurityPage() {
@@ -43,7 +46,7 @@ export default function WebsiteSecurityPage() {
         eyebrow="Website security check"
         title={<>Know what your website <Accent>shows to strangers</Accent>.</>}
         lead="We look at your site from the outside, like anyone on the internet can. You get a plain-English answer: what's protected, what isn't, what to fix first."
-        actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#checks">What we check</SecondaryLink></>}
+        actions={<><PrimaryLink href="/contact?service=website-security-check">Request a security check</PrimaryLink><SecondaryLink href="#checks">What we check</SecondaryLink></>}
         aside={<DeskCheck className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
@@ -71,7 +74,8 @@ export default function WebsiteSecurityPage() {
 
       <section className="border-y border-[#ECEDF2] bg-[#FAFAFC] py-20">
         <div className="mx-auto max-w-6xl px-5">
-          <SectionHead kicker="Your report" title="Written for the owner. Useful to the developer." />
+          <SectionHead kicker="What you receive" title="Written for the owner. Useful to the developer." />
+          <p className="mt-4 text-[15px] text-[#4B5563]">Typically 3–7 business days after you say yes. Reviewed by a person before you get it.</p>
           <div className="mt-12"><StepRow steps={REPORT} /></div>
         </div>
       </section>
@@ -102,8 +106,8 @@ export default function WebsiteSecurityPage() {
       <CtaBand
         eyebrow="Free first call"
         title="Start with a free call."
-        text="Send us your website address. We'll explain what we'd check and give you a fixed price, no obligation."
-        primary={{ href: "/contact", label: "Request a security check" }}
+        text="Send us your website address. We'll explain what we'd check and confirm the price in writing, no obligation."
+        primary={{ href: "/contact?service=website-security-check", label: "Request a security check" }}
       />
     </div>
   );
