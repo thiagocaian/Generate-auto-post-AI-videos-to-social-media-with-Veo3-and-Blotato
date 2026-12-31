@@ -4,7 +4,7 @@ import React from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { Accent } from "@/components/site";
 import { CtaBand, MONO_LABEL, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow } from "@/components/marketing/page-kit";
-import { LaptopShield } from "@/components/marketing/flat-illustrations";
+import ServicesFlowIllustration from "@/components/marketing/services-flow-illustration";
 import { Reveal } from "@/components/marketing/reveal";
 import { contactHref, type ContactServiceId } from "@/lib/contact-services";
 
@@ -258,7 +258,7 @@ export default function ServicesPage() {
         title={<>Find the gaps.<br />Fix them.<br /><Accent>Prove they&apos;re fixed.</Accent></>}
         lead={<>Clear pricing for small businesses that take customer details online. Start with a website security check, fix what matters first, then keep watch every month.<span className="mt-3 block text-[15px] font-medium text-[#0B0B1A]">Free first call. Written permission first. Fixed price confirmed in writing before we start.</span></>}
         actions={<><PrimaryLink href={contactHref("website-security-check")}>Request a security check</PrimaryLink><SecondaryLink href="#pricing">See prices</SecondaryLink></>}
-        aside={<LaptopShield className="max-w-[360px] lg:max-w-[500px]" />}
+        aside={<ServicesFlowIllustration className="services-flow w-full max-w-[360px] lg:max-w-[500px]" />}
       />
 
       {/* Pricing, right after the intro */}
