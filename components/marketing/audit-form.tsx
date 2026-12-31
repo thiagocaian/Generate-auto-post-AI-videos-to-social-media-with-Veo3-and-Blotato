@@ -7,12 +7,14 @@ import { LiquidGlass } from "@/components/marketing/glass";
 import { track } from "@vercel/analytics";
 import { ArrowRight, Check } from "lucide-react";
 import { AUDIT_CONSENT_TEXT } from "@/lib/inbound/consent";
+import { CONTACT_SERVICES, DEFAULT_CONTACT_SERVICE, contactServiceLabel, isContactService, type ContactServiceId } from "@/lib/contact-services";
 
 const inputClass = "w-full rounded-lg border border-[#e7e6f0] bg-white px-3.5 py-2.5 text-sm text-[#0f1222] outline-none transition placeholder:text-[#5b6078] focus:border-[#3f37a2] focus:ring-2 focus:ring-[#3f37a2]/15";
 const labelClass = "mb-1.5 block text-xs font-semibold text-[#2e3248]";
 const errorClass = "mt-1.5 text-xs font-medium text-red-700";
 
-// Cytron is cybersecurity only (Dec 2026): the form has one topic. The API still accepts the field as before.
+// Cytron is cybersecurity only (Dec 2026): the form has one topic. The visitor picks a service
+// (lib/contact-services.ts, preselected from ?service=); its label prefixes the request text.
 type Topic = "security";
 type FieldKey = "name" | "businessName" | "email" | "phone" | "website" | "responseProcess";
 type ErrorKey = FieldKey | "consent";
@@ -39,12 +41,11 @@ const FIELD_IDS: Record<ErrorKey, string> = {
 
 const COPY = {
   security: {
-    title: "Website security check",
     question: "What would you like us to look at? *",
     placeholder: "e.g. we take orders online and want to know if customer data is protected...",
     missing: "Tell us what you would like us to look at.",
-    submit: "Request a security check",
-    done: "We received your website security request. A person at Cytron will review it and contact you.",
+    submit: "Send my request",
+    done: "We received your request. A person at Cytron will review it and contact you.",
     next: "Next step: we get in touch about your website. Nothing is checked until you confirm in writing.",
   },
 } as const;
@@ -89,6 +90,7 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
     consent: false,
     honeypot: "",
   });
+  const [service, setService] = useState<ContactServiceId>(DEFAULT_CONTACT_SERVICE);
   const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
   const [error, setError] = useState("");
 
@@ -108,6 +110,8 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const fromCta = params.get("service");
+    if (isContactService(fromCta)) setService(fromCta);
     const fromHero = params.get("email");
     if (fromHero) setForm((prev) => (prev.email ? prev : { ...prev, email: fromHero.slice(0, 200) }));
     // Home hero form (home-clean.tsx) leaves website + email in sessionStorage, never in the URL.
@@ -153,7 +157,7 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
           phone: form.phone || undefined,
           website: topic === "security" ? normalizeWebsite(form.website) : undefined,
           // The label tells the team (and the internal draft) which service was asked for.
-          responseProcess: `[${copy.title}] ${form.responseProcess.trim()}`,
+          responseProcess: `[${contactServiceLabel(service)}] ${form.responseProcess.trim()}`,
           consent: true,
           honeypot: form.honeypot,
         }),
@@ -221,6 +225,12 @@ export default function AuditForm({ preview = false }: { preview?: boolean }) {
                 <input id="audit-phone" name="tel" type="tel" autoComplete="tel" className={inputClass} placeholder="0400 000 000" value={form.phone} onChange={set("phone")} aria-invalid={invalid("phone")} aria-describedby={describedBy("phone")} />
                 {errors.phone && <p id="audit-phone-error" className={errorClass}>{errors.phone}</p>}
               </div>
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="audit-service">Service *</label>
+              <select id="audit-service" name="service" className={inputClass} value={service} onChange={(e) => { const v = e.target.value; if (isContactService(v)) setService(v); }}>
+                {CONTACT_SERVICES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+              </select>
             </div>
             {topic === "security" && (
               <div>

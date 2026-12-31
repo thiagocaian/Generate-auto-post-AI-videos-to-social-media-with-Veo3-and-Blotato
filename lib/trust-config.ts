@@ -31,11 +31,12 @@ export const TRUST: TrustConfig = {
   // Confirmed in the 16 December 2026 site brief (cytron-alteracoes-site-completo-deepseek.md).
   phone: "0451 776 284",
   phoneHref: "+61451776284",
-  founderName: "",
-  founderRole: "",
+  // Approved by the owner on 31 Dec 2026: first name and role, no photo, no certifications.
+  founderName: "Thiago",
+  founderRole: "Founder",
   founderPhoto: "",
   founderPhotoAlt: "",
-  founderBio: "",
+  founderBio: "Thiago runs every check and reviews every report before you get it. Questions go straight to the person who did the work, in person on the Gold Coast or online.",
 };
 
 const filled = (v?: string) => typeof v === "string" && v.trim().length > 0;
