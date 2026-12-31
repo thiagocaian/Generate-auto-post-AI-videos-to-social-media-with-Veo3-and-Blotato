@@ -9,8 +9,8 @@ import { TRUST } from "@/lib/trust-config";
 
 const NEXT = [
   { t: "Tell us about the business", d: "Two minutes: your website and what worries you." },
-  { t: "We get in touch", d: "A person explains the check and gives a fixed price." },
-  { t: "You decide", d: "Nothing starts until you confirm in writing." },
+  { t: "We get in touch", d: "A person explains the work and confirms the price in writing." },
+  { t: "You decide", d: "Nothing starts until you confirm in writing. Reports typically take 3–7 business days." },
 ];
 
 const GET = ["What is already protected", "What needs fixing, top first", "How to fix it, in plain English", "What we could not check"];

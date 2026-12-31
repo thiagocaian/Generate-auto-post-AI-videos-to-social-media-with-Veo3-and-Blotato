@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL, CONTACT_EMAIL_NOTE, CONTACT_FORM_PATH, LEGAL_NAME } from "@/lib/contact";
+import { TRUST } from "@/lib/trust-config";
 
 export const metadata: Metadata = {
   title: "Terms of Service — CYTRON",
   alternates: { canonical: "/terms" },
   description:
-    "Terms of Service for CYTRON. Cybersecurity services for Australian businesses, and a marketing service that publishes a business's approved videos to its own TikTok, Instagram and Facebook accounts. Governing law: Queensland.",
+    "Terms of Service for CYTRON website security services in Australia: permission and scope, Monthly Website Care, fees, limits and governing law (Queensland).",
 };
+
+/* Monthly Website Care rules approved by the owner (31 Dec 2026): month-to-month, Website Security Check first,
+ * cancel any time by email, billing stops at the end of the paid month. Not a 24/7 or incident response service. */
+
+function Email() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} style={linkStyle}>
+      {CONTACT_EMAIL}
+    </a>
+  );
+}
 
 export default function TermsOfServicePage() {
   return (
@@ -44,7 +57,7 @@ export default function TermsOfServicePage() {
           Terms of Service
         </h1>
         <p style={{ color: "#6b7280", fontSize: 14, marginBottom: 48 }}>
-          Last updated: 30 December 2026
+          Last updated: 31 December 2026
         </p>
 
         <Section title="1. Introduction">
@@ -54,15 +67,13 @@ export default function TermsOfServicePage() {
             <a href="https://cytron.com.au" style={linkStyle}>
               cytron.com.au
             </a>{" "}
-            and the services described on that website (&quot;Service&quot;),
-            provided by Cytron Pty Ltd (ABN pending) (&quot;Company&quot;,
-            &quot;we&quot;, &quot;us&quot;, &quot;our&quot;), of Gold Coast,
-            Queensland, Australia.
+            and the services described on it (&quot;Service&quot;), provided by{" "}
+            {LEGAL_NAME} (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), of
+            Gold Coast, Queensland, Australia.
           </p>
           <p>
-            By using the website, asking us for a security service, connecting
-            a social account, or approving a post, you agree to these Terms. If
-            you do not agree, do not use the Service.
+            By using the website or asking us for a service, you agree to these
+            Terms. If you do not agree, do not use the Service.
           </p>
         </Section>
 
@@ -70,157 +81,156 @@ export default function TermsOfServicePage() {
           <p>
             You must be at least 18 years of age and able to enter a binding
             contract. If you use the Service for a business, you confirm that
-            you have authority to bind that business to these Terms, including
-            authority to connect its social accounts and to approve content
-            published in its name.
+            you have authority to bind that business to these Terms.
           </p>
         </Section>
 
         <Section title="3. The services">
-          <p>
-            Cytron provides cybersecurity services for Australian businesses.
-            We are based on the Gold Coast, Queensland. The work is agreed with
-            you. It can include a passive website security check, email
-            protection, help fixing what we find and a retest, a penetration
-            test only with your written authorisation and an agreed scope, and
-            a marketing service that publishes a business&apos;s own videos to
-            that business&apos;s own social accounts.
-          </p>
-          <p>For the marketing service:</p>
+          <p>We provide website security services for Australian businesses:</p>
           <ul style={listStyle}>
             <li>
-              The accounts are the business&apos;s own accounts on TikTok,
-              Instagram and Facebook.
+              <strong>Website Security Check:</strong> a passive check of what
+              your website and domain show the public. No login, no attack,
+              nothing changed on your site.
             </li>
             <li>
-              We publish a post only after the business approves that post.
+              <strong>Email Protection:</strong> a check of your SPF, DKIM and
+              DMARC records, the changes to make, and a retest after the fix.
             </li>
             <li>
-              We publish only to the accounts the business has connected. We
-              do not post to any other account.
+              <strong>Fix + Retest:</strong> help for you or your developer to
+              fix what we found, then a retest of each fix.
+            </li>
+            <li>
+              <strong>Monthly Website Care:</strong> a monthly passive check, as
+              section 6 describes.
+            </li>
+            <li>
+              <strong>Penetration Test:</strong> by enquiry, only with your
+              written authorisation and a scope agreed in writing.
             </li>
           </ul>
           <p>
-            We may change, pause or withdraw a feature of the Service. A change
-            to work already agreed with you takes effect only as these Terms
-            and that agreement allow.
+            The details, price and timing of each job are confirmed with you in
+            writing before it starts. Times we give are estimates. We may
+            change, pause or withdraw a service. A change to work already agreed
+            with you takes effect only as these Terms and that agreement allow.
           </p>
         </Section>
 
-        <Section title="4. Content you approve">
-          <p>
-            You are responsible for every video, caption and other item you
-            approve for publication. Before you
-            approve it, you confirm that:
-          </p>
+        <Section title="4. Permission and scope">
           <ul style={listStyle}>
             <li>
-              You have the rights you need in the video, audio, images, names,
-              trade marks and any other material it contains, including the
-              right to publish it on the accounts you have connected.
+              We start work only after you give written permission and we agree
+              the scope.
             </li>
             <li>
-              The content complies with the rules of TikTok, Instagram and
-              Facebook, and with Australian law.
+              You confirm that you own or control the website, domain and
+              systems you ask us to look at, or that you have the owner&apos;s
+              written permission.
             </li>
             <li>
-              The content is not misleading, defamatory, infringing, or
-              otherwise unlawful, and it does not impersonate another person or
-              business.
+              We look only at what the agreed scope covers. If we need to go
+              further, we ask first.
+            </li>
+            <li>
+              The Website Security Check and Monthly Website Care never ask for
+              your password and never change your site.
             </li>
           </ul>
-          <p>
-            Approval is your instruction to publish that post to the connected
-            accounts. You review the content before you approve it. We are not
-            responsible for a post you have approved.
-          </p>
         </Section>
 
-        <Section title="5. No guarantee of reach or views">
-          <p>
-            We do not guarantee reach, views, followers, engagement, sales, or
-            any other result on TikTok, Instagram, Facebook, or any other
-            platform. How a platform distributes a post, and whether people
-            watch it, is outside our control. Platform rules, account standing
-            and audience behaviour can change without notice.
-          </p>
+        <Section title="5. What a check can and cannot tell you">
           <p>
             A security check or test covers only what we agreed to look at, at
             the time we looked. It does not prove that a website or system is
-            secure, and new risks can appear later. Output from the Service is
-            not legal, financial, tax or other professional advice. We do not
-            guarantee that a report will be complete, or fit for a purpose you
-            have not agreed with us.
+            secure, and new risks can appear later. Where we could not check
+            something, the report marks it as unknown, not safe.
+          </p>
+          <p>
+            We do not guarantee that a website cannot be attacked, and we do
+            not guarantee compliance with any law or standard. Reports are not
+            legal, financial or other professional advice.
           </p>
         </Section>
 
-        <Section title="6. Accounts and connected social accounts">
+        <Section title="6. Monthly Website Care">
           <p>
-            If we give you sign-in details for the platform, you must keep them
-            confidential. You are responsible for activity under those details.
-            Tell us straight away at{" "}
-            <a href="mailto:hello@cytronai.com" style={linkStyle}>
-              hello@cytronai.com
-            </a>{" "}
-            if you believe someone else has used them.
+            <strong>Price:</strong> $149 per month, AUD, ex GST, confirmed in
+            writing before you start.
           </p>
           <p>
-            You can disconnect a TikTok, Instagram or Facebook account, or
-            revoke our access, in the platform settings or by emailing{" "}
-            <a href="mailto:hello@cytronai.com" style={linkStyle}>
-              hello@cytronai.com
-            </a>
-            . You can also remove Cytron&apos;s access in the settings of that
-            TikTok, Facebook or Instagram account. What we receive from those
-            platforms, and how we delete it, is described in our{" "}
-            <Link href="/privacy" style={linkStyle}>
-              Privacy Policy
-            </Link>
-            .
+            <strong>Before you start:</strong> you need a completed Website
+            Security Check, so we have a starting point to compare against.
+          </p>
+          <p>
+            <strong>Included each month:</strong>
+          </p>
+          <ul style={listStyle}>
+            <li>
+              A passive check of your website and email records: email
+              protection (SPF, DKIM, DMARC), exposed files, browser protections
+              and software on show
+            </li>
+            <li>A short update in plain English</li>
+            <li>A priority list when something changes</li>
+          </ul>
+          <p>
+            <strong>Not included:</strong> fixing issues or other development
+            work (quoted separately, for example as Fix + Retest), penetration
+            testing, unlimited support, 24/7 monitoring, and incident or
+            emergency response.
+          </p>
+          <p>
+            <strong>Replies:</strong> we reply on business days. Monthly
+            Website Care is not an emergency service.
+          </p>
+          <p>
+            <strong>Term and cancelling:</strong> month to month, with no
+            minimum term. You can cancel at any time by email. Billing stops at
+            the end of the month you have already paid for.
           </p>
         </Section>
 
         <Section title="7. Fees">
           <p>
-            Paid work starts only when we agree it with you. Prices are in
-            Australian dollars (AUD) and are ex GST where applicable. Where GST
-            applies, GST is added on top of the agreed price.
+            Paid work starts only when we agree it with you in writing. Prices
+            are in Australian dollars (AUD) and are ex GST where applicable.
+            Where GST applies, GST is added on top of the agreed price.
           </p>
           <p>
-            Published prices for security services are on the{" "}
+            Starting prices are on the{" "}
             <Link href="/pricing" style={linkStyle}>
               Pricing
             </Link>{" "}
-            page. The marketing service is charged as agreed with you. If the
+            page. The final price depends on the work, for example the number of
+            websites or domains, an online store or customer logins, urgency,
+            or extra scope, and is confirmed in writing before we start. If the
             Pricing page is updated, the updated page applies to a new enquiry.
-          </p>
-          <p>
-            Your videos, your data and your social accounts stay yours. To stop
-            a paid engagement, email{" "}
-            <a href="mailto:hello@cytronai.com" style={linkStyle}>
-              hello@cytronai.com
-            </a>
-            .
           </p>
         </Section>
 
-        <Section title="8. Acceptable use">
+        <Section title="8. Accounts">
+          <p>
+            If we give you sign-in details for a client area, keep them
+            confidential. You are responsible for activity under those details.
+            Tell us straight away if you believe someone else has used them.
+          </p>
+        </Section>
+
+        <Section title="9. Acceptable use">
           <p>You agree not to:</p>
           <ul style={listStyle}>
-            <li>Use the Service to break the law or a platform&apos;s rules</li>
+            <li>Use the Service to break the law</li>
             <li>
-              Approve or supply content you do not have the right to publish
-            </li>
-            <li>
-              Connect a social account you are not authorised to use for that
-              business
+              Ask us to check a website or system you do not own or control,
+              without the owner&apos;s written permission
             </li>
             <li>
               Try to access any part of the Service, or another client&apos;s
               work, without permission
             </li>
-            <li>Interfere with the Service</li>
-            <li>Upload or send malicious code</li>
+            <li>Interfere with the Service or send malicious code</li>
             <li>
               Use automated scraping of the website without our written consent
             </li>
@@ -234,71 +244,42 @@ export default function TermsOfServicePage() {
           </p>
         </Section>
 
-        <Section title="9. Your content">
+        <Section title="10. Your information and reports">
           <p>
-            You keep ownership of the videos, captions and other business
-            information you provide, and of the social accounts you hold. You
-            give us a limited, non-exclusive licence to host, process and
-            publish that material only so we can provide the Service to you,
-            including publishing a post you have approved to the accounts you
-            have connected.
-          </p>
-          <p>
-            We do not sell your content or your information. We do not use it
-            for a purpose unrelated to the Service, except where the law
-            requires it or the{" "}
+            Your data stays yours. We keep findings and reports confidential and
+            use them only to provide the Service to you, as our{" "}
             <Link href="/privacy" style={linkStyle}>
               Privacy Policy
             </Link>{" "}
-            says otherwise.
+            describes. You may share your report with your own developer or
+            advisers.
           </p>
         </Section>
 
-        <Section title="10. Intellectual property">
+        <Section title="11. Intellectual property">
           <p>
             The website, our software, our designs, the CYTRON name and our
-            documentation remain the property of Cytron Pty Ltd. These Terms
-            give you a limited right to use the Service during an engagement.
-            They do not transfer our intellectual property to you.
-          </p>
-          <p>
-            You may not copy, modify, sell or lease the Service or its
-            underlying technology except as these Terms allow, or with our
-            prior written consent.
-          </p>
-        </Section>
-
-        <Section title="11. TikTok and Meta">
-          <p>
-            TikTok, and Meta&apos;s Facebook and Instagram services, are
-            separate from Cytron. Publishing to a connected account is also
-            subject to that platform&apos;s terms. We are not responsible for a
-            platform removing a post, limiting its distribution, changing its
-            rules, or restricting or closing an account.
-          </p>
-          <p>
-            We are not responsible for a third-party service being unavailable,
-            or for how that provider handles information under your own
-            agreement with them.
+            documentation remain our property. These Terms do not transfer our
+            intellectual property to you. You may not copy, modify, sell or
+            lease the Service or its underlying technology except as these
+            Terms allow, or with our prior written consent.
           </p>
         </Section>
 
         <Section title="12. Availability">
           <p>
-            We work to keep the Service available. We do not guarantee that it
-            will be uninterrupted or error-free. We may need to maintain or
-            change it. We are not liable for downtime or loss caused by
-            something outside our reasonable control, including a failure of a
-            social platform or of a tool you asked us to connect.
+            We work to keep the website and the Service available. We do not
+            guarantee that they will be uninterrupted or error-free. We are not
+            liable for downtime or loss caused by something outside our
+            reasonable control, including a failure of a third-party service.
           </p>
         </Section>
 
         <Section title="13. Limitation of liability">
           <p>
-            To the maximum extent permitted by law, Cytron Pty Ltd and its
-            directors, officers and employees are not liable for indirect,
-            incidental, special, consequential or punitive loss, including loss
-            of profit, revenue, data, reach, views or business opportunity,
+            To the maximum extent permitted by law, we are not liable for
+            indirect, incidental, special, consequential or punitive loss,
+            including loss of profit, revenue, data or business opportunity,
             arising out of the Service.
           </p>
           <p>
@@ -314,34 +295,46 @@ export default function TermsOfServicePage() {
 
         <Section title="14. Indemnity">
           <p>
-            You agree to indemnify Cytron Pty Ltd and its officers, directors
-            and employees against claims, damages, losses, liabilities and
-            expenses (including reasonable legal fees) arising out of content
-            you approve or supply, your use of the Service, your breach of
-            these Terms, or your infringement of any third-party or platform
-            right.
+            You agree to indemnify us against claims, damages, losses,
+            liabilities and expenses (including reasonable legal fees) arising
+            out of your breach of these Terms, including asking us to check a
+            website or system you were not authorised to have checked.
           </p>
         </Section>
 
         <Section title="15. Ending the Service">
           <p>
-            You may end an engagement by emailing{" "}
-            <a href="mailto:hello@cytronai.com" style={linkStyle}>
-              hello@cytronai.com
-            </a>
-            . We may suspend or stop the Service if fees that we have agreed
-            and invoiced are unpaid, if these Terms are broken, or if we
-            reasonably believe the use is unlawful or harmful.
-          </p>
-          <p>
-            When an engagement ends, or when you disconnect an account, we
-            delete the connected-account information described in the Privacy
-            Policy within thirty (30) days, unless the law requires us to keep
-            a particular record.
+            You may end an engagement by email. Monthly Website Care ends as
+            section 6 describes. We may suspend or stop the Service if fees
+            that we have agreed and invoiced are unpaid, if these Terms are
+            broken, or if we reasonably believe the use is unlawful or harmful.
           </p>
         </Section>
 
-        <Section title="16. Changes to these Terms">
+        <Section title="16. Connected social accounts (TikTok and Meta)">
+          <p>
+            This section applies only to businesses that use our older social
+            publishing service. We publish a post only after the business
+            approves it, and only to the business&apos;s own connected TikTok,
+            Facebook or Instagram account. The business is responsible for the
+            content it approves and confirms it has the rights to publish it
+            and that it follows the platform&apos;s rules and Australian law.
+          </p>
+          <p>
+            We do not guarantee reach, views or any other result on those
+            platforms. TikTok and Meta are separate from us, and we are not
+            responsible for a platform removing a post, limiting its reach or
+            restricting an account. You can disconnect an account at any time.
+            How we handle connected-account data is described in section 12 of
+            the{" "}
+            <Link href="/privacy" style={linkStyle}>
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        </Section>
+
+        <Section title="17. Changes to these Terms">
           <p>
             We may update these Terms. We will give at least fourteen (14)
             days&apos; notice of a material change by email or by a notice on
@@ -351,56 +344,56 @@ export default function TermsOfServicePage() {
           </p>
         </Section>
 
-        <Section title="17. Governing law">
+        <Section title="18. Governing law">
           <p>
             These Terms are governed by the laws of Queensland, Australia. The
-            courts of Queensland have exclusive jurisdiction.
-          </p>
-          <p>
-            Before starting proceedings, the parties will try to resolve the
-            dispute by good-faith discussion for at least thirty (30) days.
+            courts of Queensland have exclusive jurisdiction. Before starting
+            proceedings, the parties will try to resolve the dispute by
+            good-faith discussion for at least thirty (30) days.
           </p>
         </Section>
 
-        <Section title="18. Severability">
+        <Section title="19. Severability">
           <p>
             If a court finds any part of these Terms invalid or unenforceable,
             the rest continues in force.
           </p>
         </Section>
 
-        <Section title="19. Entire agreement">
+        <Section title="20. Entire agreement">
           <p>
             These Terms and the{" "}
             <Link href="/privacy" style={linkStyle}>
               Privacy Policy
             </Link>{" "}
-            are the entire agreement between you and Cytron Pty Ltd about the
-            Service, and they replace earlier discussions about that Service. A
+            are the entire agreement between you and us about the Service. A
             written agreement for a particular engagement applies to that
             engagement. If it conflicts with these Terms, the written agreement
             applies to that conflict.
           </p>
         </Section>
 
-        <Section title="20. Contact">
-          <p>Questions about these Terms can be sent to:</p>
+        <Section title="21. Contact">
           <ul style={{ ...listStyle, listStyleType: "none", paddingLeft: 0 }}>
             <li>
-              <strong>Cytron Pty Ltd (ABN pending)</strong>
-            </li>
-            <li>Gold Coast, Queensland, Australia</li>
-            <li>
-              Email:{" "}
-              <a href="mailto:hello@cytronai.com" style={linkStyle}>
-                hello@cytronai.com
-              </a>
+              <strong>{LEGAL_NAME}</strong>, Gold Coast, Queensland, Australia
             </li>
             <li>
-              Website:{" "}
-              <a href="https://cytron.com.au" style={linkStyle}>
-                cytron.com.au
-              </a>
+              Email: <Email /> ({CONTACT_EMAIL_NOTE})
+            </li>
+            {TRUST.phone && (
+              <li>
+                Phone:{" "}
+                <a href={`tel:${TRUST.phoneHref || TRUST.phone}`} style={linkStyle}>
+                  {TRUST.phone}
+                </a>
+              </li>
+            )}
+            <li>
+              Contact form:{" "}
+              <Link href={CONTACT_FORM_PATH} style={linkStyle}>
+                cytron.com.au/contact
+              </Link>
             </li>
           </ul>
         </Section>

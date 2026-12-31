@@ -6,6 +6,7 @@ import { Accent } from "@/components/site";
 import { ACCENT, CtaBand, MONO_LABEL, PageIntro, PrimaryLink, SecondaryLink, SectionHead } from "@/components/marketing/page-kit";
 import { SecurePayment } from "@/components/marketing/flat-illustrations";
 import { Reveal } from "@/components/marketing/reveal";
+import { contactHref } from "@/lib/contact-services";
 
 const SECURITY = ["Free first call", "No login requested, nothing changed on your site", "Plain-English report, most important fixes first", "Reviewed by a person before you get it"];
 
@@ -13,10 +14,10 @@ const SECURITY = ["Free first call", "No login requested, nothing changed on you
 // the penetration test is by enquiry. Prices confirmed by the owner (30 Dec 2026), AUD ex GST, same as
 // services-page.tsx. Change them only with the owner's OK (AGENTS.md).
 const MORE_SECURITY = [
-  { t: "Email Protection Fix", price: "From $349", note: "One-off", d: "Stop scammers sending invoices in your name. We check SPF, DKIM and DMARC, then help fix them.", f: ["SPF, DKIM and DMARC check", "Exact DNS changes explained clearly", "Retest after the fix"], cta: "Check my email", href: "/contact" },
-  { t: "Fix + Retest", price: "From $990", note: "Next step after the check", d: "We help you or your developer fix the gaps found in the check, then test again.", f: ["Priority fix plan", "Support during remediation", "Before-and-after retest report"], cta: "Get help fixing", href: "/contact" },
-  { t: "Monthly Website Care", price: "$149/month", note: "Keep watch", d: "A monthly check for the basics that drift: email records, exposed files, browser protections and software.", f: ["Monthly website and email check", "Short plain-English update", "Priority list when something changes"], cta: "Ask about monthly care", href: "/contact" },
-  { t: "Penetration Test", price: "From $3,500", note: "By enquiry · scope agreed in writing first", d: "For web apps with logins, customer accounts or payments. Testing only starts with written authorisation.", f: ["Scope agreed in writing first", "Testing only inside the approved scope", "Findings explained with fix priorities"], cta: "Ask about a penetration test", href: "/contact" },
+  { t: "Email Protection Fix", price: "From $349", note: "One-off", d: "Make fake invoices in your name harder to send. We check SPF, DKIM and DMARC, then help fix them.", f: ["SPF, DKIM and DMARC check", "Exact DNS changes explained clearly", "Retest after the fix"], cta: "Check my email", href: contactHref("email-protection") },
+  { t: "Fix + Retest", price: "From $990", note: "Next step after the check", d: "We help you or your developer fix the gaps found in the check, then test again.", f: ["Priority fix plan", "Support during remediation", "Before-and-after retest report"], cta: "Get help fixing", href: contactHref("fix-retest") },
+  { t: "Monthly Website Care", price: "$149/month", note: "Keep watch", d: "A monthly check for the basics that drift: email records, exposed files, browser protections and software.", f: ["Monthly website and email check", "Short plain-English update", "Priority list when something changes", "After a security check · cancel any time"], cta: "Ask about monthly care", href: contactHref("monthly-care") },
+  { t: "Penetration Test", price: "From $3,500", note: "By enquiry · scope agreed in writing first", d: "For web apps with logins, customer accounts or payments. Testing only starts with written authorisation.", f: ["Scope agreed in writing first", "Testing only inside the approved scope", "Findings explained with fix priorities"], cta: "Ask about a penetration test", href: contactHref("penetration-test") },
 ];
 
 const FAQ = [
@@ -24,6 +25,7 @@ const FAQ = [
   { q: "Do you do penetration tests?", a: "By enquiry, from $3,500. Tell us about your app first. If a penetration test fits, we agree the scope in writing, and nothing is tested without your written authorisation." },
   { q: "How much is email protection, a fix or monthly care?", a: "Email Protection Fix starts at $349. Fix + Retest starts at $990. Monthly Website Care is $149 a month. All prices are ex GST, and the final price is confirmed in writing first." },
   { q: "Do you guarantee my site cannot be hacked?", a: "No honest provider can guarantee that. We find common gaps, help fix them and retest." },
+  { q: "What does Monthly Website Care include?", a: "A monthly passive check of your website and email records, a short plain-English update, and a priority list when something changes. It starts after a Website Security Check and runs month to month: cancel any time by email, and billing stops at the end of the paid month. Fixes, penetration testing and 24/7 or emergency response are not included." },
   { q: "Is the check a penetration test?", a: "No. The Website Security Check is passive: we only look at what your site and domain show the public. No login, no attack, nothing changed." },
   { q: "Will you change anything on my website?", a: "Not during the check. If you want help fixing what we find, we agree the work with you first, in writing." },
   { q: "Who is it for?", a: "Australian small businesses with a website, especially online stores, booking sites and any business that takes customer details." },
@@ -36,7 +38,7 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title={<>Clear prices, <Accent>agreed before we start</Accent>.</>}
         lead="Clear security prices, confirmed in writing after a free call."
-        actions={<><PrimaryLink href="/contact">Request a security check</PrimaryLink><SecondaryLink href="#faq">Questions</SecondaryLink></>}
+        actions={<><PrimaryLink href={contactHref("website-security-check")}>Request a security check</PrimaryLink><SecondaryLink href="#faq">Questions</SecondaryLink></>}
         aside={<SecurePayment className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
@@ -52,7 +54,7 @@ export default function PricingPage() {
                   <p className="mt-4 text-[44px] font-semibold leading-none tracking-tight"><span className="mr-2 text-[18px] font-medium text-white/60">From</span>$249<span className="ml-2 text-[15px] font-medium text-white/60">one-off, per website</span></p>
                   <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-white/70">Start here. The final price is agreed in writing before any work starts.</p>
                 </div>
-                <a href="/contact" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#dedcff]">
+                <a href={contactHref("website-security-check")} className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0A0038] transition-colors hover:bg-[#dedcff]">
                   Request a security check <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </div>
@@ -109,7 +111,7 @@ export default function PricingPage() {
         eyebrow="Free first call"
         title="Not sure where to start?"
         text="Start with a security check. We'll tell you what to fix first."
-        primary={{ href: "/contact", label: "Request a security check" }}
+        primary={{ href: contactHref("website-security-check"), label: "Request a security check" }}
         secondary={{ href: "/services", label: "See all services" }}
       />
     </div>

@@ -71,7 +71,10 @@ Security services, in the order of the "Services ▾" menu (30 Dec 2026):
 4. **Monthly Website Care** — a monthly passive check of email records, exposed
    files, browser protections and software on show, with a short update. Done
    by hand by the owner; no automation exists yet. Never promise 24/7
-   monitoring, a SOC or incident response.
+   monitoring, a SOC or incident response. Terms (owner, 31 Dec 2026): a
+   Website Security Check first; month to month, no minimum term; cancel any
+   time by email; billing stops at the end of the paid month. Not included:
+   fixes, pentest, unlimited support, emergency response.
 5. **Penetration Test — by enquiry.** Active testing, only with written
    authorisation and an agreed scope. The site may say: scope agreed in writing
    first, testing only inside it, findings explained with fix priorities. Do
@@ -82,6 +85,13 @@ earlier $690 / $390 / $180 prices): Website Security Check from $249 one-off;
 Email Protection Fix from $349; Fix + Retest from $990; Monthly Website Care
 $149/month; Penetration Test by enquiry, from $3,500. Free first call; the final
 price is confirmed in writing before work starts.
+
+Also confirmed by the owner (31 Dec 2026): the check report typically takes
+3–7 business days after the yes; the site may name "Thiago, Founder" as the
+person who runs every check (no photo, no certifications). Public email, legal
+name and ABN live in `lib/contact.ts`: do not write "Pty Ltd" or an ABN until
+the owner confirms them, and never publish the owner's personal ABN. Contact
+CTAs use `/contact?service=<id>` (`lib/contact-services.ts`).
 
 - Never write "100% secure", "hack-proof", "guaranteed protection", or promise
   legal compliance or certifications Cytron does not hold.
