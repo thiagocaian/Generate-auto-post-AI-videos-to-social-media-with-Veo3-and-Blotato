@@ -4,7 +4,7 @@ import React from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { Accent } from "@/components/site";
 import { ACCENT, CtaBand, MONO_LABEL, PageIntro, PrimaryLink, SecondaryLink, SectionHead } from "@/components/marketing/page-kit";
-import { SecurePayment } from "@/components/marketing/flat-illustrations";
+import IsoArt from "@/components/marketing/iso-art";
 import { Reveal } from "@/components/marketing/reveal";
 import { contactHref } from "@/lib/contact-services";
 
@@ -39,7 +39,7 @@ export default function PricingPage() {
         title={<>Clear prices, <Accent>agreed before we start</Accent>.</>}
         lead="Clear security prices, confirmed in writing after a free call."
         actions={<><PrimaryLink href={contactHref("website-security-check")}>Request a security check</PrimaryLink><SecondaryLink href="#faq">Questions</SecondaryLink></>}
-        aside={<SecurePayment className="max-w-[360px] lg:max-w-[500px]" />}
+        aside={<IsoArt name="secure-payment" priority className="max-w-[360px] lg:max-w-[460px]" />}
       />
 
       {/* Main offer */}

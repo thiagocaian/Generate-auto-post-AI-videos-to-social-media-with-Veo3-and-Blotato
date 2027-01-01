@@ -3,7 +3,7 @@
 import React from "react";
 import { Accent } from "@/components/site";
 import { CtaBand, CODE_LABEL, MONO_LABEL, ACCENT, PageIntro, PrimaryLink, RuleList, SecondaryLink, SectionHead, StepRow, TerminalFrame } from "@/components/marketing/page-kit";
-import { DeskCheck } from "@/components/marketing/flat-illustrations";
+import IsoArt from "@/components/marketing/iso-art";
 import { Reveal } from "@/components/marketing/reveal";
 
 /*
@@ -47,7 +47,7 @@ export default function WebsiteSecurityPage() {
         title={<>Know what your website <Accent>shows to strangers</Accent>.</>}
         lead="We look at your site from the outside, like anyone on the internet can. You get a plain-English answer: what's protected, what isn't, what to fix first."
         actions={<><PrimaryLink href="/contact?service=website-security-check">Request a security check</PrimaryLink><SecondaryLink href="#checks">What we check</SecondaryLink></>}
-        aside={<DeskCheck className="max-w-[360px] lg:max-w-[500px]" />}
+        aside={<IsoArt name="data-analysis" priority className="max-w-[360px] lg:max-w-[500px]" />}
       />
 
       <section id="checks" className="scroll-mt-20 bg-white py-24 sm:py-28">

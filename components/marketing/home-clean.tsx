@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Reveal } from "@/components/marketing/reveal";
 import { CARD_CLS, CtaBand, FlatBand, KICKER, MONO_LABEL, SectionHead, StepRow } from "@/components/marketing/page-kit";
 import { AustraliaFlag, PURPLE } from "@/components/marketing/flat-illustrations";
-import HeroShieldIllustration from "@/components/marketing/hero-shield-illustration";
+import IsoArt from "@/components/marketing/iso-art";
 import { LEGACY_HASHES } from "@/lib/site-routes";
 import { TRUST } from "@/lib/trust-config";
 
@@ -148,7 +148,7 @@ export default function HomeClean() {
                 <h1 className="cytron-rise cytron-display text-[clamp(2.6rem,7vw,5.4rem)] font-bold uppercase leading-[0.96]" style={{ color: PURPLE, animationDelay: "0.06s" }}>
                   Protect<br />your data
                 </h1>
-                <HeroShieldIllustration className="hero-vector w-[118px] shrink-0 sm:w-[190px] lg:hidden" />
+                <IsoArt name="data-security" float={false} className="!w-[118px] shrink-0 sm:!w-[190px] lg:hidden" />
               </div>
               <p className="cytron-rise mt-7 text-[clamp(1.5rem,2.6vw,1.9rem)] font-medium leading-snug" style={{ animationDelay: "0.12s" }}>Find the gaps before attackers do</p>
               <p className="cytron-rise mt-3 max-w-[470px] text-lg leading-relaxed text-[#4b5563]" style={{ animationDelay: "0.16s" }}>
@@ -160,7 +160,7 @@ export default function HomeClean() {
               </p>
             </div>
             <div className="cytron-rise hidden justify-end lg:flex" style={{ animationDelay: "0.18s" }}>
-              <HeroShieldIllustration className="hero-vector w-full max-w-[540px]" />
+              <IsoArt name="data-security" priority className="max-w-[540px]" />
             </div>
           </div>
         </FlatBand>
