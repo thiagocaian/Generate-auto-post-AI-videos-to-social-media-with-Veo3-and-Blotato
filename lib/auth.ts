@@ -6,6 +6,25 @@ import type { User } from '@supabase/supabase-js'
 
 // ─── Server-side auth helpers ────────────────────────────────────────────────
 
+/** Cookie-backed Supabase client. Queries run as the signed-in user, so row level security applies. */
+export async function getRequestSupabase() {
+  const cookieStore = await cookies()
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() { return cookieStore.getAll() },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options)
+          )
+        },
+      },
+    }
+  )
+}
+
 /** Returns the verified user from an API route context, or null. */
 export async function getRequestUser(): Promise<User | null> {
   const cookieStore = await cookies()
@@ -52,6 +71,8 @@ export function unauthorized() {
 export function forbidden() {
   return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 }
+
+export { COMPANY_ADMIN_EMAIL, COMPANY_ADMIN_EMAILS, isCompanyAdminEmail } from '@/lib/company-admin'
 
 // ─── Service-role client ─────────────────────────────────────────────────────
 

@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL, CONTACT_EMAIL_NOTE, CONTACT_FORM_PATH, LEGAL_NAME } from "@/lib/contact";
+import { TRUST } from "@/lib/trust-config";
 
 export const metadata: Metadata = {
   title: "Terms of Service — CYTRON",
+  alternates: { canonical: "/terms" },
   description:
-    "Terms of Service for CYTRON, the AI-powered field service management platform by Cytron Pty Ltd.",
+    "Terms of Service for CYTRON website security services in Australia: permission and scope, Monthly Website Care, fees, limits and governing law (Queensland).",
 };
+
+/* Monthly Website Care rules approved by the owner (31 Dec 2026): month-to-month, Website Security Check first,
+ * cancel any time by email, billing stops at the end of the paid month. Not a 24/7 or incident response service. */
+
+function Email() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} style={linkStyle}>
+      {CONTACT_EMAIL}
+    </a>
+  );
+}
 
 export default function TermsOfServicePage() {
   return (
@@ -43,200 +57,276 @@ export default function TermsOfServicePage() {
           Terms of Service
         </h1>
         <p style={{ color: "#6b7280", fontSize: 14, marginBottom: 48 }}>
-          Last updated: 15 April 2026
+          Last updated: 31 December 2026
         </p>
 
-        {/* ───────────────────────────────────────────── */}
         <Section title="1. Introduction">
           <p>
-            Welcome to CYTRON (&quot;Platform&quot;, &quot;Service&quot;). These
-            Terms of Service (&quot;Terms&quot;) govern your access to and use of
-            the CYTRON platform, website located at{" "}
-            <a href="https://cytronai.com" style={linkStyle}>
-              cytronai.com
-            </a>
-            , and any related services provided by Cytron Pty Ltd (ABN pending)
-            (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;),
-            a company registered in Queensland, Australia.
-          </p>
-          <p>
-            By creating an account or using the Platform, you agree to be bound by
-            these Terms. If you do not agree with any part of these Terms, you must
-            not use the Service.
-          </p>
-        </Section>
-
-        <Section title="2. Eligibility">
-          <p>
-            You must be at least 18 years of age and have the legal capacity to
-            enter into a binding agreement to use CYTRON. If you are using the
-            Service on behalf of a business entity, you represent that you have the
-            authority to bind that entity to these Terms.
-          </p>
-        </Section>
-
-        <Section title="3. Account Registration">
-          <p>
-            To access the Platform, you must create an account by providing
-            accurate, current, and complete information. You are responsible for
-            maintaining the confidentiality of your login credentials and for all
-            activities that occur under your account.
-          </p>
-          <p>
-            You agree to notify us immediately at{" "}
-            <a href="mailto:labofantasma@gmail.com" style={linkStyle}>
-              labofantasma@gmail.com
+            These Terms of Service (&quot;Terms&quot;) govern your use of the
+            CYTRON website at{" "}
+            <a href="https://cytron.com.au" style={linkStyle}>
+              cytron.com.au
             </a>{" "}
-            if you suspect any unauthorised use of your account.
+            and the services described on it (&quot;Service&quot;), provided by{" "}
+            {LEGAL_NAME} (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), of
+            Gold Coast, Queensland, Australia.
+          </p>
+          <p>
+            By using the website or asking us for a service, you agree to these
+            Terms. If you do not agree, do not use the Service.
           </p>
         </Section>
 
-        <Section title="4. Description of Services">
+        <Section title="2. Who can use the Service">
           <p>
-            CYTRON is an AI-powered field service management platform designed for
-            trade professionals including electricians, plumbers, flooring
-            installers, and other tradespeople. The Platform provides:
-          </p>
-          <ul style={listStyle}>
-            <li>Job management and scheduling</li>
-            <li>Quoting and invoicing tools</li>
-            <li>AI-generated marketing video creation</li>
-            <li>Social media content posting and management</li>
-            <li>Materials price comparison</li>
-            <li>Business analytics and reporting</li>
-          </ul>
-          <p>
-            We reserve the right to modify, suspend, or discontinue any feature of
-            the Service at any time, with or without notice.
+            You must be at least 18 years of age and able to enter a binding
+            contract. If you use the Service for a business, you confirm that
+            you have authority to bind that business to these Terms.
           </p>
         </Section>
 
-        <Section title="5. Free Trial">
-          <p>
-            CYTRON offers a free trial period of thirty (30) days from the date of
-            account creation. During the trial period, you will have access to the
-            Platform features as described in the applicable plan.
-          </p>
-          <p>
-            At the end of the trial period, your account will require an active
-            paid subscription to continue using the Service. If you do not
-            subscribe, your access to paid features will be suspended. Data
-            associated with your account will be retained for a period of ninety
-            (90) days following the end of the trial, after which it may be
-            deleted.
-          </p>
-        </Section>
-
-        <Section title="6. Subscriptions and Billing">
-          <p>
-            Paid subscriptions are billed on a recurring basis (monthly or
-            annually) through our payment processor, Stripe. By subscribing, you
-            authorise us to charge your designated payment method at the start of
-            each billing cycle.
-          </p>
+        <Section title="3. The services">
+          <p>We provide website security services for Australian businesses:</p>
           <ul style={listStyle}>
             <li>
-              <strong>Pricing:</strong> All prices are listed in Australian Dollars
-              (AUD) unless otherwise stated and are inclusive of GST where
-              applicable.
+              <strong>Website Security Check:</strong> a passive check of what
+              your website and domain show the public. No login, no attack,
+              nothing changed on your site.
             </li>
             <li>
-              <strong>Renewals:</strong> Subscriptions renew automatically unless
-              cancelled before the end of the current billing period.
+              <strong>Email Protection:</strong> a check of your SPF, DKIM and
+              DMARC records, the changes to make, and a retest after the fix.
             </li>
             <li>
-              <strong>Cancellation:</strong> You may cancel your subscription at
-              any time through your account settings. Cancellation takes effect at
-              the end of the current billing period. No partial refunds are
-              provided for unused portions of a billing period.
+              <strong>Fix + Retest:</strong> help for you or your developer to
+              fix what we found, then a retest of each fix.
             </li>
             <li>
-              <strong>Price changes:</strong> We may adjust subscription pricing
-              with at least thirty (30) days&apos; notice. Continued use of the
-              Service after a price change constitutes acceptance of the new
-              pricing.
+              <strong>Monthly Website Care:</strong> a monthly passive check, as
+              section 6 describes.
+            </li>
+            <li>
+              <strong>Penetration Test:</strong> by enquiry, only with your
+              written authorisation and a scope agreed in writing.
+            </li>
+          </ul>
+          <p>
+            The details, price and timing of each job are confirmed with you in
+            writing before it starts. Times we give are estimates. We may
+            change, pause or withdraw a service. A change to work already agreed
+            with you takes effect only as these Terms and that agreement allow.
+          </p>
+        </Section>
+
+        <Section title="4. Permission and scope">
+          <ul style={listStyle}>
+            <li>
+              We start work only after you give written permission and we agree
+              the scope.
+            </li>
+            <li>
+              You confirm that you own or control the website, domain and
+              systems you ask us to look at, or that you have the owner&apos;s
+              written permission.
+            </li>
+            <li>
+              We look only at what the agreed scope covers. If we need to go
+              further, we ask first.
+            </li>
+            <li>
+              The Website Security Check and Monthly Website Care never ask for
+              your password and never change your site.
             </li>
           </ul>
         </Section>
 
-        <Section title="7. Acceptable Use">
+        <Section title="5. What a check can and cannot tell you">
+          <p>
+            A security check or test covers only what we agreed to look at, at
+            the time we looked. It does not prove that a website or system is
+            secure, and new risks can appear later. Where we could not check
+            something, the report marks it as unknown, not safe.
+          </p>
+          <p>
+            We do not guarantee that a website cannot be attacked, and we do
+            not guarantee compliance with any law or standard. Reports are not
+            legal, financial or other professional advice.
+          </p>
+        </Section>
+
+        <Section title="6. Monthly Website Care">
+          <p>
+            <strong>Price:</strong> $149 per month, AUD, ex GST, confirmed in
+            writing before you start.
+          </p>
+          <p>
+            <strong>Before you start:</strong> you need a completed Website
+            Security Check, so we have a starting point to compare against.
+          </p>
+          <p>
+            <strong>Included each month:</strong>
+          </p>
+          <ul style={listStyle}>
+            <li>
+              A passive check of your website and email records: email
+              protection (SPF, DKIM, DMARC), exposed files, browser protections
+              and software on show
+            </li>
+            <li>A short update in plain English</li>
+            <li>A priority list when something changes</li>
+          </ul>
+          <p>
+            <strong>Not included:</strong> fixing issues or other development
+            work (quoted separately, for example as Fix + Retest), penetration
+            testing, unlimited support, 24/7 monitoring, and incident or
+            emergency response.
+          </p>
+          <p>
+            <strong>Replies:</strong> we reply on business days. Monthly
+            Website Care is not an emergency service.
+          </p>
+          <p>
+            <strong>Term and cancelling:</strong> month to month, with no
+            minimum term. You can cancel at any time by email. Billing stops at
+            the end of the month you have already paid for.
+          </p>
+        </Section>
+
+        <Section title="7. Fees">
+          <p>
+            Paid work starts only when we agree it with you in writing. Prices
+            are in Australian dollars (AUD) and are ex GST where applicable.
+            Where GST applies, GST is added on top of the agreed price.
+          </p>
+          <p>
+            Starting prices are on the{" "}
+            <Link href="/pricing" style={linkStyle}>
+              Pricing
+            </Link>{" "}
+            page. The final price depends on the work, for example the number of
+            websites or domains, an online store or customer logins, urgency,
+            or extra scope, and is confirmed in writing before we start. If the
+            Pricing page is updated, the updated page applies to a new enquiry.
+          </p>
+        </Section>
+
+        <Section title="8. Accounts">
+          <p>
+            If we give you sign-in details for a client area, keep them
+            confidential. You are responsible for activity under those details.
+            Tell us straight away if you believe someone else has used them.
+          </p>
+        </Section>
+
+        <Section title="9. Acceptable use">
           <p>You agree not to:</p>
           <ul style={listStyle}>
+            <li>Use the Service to break the law</li>
             <li>
-              Use the Service for any unlawful purpose or in violation of
-              applicable laws
+              Ask us to check a website or system you do not own or control,
+              without the owner&apos;s written permission
             </li>
             <li>
-              Attempt to gain unauthorised access to any part of the Platform or
-              its infrastructure
+              Try to access any part of the Service, or another client&apos;s
+              work, without permission
+            </li>
+            <li>Interfere with the Service or send malicious code</li>
+            <li>
+              Use automated scraping of the website without our written consent
             </li>
             <li>
-              Interfere with or disrupt the integrity or performance of the Service
-            </li>
-            <li>
-              Upload or transmit malicious code, viruses, or harmful data
-            </li>
-            <li>
-              Use automated means (bots, scrapers) to access the Service without
-              our written consent
-            </li>
-            <li>
-              Resell, sublicense, or redistribute the Service without authorisation
-            </li>
-            <li>
-              Use the AI features to generate misleading, defamatory, or illegal
-              content
+              Resell or sublicense the Service without our written consent
             </li>
           </ul>
           <p>
-            We reserve the right to suspend or terminate accounts that violate
-            these terms without prior notice.
+            We may suspend the Service where we reasonably believe these rules
+            have been broken.
           </p>
         </Section>
 
-        <Section title="8. AI-Generated Content">
+        <Section title="10. Your information and reports">
           <p>
-            CYTRON uses artificial intelligence to generate marketing videos,
-            suggest content, and assist with various business tasks. You
-            acknowledge and agree that:
+            Your data stays yours. We keep findings and reports confidential and
+            use them only to provide the Service to you, as our{" "}
+            <Link href="/privacy" style={linkStyle}>
+              Privacy Policy
+            </Link>{" "}
+            describes. You may share your report with your own developer or
+            advisers.
           </p>
-          <ul style={listStyle}>
-            <li>
-              AI-generated content is provided on an &quot;as is&quot; basis and
-              may contain inaccuracies or errors
-            </li>
-            <li>
-              You are solely responsible for reviewing, editing, and approving all
-              AI-generated content before use or publication
-            </li>
-            <li>
-              We do not guarantee the accuracy, completeness, or suitability of
-              AI-generated output for any particular purpose
-            </li>
-            <li>
-              AI-generated content should not be relied upon as professional,
-              legal, or financial advice
-            </li>
-            <li>
-              You are responsible for ensuring that any AI-generated content
-              complies with applicable laws, industry regulations, and third-party
-              rights before publishing
-            </li>
-          </ul>
         </Section>
 
-        <Section title="9. Your Content and Data">
+        <Section title="11. Intellectual property">
           <p>
-            You retain ownership of all data, materials, and content that you
-            upload or input into the Platform (&quot;Your Content&quot;). By using
-            the Service, you grant us a limited, non-exclusive, worldwide licence
-            to process, store, and display Your Content solely for the purpose of
-            providing the Service to you.
+            The website, our software, our designs, the CYTRON name and our
+            documentation remain our property. These Terms do not transfer our
+            intellectual property to you. You may not copy, modify, sell or
+            lease the Service or its underlying technology except as these
+            Terms allow, or with our prior written consent.
+          </p>
+        </Section>
+
+        <Section title="12. Availability">
+          <p>
+            We work to keep the website and the Service available. We do not
+            guarantee that they will be uninterrupted or error-free. We are not
+            liable for downtime or loss caused by something outside our
+            reasonable control, including a failure of a third-party service.
+          </p>
+        </Section>
+
+        <Section title="13. Limitation of liability">
+          <p>
+            To the maximum extent permitted by law, we are not liable for
+            indirect, incidental, special, consequential or punitive loss,
+            including loss of profit, revenue, data or business opportunity,
+            arising out of the Service.
           </p>
           <p>
-            We will not sell, share, or use Your Content for purposes unrelated to
-            delivering the Service, except as required by law or as described in
-            our{" "}
+            Our total aggregate liability for claims under these Terms is
+            limited to the amount you paid us for the Service in the twelve
+            (12) months before the event giving rise to the claim.
+          </p>
+          <p>
+            Nothing in these Terms excludes or limits liability that the
+            Australian Consumer Law does not allow us to exclude or limit.
+          </p>
+        </Section>
+
+        <Section title="14. Indemnity">
+          <p>
+            You agree to indemnify us against claims, damages, losses,
+            liabilities and expenses (including reasonable legal fees) arising
+            out of your breach of these Terms, including asking us to check a
+            website or system you were not authorised to have checked.
+          </p>
+        </Section>
+
+        <Section title="15. Ending the Service">
+          <p>
+            You may end an engagement by email. Monthly Website Care ends as
+            section 6 describes. We may suspend or stop the Service if fees
+            that we have agreed and invoiced are unpaid, if these Terms are
+            broken, or if we reasonably believe the use is unlawful or harmful.
+          </p>
+        </Section>
+
+        <Section title="16. Connected social accounts (TikTok and Meta)">
+          <p>
+            This section applies only to businesses that use our older social
+            publishing service. We publish a post only after the business
+            approves it, and only to the business&apos;s own connected TikTok,
+            Facebook or Instagram account. The business is responsible for the
+            content it approves and confirms it has the rights to publish it
+            and that it follows the platform&apos;s rules and Australian law.
+          </p>
+          <p>
+            We do not guarantee reach, views or any other result on those
+            platforms. TikTok and Meta are separate from us, and we are not
+            responsible for a platform removing a post, limiting its reach or
+            restricting an account. You can disconnect an account at any time.
+            How we handle connected-account data is described in section 12 of
+            the{" "}
             <Link href="/privacy" style={linkStyle}>
               Privacy Policy
             </Link>
@@ -244,163 +334,66 @@ export default function TermsOfServicePage() {
           </p>
         </Section>
 
-        <Section title="10. Intellectual Property">
+        <Section title="17. Changes to these Terms">
           <p>
-            All rights, title, and interest in and to the Platform, including
-            software, design, branding, logos, and documentation, are and remain
-            the exclusive property of Cytron Pty Ltd. These Terms do not grant you
-            any rights to our intellectual property except the limited right to use
-            the Service as permitted herein.
-          </p>
-          <p>
-            You may not copy, modify, distribute, sell, or lease any part of the
-            Platform or its underlying technology without our prior written
-            consent.
+            We may update these Terms. We will give at least fourteen (14)
+            days&apos; notice of a material change by email or by a notice on
+            the website. The &quot;Last updated&quot; date at the top of this
+            page is the date of the latest revision. Using the Service after
+            the effective date means you accept the updated Terms.
           </p>
         </Section>
 
-        <Section title="11. Third-Party Services">
+        <Section title="18. Governing law">
           <p>
-            The Platform integrates with third-party services including, but not
-            limited to, Stripe (payments), Supabase (data infrastructure), OpenAI
-            (AI processing), Blotato (social media posting), and Vercel (hosting).
-            Your use of these third-party services is subject to their respective
-            terms and privacy policies.
-          </p>
-          <p>
-            We are not responsible for the availability, accuracy, or conduct of
-            any third-party service, and we disclaim all liability arising from
-            your use of third-party services accessed through the Platform.
+            These Terms are governed by the laws of Queensland, Australia. The
+            courts of Queensland have exclusive jurisdiction. Before starting
+            proceedings, the parties will try to resolve the dispute by
+            good-faith discussion for at least thirty (30) days.
           </p>
         </Section>
 
-        <Section title="12. Service Availability">
+        <Section title="19. Severability">
           <p>
-            We strive to maintain high availability of the Platform but do not
-            guarantee uninterrupted or error-free operation. We may perform
-            scheduled maintenance or updates that temporarily affect access to the
-            Service. We are not liable for any downtime, data loss, or
-            interruption caused by factors beyond our reasonable control.
+            If a court finds any part of these Terms invalid or unenforceable,
+            the rest continues in force.
           </p>
         </Section>
 
-        <Section title="13. Limitation of Liability">
+        <Section title="20. Entire agreement">
           <p>
-            To the maximum extent permitted by law, Cytron Pty Ltd and its
-            directors, employees, and agents shall not be liable for any indirect,
-            incidental, special, consequential, or punitive damages, including but
-            not limited to loss of profits, revenue, data, or business
-            opportunities, arising out of or related to your use of the Service.
-          </p>
-          <p>
-            Our total aggregate liability for any claims arising under these Terms
-            shall not exceed the amount you paid to us in the twelve (12) months
-            preceding the event giving rise to the claim.
-          </p>
-          <p>
-            Nothing in these Terms excludes or limits liability that cannot be
-            excluded or limited under Australian Consumer Law.
-          </p>
-        </Section>
-
-        <Section title="14. Indemnification">
-          <p>
-            You agree to indemnify and hold harmless Cytron Pty Ltd, its officers,
-            directors, employees, and agents from and against any claims, damages,
-            losses, liabilities, and expenses (including reasonable legal fees)
-            arising out of or related to your use of the Service, your violation of
-            these Terms, or your violation of any third-party rights.
-          </p>
-        </Section>
-
-        <Section title="15. Termination">
-          <p>
-            We may suspend or terminate your account and access to the Service at
-            any time, with or without cause, and with or without notice. Grounds
-            for termination include, but are not limited to, breach of these Terms,
-            non-payment, fraudulent activity, or conduct that we reasonably believe
-            is harmful to other users or the Platform.
-          </p>
-          <p>
-            Upon termination, your right to use the Service ceases immediately. We
-            will make commercially reasonable efforts to allow you to export your
-            data for a period of thirty (30) days following termination, after
-            which your data may be permanently deleted.
-          </p>
-          <p>
-            You may terminate your account at any time by contacting us at{" "}
-            <a href="mailto:labofantasma@gmail.com" style={linkStyle}>
-              labofantasma@gmail.com
-            </a>{" "}
-            or through your account settings.
-          </p>
-        </Section>
-
-        <Section title="16. Modifications to Terms">
-          <p>
-            We reserve the right to update or modify these Terms at any time. We
-            will notify you of material changes by email or by posting a notice on
-            the Platform at least fourteen (14) days before the changes take
-            effect. Your continued use of the Service after the effective date
-            constitutes acceptance of the updated Terms.
-          </p>
-        </Section>
-
-        <Section title="17. Governing Law and Dispute Resolution">
-          <p>
-            These Terms are governed by and construed in accordance with the laws
-            of Queensland, Australia. Any disputes arising out of or in connection
-            with these Terms shall be subject to the exclusive jurisdiction of the
-            courts of Queensland, Australia.
-          </p>
-          <p>
-            Before initiating any legal proceedings, you agree to attempt to
-            resolve any dispute with us through good-faith negotiation for a period
-            of at least thirty (30) days.
-          </p>
-        </Section>
-
-        <Section title="18. Severability">
-          <p>
-            If any provision of these Terms is found to be invalid, illegal, or
-            unenforceable by a court of competent jurisdiction, the remaining
-            provisions shall continue in full force and effect.
-          </p>
-        </Section>
-
-        <Section title="19. Entire Agreement">
-          <p>
-            These Terms, together with our{" "}
+            These Terms and the{" "}
             <Link href="/privacy" style={linkStyle}>
               Privacy Policy
-            </Link>
-            , constitute the entire agreement between you and Cytron Pty Ltd
-            regarding your use of the Service and supersede all prior agreements,
-            understandings, or representations.
+            </Link>{" "}
+            are the entire agreement between you and us about the Service. A
+            written agreement for a particular engagement applies to that
+            engagement. If it conflicts with these Terms, the written agreement
+            applies to that conflict.
           </p>
         </Section>
 
-        <Section title="20. Contact Us">
-          <p>
-            If you have any questions about these Terms of Service, please contact
-            us:
-          </p>
+        <Section title="21. Contact">
           <ul style={{ ...listStyle, listStyleType: "none", paddingLeft: 0 }}>
             <li>
-              <strong>Cytron Pty Ltd</strong>
-            </li>
-            <li>Gold Coast, Queensland, Australia</li>
-            <li>
-              Email:{" "}
-              <a href="mailto:labofantasma@gmail.com" style={linkStyle}>
-                labofantasma@gmail.com
-              </a>
+              <strong>{LEGAL_NAME}</strong>, Gold Coast, Queensland, Australia
             </li>
             <li>
-              Website:{" "}
-              <a href="https://cytronai.com" style={linkStyle}>
-                cytronai.com
-              </a>
+              Email: <Email /> ({CONTACT_EMAIL_NOTE})
+            </li>
+            {TRUST.phone && (
+              <li>
+                Phone:{" "}
+                <a href={`tel:${TRUST.phoneHref || TRUST.phone}`} style={linkStyle}>
+                  {TRUST.phone}
+                </a>
+              </li>
+            )}
+            <li>
+              Contact form:{" "}
+              <Link href={CONTACT_FORM_PATH} style={linkStyle}>
+                cytron.com.au/contact
+              </Link>
             </li>
           </ul>
         </Section>

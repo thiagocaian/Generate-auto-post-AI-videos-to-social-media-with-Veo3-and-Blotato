@@ -1,21 +1,36 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-
-const inter = Inter({ subsets: ["latin"], display: "swap" });
-import dynamic from "next/dynamic";
+import AppBackground from "@/components/marketing/app-background";
 import "./globals.css";
 
-const BackgroundScene = dynamic(() => import("@/components/BackgroundScene"), { ssr: false });
+// Fonts (Dec 2026, owner's choice): the system face for text and Helvetica bold for headings,
+// exactly as the approved design-lab/flat-test.html renders. No web fonts to load.
+
+const title = "CYTRON | Website security checks on the Gold Coast";
+const description = "Cytron checks how well your website protects your business and your customers' data, and explains what to fix in plain English. For small businesses and online stores on the Gold Coast.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cytron.com.au"),
-  title: "CYTRON — Business automation for Gold Coast small businesses",
-  description: "Cytron automates enquiries, missed calls, bookings, reminders, quotes and invoices for Gold Coast trades, clinics, property, hospitality and retail. Free automation audit, read-only pilot first.",
+  title,
+  description,
+  alternates: { canonical: "https://cytron.com.au" },
+  openGraph: {
+    type: "website",
+    url: "https://cytron.com.au",
+    siteName: "CYTRON",
+    title,
+    description,
+    locale: "en_AU",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
   icons: {
     icon: "/icon.svg",
-    apple: "/icon.svg",
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -23,20 +38,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="theme-color" content="#886cff" />
-        <link rel="apple-touch-icon" href="/icon-192.png" />
+        <meta name="theme-color" content="#5b5cf6" />
       </head>
-      <body className={`${inter.className} antialiased`} style={{ backgroundColor: '#050505', color: '#ffffff' }}>
-        {/* Global animated background — same lilac particles across all pages */}
-        <BackgroundScene fixed opacity={0.25} particleCount={60} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          {children}
-        </div>
+      <body className="cytron-text antialiased" style={{ backgroundColor: "#ffffff", color: "#0f172a" }}>
+        <AppBackground />
+        <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
         <Analytics />
         <SpeedInsights />
       </body>

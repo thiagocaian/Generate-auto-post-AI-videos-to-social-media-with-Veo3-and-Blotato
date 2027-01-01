@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        domain: process.env.NEXT_PUBLIC_SITE_URL || 'https://cytronai.com',
+        domain: process.env.NEXT_PUBLIC_SITE_URL || 'https://cytron.com.au',
         privateKey: apiKey,
         profileKey: '', // Main account
       }),

@@ -48,7 +48,7 @@ export default function HeroDashboardMockup() {
           </div>
           <div className="flex-1 flex justify-center">
             <div className="px-3 py-0.5 rounded-md text-[9px] text-white/30 font-mono" style={{ background: "rgba(255,255,255,0.05)" }}>
-              cytronai.com/dashboard
+              cytron.com.au/dashboard
             </div>
           </div>
         </div>

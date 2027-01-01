@@ -1,8 +1,8 @@
 import { welcomeEarlyAccessEmail } from '@/lib/email/templates/welcome-early-access'
 import { accessGrantedEmail } from '@/lib/email/templates/access-granted'
 
-export default function EmailPreviewPage({ searchParams }: { searchParams: { template?: string } }) {
-  const template = searchParams.template || 'welcome'
+export default async function EmailPreviewPage({ searchParams }: { searchParams: Promise<{ template?: string }> }) {
+  const template = (await searchParams).template || 'welcome'
 
   let html = ''
   let subject = ''
@@ -16,7 +16,7 @@ export default function EmailPreviewPage({ searchParams }: { searchParams: { tem
       name = 'Welcome — Early Access Request'
       break
     case 'access':
-      const access = accessGrantedEmail({ email: 'cliente@example.com', loginUrl: 'https://cytronai.com/login' })
+      const access = accessGrantedEmail({ email: 'cliente@example.com', loginUrl: 'https://cytron.com.au/login' })
       html = access.html
       subject = access.subject
       name = 'Access Granted'

@@ -50,7 +50,7 @@ export function welcomeEarlyAccessEmail({ email }: { email: string }): { subject
       title: subject,
       preheader: "You're in. Your Cytron early access request was received.",
       content,
-      ctaUrl: 'https://cytronai.com',
+      ctaUrl: 'https://cytron.com.au',
       ctaText: 'Explore Cytron',
       footerNote: `If you didn't request access, you can safely ignore this email. Questions? Just reply to this email &mdash; a human will get back to you.`,
     }),

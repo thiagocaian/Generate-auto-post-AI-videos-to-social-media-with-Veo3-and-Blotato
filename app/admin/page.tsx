@@ -69,9 +69,20 @@ export default function AdminPage() {
             <p className="text-xs" style={{ color: '#666' }}>{data?.admin_email}</p>
           </div>
         </div>
-        <a href="/dashboard" className="text-xs px-3 py-1.5 rounded" style={{ border: '1px solid rgba(255,255,255,0.15)', color: '#999' }}>
-          Back to Dashboard
-        </a>
+        <div className="flex items-center gap-2">
+          <a href="/admin/submissions" className="text-xs px-3 py-1.5 rounded font-bold" style={{ background: '#886cff', color: '#FFF' }}>
+            Submissions
+          </a>
+          <a href="/admin/audits" className="text-xs px-3 py-1.5 rounded font-bold" style={{ background: '#1A1A1A', color: '#FFF', border: '1px solid rgba(255,255,255,0.15)' }}>
+            Audits
+          </a>
+          <a href="/admin/clients" className="text-xs px-3 py-1.5 rounded" style={{ border: '1px solid rgba(255,255,255,0.15)', color: '#CCC' }}>
+            Clients
+          </a>
+          <a href="/dashboard" className="text-xs px-3 py-1.5 rounded" style={{ border: '1px solid rgba(255,255,255,0.15)', color: '#999' }}>
+            Back to Dashboard
+          </a>
+        </div>
       </div>
 
       <div className="p-6 max-w-7xl mx-auto">
@@ -80,7 +91,7 @@ export default function AdminPage() {
           {[
             { label: 'Companies', value: companies.length, color: '#886cff' },
             { label: 'Connection Requests', value: requests.length, color: '#E4405F' },
-            { label: 'Blotato Accounts', value: blotato.length, color: '#22C55E' },
+            { label: 'Publishing accounts', value: blotato.length, color: '#22C55E' },
             { label: 'Total Jobs', value: recentJobs.length, color: '#1D4ED8' },
             { label: 'Posts Published', value: recentPosts.length, color: '#D97706' },
           ].map(k => (
@@ -114,26 +125,19 @@ export default function AdminPage() {
                         by {r.requested_by} — {new Date(r.requested_at || r.created_at).toLocaleDateString('en-AU')}
                       </p>
                     </div>
-                    <a
-                      href="https://my.blotato.com/settings"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs px-3 py-1.5 rounded font-bold"
-                      style={{ background: '#886cff', color: '#FFF' }}
-                    >
-                      Connect in Blotato
-                    </a>
+                    <span className="text-xs px-3 py-1.5 rounded" style={{ border: '1px solid rgba(255,255,255,0.15)', color: '#CCC' }}>
+                      Cytron to connect
+                    </span>
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Blotato Connected Accounts */}
           <div className="p-5 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
             <h2 className="text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full" style={{ background: '#22C55E' }} />
-              Blotato Connected Accounts
+              Publishing accounts
             </h2>
             {blotato.length === 0 ? (
               <p className="text-sm" style={{ color: '#666' }}>No accounts connected</p>

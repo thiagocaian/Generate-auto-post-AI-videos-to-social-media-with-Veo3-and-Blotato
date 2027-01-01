@@ -3,8 +3,37 @@ const nextConfig = {
   generateBuildId: () => 'build-' + Date.now(),
   // Retired public pages: send visitors to the home page
   redirects: async () => [
+    // Old canonical domain: permanent redirect to cytron.com.au, keeping path and query.
+    { source: '/:path*', has: [{ type: 'host', value: 'cytronai.com' }], destination: 'https://cytron.com.au/:path*', permanent: true },
+    { source: '/:path*', has: [{ type: 'host', value: 'www.cytronai.com' }], destination: 'https://cytron.com.au/:path*', permanent: true },
     { source: '/landing', destination: '/', permanent: true },
+    // Dec 2026: the old AI agents page told the order/weight-check story; the agent story now lives on How it works.
+    { source: '/ai-agents', destination: '/services', permanent: true },
     { source: '/solutions/:path*', destination: '/', permanent: true },
+    // Dec 2026: Cytron is cybersecurity only. The old business-automation pages are off the site (files kept).
+    // Temporary redirects, so they can come back as security automation without browsers caching a 308.
+    { source: '/how-it-works', destination: '/services', permanent: false },
+    { source: '/how-it-works/:path*', destination: '/services', permanent: false },
+    { source: '/use-cases', destination: '/services', permanent: false },
+    // Short links into the multi-page site (temporary while the structure settles)
+    { source: '/audit', destination: '/contact', permanent: false },
+    { source: '/booking', destination: '/contact', permanent: false },
+    { source: '/free-audit', destination: '/contact', permanent: false },
+    { source: '/industries', destination: '/services', permanent: false },
+    { source: '/faq', destination: '/pricing#faq', permanent: false },
+    { source: '/how', destination: '/services#how', permanent: false },
+    { source: '/clinics', destination: '/services', permanent: true },
+    { source: '/clinics/:path*', destination: '/services', permanent: true },
+    { source: '/trades', destination: '/services', permanent: true },
+    { source: '/trades/:path*', destination: '/services', permanent: true },
+    { source: '/real-estate', destination: '/services', permanent: true },
+    { source: '/real-estate/:path*', destination: '/services', permanent: true },
+    { source: '/hospitality', destination: '/services', permanent: true },
+    { source: '/hospitality/:path*', destination: '/services', permanent: true },
+    { source: '/retail', destination: '/services', permanent: true },
+    { source: '/retail/:path*', destination: '/services', permanent: true },
+    { source: '/professional-services', destination: '/services', permanent: true },
+    { source: '/professional-services/:path*', destination: '/services', permanent: true },
   ],
   headers: async () => [
     // Immutable static assets (production only: in dev the chunk names don't change, so the browser would keep stale code)
@@ -42,7 +71,7 @@ const nextConfig = {
           value: [
             "default-src 'self'",
             // Next.js inline scripts + Vercel analytics
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com",
+            "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
             // Supabase, Stripe, external APIs
             "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://backend.blotato.com https://app.ayrshare.com https://api.outstand.so https://*.n8n.cloud",
             "style-src 'self' 'unsafe-inline'",

@@ -1,11 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL, CONTACT_EMAIL_NOTE, CONTACT_FORM_PATH, LEGAL_NAME } from "@/lib/contact";
+import { TRUST } from "@/lib/trust-config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — CYTRON",
+  alternates: { canonical: "/privacy" },
   description:
-    "Privacy Policy for CYTRON, the AI-powered field service management platform by Cytron Pty Ltd.",
+    "Privacy Policy for CYTRON: how Cytron handles personal information for its website security services in Australia, including the contact form, the services we use and your rights.",
 };
+
+/*
+ * Keep this page true to the code: the contact form (app/api/lead-audit) stores the request in Supabase, sends
+ * name, business, website and request text (not email or phone) to Google Gemini for an internal draft, and
+ * alerts the team on Telegram (lib/gemini-lead.ts, lib/telegram-notify.ts). TikTok and Meta details stay in
+ * section 12 while clients of the older social publishing service still have connected accounts.
+ */
+
+function Email() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} style={linkStyle}>
+      {CONTACT_EMAIL}
+    </a>
+  );
+}
 
 export default function PrivacyPolicyPage() {
   return (
@@ -43,422 +61,342 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p style={{ color: "#6b7280", fontSize: 14, marginBottom: 48 }}>
-          Last updated: 15 April 2026
+          Last updated: 31 December 2026
         </p>
 
-        {/* ───────────────────────────────────────────── */}
         <Section title="1. Introduction">
           <p>
-            Cytron Pty Ltd (ABN pending) (&quot;Company&quot;, &quot;we&quot;,
-            &quot;us&quot;, &quot;our&quot;) operates the CYTRON platform and
-            website at{" "}
-            <a href="https://cytronai.com" style={linkStyle}>
-              cytronai.com
+            {LEGAL_NAME} (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), of
+            Gold Coast, Queensland, Australia, runs the website at{" "}
+            <a href="https://cytron.com.au" style={linkStyle}>
+              cytron.com.au
             </a>{" "}
-            (&quot;Platform&quot;, &quot;Service&quot;). This Privacy Policy
-            explains how we collect, use, disclose, and protect your personal
-            information when you use our Service.
+            and provides website security services for Australian small
+            businesses: the Website Security Check, Email Protection, Fix +
+            Retest, Monthly Website Care and, by enquiry, the Penetration Test
+            (together, the &quot;Service&quot;).
           </p>
           <p>
-            We are committed to protecting your privacy in accordance with the
-            Australian Privacy Act 1988 (Cth) and the Australian Privacy
-            Principles (APPs). Where applicable, we also comply with the European
-            Union General Data Protection Regulation (GDPR).
-          </p>
-          <p>
-            By using the Platform, you consent to the practices described in this
-            Privacy Policy. If you do not agree, please do not use the Service.
+            This Privacy Policy explains what personal information we collect,
+            why, who we share it with, and your rights. We handle personal
+            information under the Privacy Act 1988 (Cth) and the Australian
+            Privacy Principles (APPs). We do not sell personal information.
           </p>
         </Section>
 
-        <Section title="2. Information We Collect">
-          <h3 style={subheadingStyle}>2.1 Information You Provide</h3>
-          <p>When you register, subscribe, or use the Platform, we may collect:</p>
+        <Section title="2. Information we collect">
+          <h3 style={subheadingStyle}>2.1 Information you give us</h3>
           <ul style={listStyle}>
-            <li>Full name and contact details (email address, phone number)</li>
-            <li>Business name, ABN, and business address</li>
-            <li>Trade type and industry information</li>
-            <li>
-              Billing information (processed securely via Stripe; we do not store
-              full credit card numbers)
-            </li>
-            <li>
-              Content you upload, including photos, videos, job details, quotes,
-              and invoices
-            </li>
-            <li>Social media account connection details</li>
-            <li>Communications with us (support emails, feedback)</li>
+            <li>Your name, email address and phone number</li>
+            <li>Your business name and website address</li>
+            <li>What you ask us to look at, and the work you agree with us</li>
+            <li>Messages you send us</li>
           </ul>
 
-          <h3 style={subheadingStyle}>2.2 Information Collected Automatically</h3>
-          <p>When you access the Platform, we automatically collect:</p>
-          <ul style={listStyle}>
-            <li>
-              Device information (browser type, operating system, device
-              identifiers)
-            </li>
-            <li>IP address and approximate geolocation</li>
-            <li>
-              Usage data (pages viewed, features used, timestamps, session
-              duration)
-            </li>
-            <li>Referral source and marketing attribution data</li>
-          </ul>
-
-          <h3 style={subheadingStyle}>2.3 Information from Third Parties</h3>
+          <h3 style={subheadingStyle}>2.2 Information from the work</h3>
           <p>
-            We may receive information from third-party services you connect to the
-            Platform, such as social media accounts for content publishing.
+            For a Website Security Check or Monthly Website Care, we look only
+            at what your website and domain show the public: public pages,
+            security settings and domain records. We do not ask for a password
+            and we do not log in. For a Penetration Test, we access only what
+            the written scope you approve allows. We keep the findings and the
+            report we prepare for you.
           </p>
-        </Section>
 
-        <Section title="3. How We Use Your Information">
-          <p>We use your personal information to:</p>
+          <h3 style={subheadingStyle}>2.3 Information collected automatically</h3>
           <ul style={listStyle}>
-            <li>Provide, operate, and maintain the Platform</li>
-            <li>Process subscriptions, payments, and billing</li>
+            <li>Browser type and device type</li>
+            <li>Pages viewed and the time of the visit</li>
             <li>
-              Generate AI-powered content (videos, suggestions) based on your
-              inputs
-            </li>
-            <li>
-              Publish content to connected social media accounts on your behalf
-            </li>
-            <li>Provide materials price comparison results</li>
-            <li>Send transactional communications (invoices, receipts, alerts)</li>
-            <li>
-              Send marketing communications (with your consent; you may
-              unsubscribe at any time)
-            </li>
-            <li>Improve and develop new features for the Platform</li>
-            <li>
-              Monitor and analyse usage trends and performance metrics
-            </li>
-            <li>Detect and prevent fraud, abuse, or security incidents</li>
-            <li>Comply with legal obligations</li>
-          </ul>
-        </Section>
-
-        <Section title="4. Cookies and Tracking Technologies">
-          <p>We use cookies and similar technologies to:</p>
-          <ul style={listStyle}>
-            <li>
-              <strong>Essential cookies:</strong> Maintain your session and
-              authenticate your identity
-            </li>
-            <li>
-              <strong>Analytics cookies:</strong> Understand how users interact
-              with the Platform (via Vercel Analytics)
-            </li>
-            <li>
-              <strong>Preference cookies:</strong> Remember your settings and
-              preferences
+              A session cookie if you sign in, so the sign-in can be recognised
             </li>
           </ul>
           <p>
-            You can manage cookie preferences through your browser settings. Note
-            that disabling essential cookies may impair your ability to use the
-            Service.
+            We measure visits and page speed with Vercel Web Analytics and
+            Vercel Speed Insights. They record pages viewed, the referring
+            page, browser, device type, country and loading times. They do not
+            set cookies, and we do not use them to identify you.
           </p>
         </Section>
 
-        <Section title="5. Third-Party Services">
+        <Section title="3. How we use personal information">
+          <ul style={listStyle}>
+            <li>To reply to you and give you a price</li>
+            <li>To do the work you have agreed to, and send you the report</li>
+            <li>To send invoices and keep business records</li>
+            <li>To protect the website and the Service against misuse</li>
+            <li>To meet legal and tax obligations</li>
+          </ul>
           <p>
-            We share your information with the following third-party service
-            providers, strictly for the purpose of operating the Platform:
+            We do not use your information for advertising, and we do not pass
+            it to another business so that they can market to you.
           </p>
+        </Section>
 
+        <Section title="4. The contact form, AI and alerts">
+          <p>When you send the contact form and agree to it:</p>
+          <ul style={listStyle}>
+            <li>
+              We store your request in our database (Supabase, hosted in
+              Australia).
+            </li>
+            <li>
+              We send your name, business name, website and what you asked us
+              to look at to <strong>Google Gemini</strong>, so it can draft an
+              internal assessment for our team. We do not send your email
+              address or phone number. A person reads every request and makes
+              every decision.
+            </li>
+            <li>
+              We send a short alert to our team on <strong>Telegram</strong>:
+              your name, business name, a short summary and a link to our admin
+              page.
+            </li>
+            <li>We do not email you automatically about the request.</li>
+          </ul>
+          <p>
+            Google and Telegram may process this information outside
+            Australia, under their own terms (see section 9).
+          </p>
+        </Section>
+
+        <Section title="5. Cookies">
+          <p>
+            We use a cookie that is necessary to keep a signed-in session. We
+            measure how the website is used without cookies (section 2.3). You
+            can control cookies in your browser. Blocking a session cookie can
+            stop a signed-in area from working.
+          </p>
+        </Section>
+
+        <Section title="6. Storage and security">
+          <p>
+            Information we store ourselves, including contact form requests,
+            client accounts and reports, is kept in our database, encrypted and
+            hosted in Australia. We encrypt it in transit and at rest, and only
+            the people who need it to provide the Service can access it.
+          </p>
+          <p>
+            No method of electronic storage or transmission is completely
+            secure. We cannot guarantee absolute security.
+          </p>
+        </Section>
+
+        <Section title="7. Retention and deletion">
+          <p>
+            We keep personal information for as long as we need it to provide
+            the Service and for as long as Australian law requires, including
+            billing records for the period tax law requires. You may ask us to
+            delete personal information we are not required to keep. We
+            complete a deletion request within thirty (30) days.
+          </p>
+        </Section>
+
+        <Section title="8. Your rights">
+          <p>
+            Under the Privacy Act 1988 (Cth) and the Australian Privacy
+            Principles, you may ask us to:
+          </p>
+          <ul style={listStyle}>
+            <li>
+              <strong>Access:</strong> Provide a copy of the personal
+              information we hold about you
+            </li>
+            <li>
+              <strong>Correction:</strong> Correct information that is
+              inaccurate or incomplete
+            </li>
+            <li>
+              <strong>Deletion:</strong> Delete personal information, where the
+              law allows us to, within thirty (30) days of your request
+            </li>
+            <li>
+              <strong>Complaint:</strong> Raise a concern about how we have
+              handled your information
+            </li>
+          </ul>
+          <p>
+            To make a request, use one of the contact options in section 15. We
+            will respond within thirty (30) days.
+          </p>
+        </Section>
+
+        <Section title="9. Disclosure">
+          <p>We do not sell personal information. We disclose it only:</p>
+          <ul style={listStyle}>
+            <li>
+              To providers who run the Service for us, under a duty to keep it
+              confidential:
+              <ul style={listStyle}>
+                <li>
+                  <strong>Vercel</strong> hosts the website and runs Vercel Web
+                  Analytics and Speed Insights. It processes every request to
+                  the website, including what you send in a form
+                </li>
+                <li>
+                  <strong>Supabase</strong> is our database. It stores contact
+                  form requests, client accounts and reports, encrypted and
+                  hosted in Australia
+                </li>
+                <li>
+                  <strong>Resend</strong> sends our email, including internal
+                  notices to our team about a request made through the website.
+                  It receives the recipient address and the content of the
+                  email
+                </li>
+                <li>
+                  <strong>Google (Gemini)</strong> and{" "}
+                  <strong>Telegram</strong>, for contact form requests, as
+                  section 4 describes
+                </li>
+              </ul>
+            </li>
+            <li>
+              To TikTok or Meta, only for the connected accounts described in
+              section 12
+            </li>
+            <li>Where Australian law requires us to</li>
+          </ul>
+          <p>
+            Vercel, Resend, Google and Telegram may process information outside
+            Australia, including in the United States. Before we disclose
+            personal information to an overseas recipient, we take reasonable
+            steps so that the recipient handles it in line with the Australian
+            Privacy Principles, as APP 8 requires.
+          </p>
+        </Section>
+
+        <Section title="10. Children">
+          <p>
+            The Service is for businesses and is not directed at anyone under
+            18. We do not knowingly collect personal information from children.
+            If you believe a child has provided personal information, contact
+            us (section 15) and we will delete it.
+          </p>
+        </Section>
+
+        <Section title="11. Australian Privacy Act">
+          <p>
+            We follow the Privacy Act 1988 (Cth) and the Australian Privacy
+            Principles (APPs), including:
+          </p>
+          <ul style={listStyle}>
+            <li>
+              <strong>APP 1 (open and transparent management):</strong> This
+              Policy describes our practices
+            </li>
+            <li>
+              <strong>APP 3 (collection):</strong> We collect personal
+              information that is reasonably necessary for the Service
+            </li>
+            <li>
+              <strong>APP 5 (notification of collection):</strong> This Policy
+              and the contact form tell you what we collect and why, at or
+              before the time we collect it
+            </li>
+            <li>
+              <strong>APP 6 (use or disclosure):</strong> We use personal
+              information for the purpose we collected it for
+            </li>
+            <li>
+              <strong>APP 8 (cross-border disclosure):</strong> We take
+              reasonable steps so that overseas recipients handle personal
+              information in line with the APPs
+            </li>
+            <li>
+              <strong>APP 11 (security):</strong> We take reasonable steps to
+              protect personal information from misuse, interference, loss and
+              unauthorised access
+            </li>
+            <li>
+              <strong>APP 12 and 13 (access and correction):</strong> You can
+              ask for access to, or correction of, the personal information we
+              hold about you
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="12. Connected social accounts (TikTok and Meta)">
+          <p>
+            This section applies only to businesses that use our older social
+            publishing service and have connected their own TikTok, Facebook or
+            Instagram account. It does not apply to the website security
+            services.
+          </p>
           <table style={tableStyle}>
             <thead>
               <tr>
-                <th style={thStyle}>Provider</th>
-                <th style={thStyle}>Purpose</th>
-                <th style={thStyle}>Data Shared</th>
+                <th style={thStyle}>Platform</th>
+                <th style={thStyle}>What we receive</th>
+                <th style={thStyle}>What we use it for</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td style={tdStyle}>
-                  <strong>Supabase</strong>
+                  <strong>TikTok</strong>
                 </td>
-                <td style={tdStyle}>Database and authentication</td>
                 <td style={tdStyle}>
-                  Account data, business data, application data
+                  Basic profile information, such as the display name and
+                  avatar, and an access token with permission to publish posts
                 </td>
-              </tr>
-              <tr>
                 <td style={tdStyle}>
-                  <strong>Stripe</strong>
-                </td>
-                <td style={tdStyle}>Payment processing</td>
-                <td style={tdStyle}>
-                  Name, email, billing address, payment method details
+                  Only to publish content the business has approved to that
+                  business&apos;s own TikTok account
                 </td>
               </tr>
               <tr>
                 <td style={tdStyle}>
-                  <strong>OpenAI</strong>
+                  <strong>Meta (Facebook and Instagram)</strong>
                 </td>
-                <td style={tdStyle}>AI content generation</td>
                 <td style={tdStyle}>
-                  Text prompts, uploaded images and job details used for AI
-                  processing
+                  Basic profile information, such as the display name and
+                  avatar, and an access token with permission to publish posts
                 </td>
-              </tr>
-              <tr>
                 <td style={tdStyle}>
-                  <strong>Blotato</strong>
-                </td>
-                <td style={tdStyle}>Social media publishing</td>
-                <td style={tdStyle}>
-                  Generated content, social media account tokens
-                </td>
-              </tr>
-              <tr>
-                <td style={tdStyle}>
-                  <strong>Vercel</strong>
-                </td>
-                <td style={tdStyle}>Hosting and analytics</td>
-                <td style={tdStyle}>
-                  Usage data, IP address, device information
+                  Only to publish content the business has approved to that
+                  business&apos;s own Facebook or Instagram account
                 </td>
               </tr>
             </tbody>
           </table>
-
           <p>
-            Each third-party provider operates under its own privacy policy. We
-            encourage you to review their policies. We do not sell your personal
-            information to any third party.
+            We publish a post only after the business approves it, and only to
+            the accounts it connected. When a post is published, TikTok or Meta
+            receives the approved video and caption and handles it under its
+            own terms, which may include processing outside Australia. We do
+            not use connected-account data for advertising or for any other
+            business. Display names, avatars and access tokens are stored
+            encrypted and hosted in Australia.
+          </p>
+          <p>
+            You can disconnect an account or revoke our access in the settings
+            of the TikTok, Facebook or Instagram account, or by contacting us
+            (section 15). After you disconnect, or ask us to delete the data,
+            we delete the display name, avatar and access tokens within thirty
+            (30) days, unless a law requires us to keep a particular record.
           </p>
         </Section>
 
-        <Section title="6. Data Storage and Security">
+        <Section title="13. Changes to this Policy">
           <p>
-            Your data is stored on servers located in Australia and the United
-            States, operated by our infrastructure providers (Supabase and Vercel).
-            We implement appropriate technical and organisational measures to
-            protect your data, including:
-          </p>
-          <ul style={listStyle}>
-            <li>Encryption of data in transit (TLS/SSL) and at rest</li>
-            <li>
-              Secure authentication via Supabase Auth with support for
-              multi-factor authentication
-            </li>
-            <li>
-              Role-based access controls limiting employee access to personal data
-            </li>
-            <li>Regular security reviews and monitoring</li>
-          </ul>
-          <p>
-            While we take reasonable steps to protect your information, no method
-            of electronic storage or transmission is completely secure. We cannot
-            guarantee absolute security.
-          </p>
-        </Section>
-
-        <Section title="7. Data Retention">
-          <p>We retain your personal information for as long as:</p>
-          <ul style={listStyle}>
-            <li>Your account is active and you maintain a subscription</li>
-            <li>
-              Necessary to provide the Service and fulfil the purposes described in
-              this Policy
-            </li>
-            <li>Required by applicable law or regulation</li>
-          </ul>
-          <p>Specific retention periods:</p>
-          <ul style={listStyle}>
-            <li>
-              <strong>Active account data:</strong> Retained for the duration of
-              your subscription
-            </li>
-            <li>
-              <strong>Post-cancellation data:</strong> Retained for ninety (90)
-              days after account cancellation, then permanently deleted unless
-              otherwise required by law
-            </li>
-            <li>
-              <strong>Trial account data:</strong> Retained for ninety (90) days
-              after the trial period ends if no subscription is activated
-            </li>
-            <li>
-              <strong>Billing records:</strong> Retained for seven (7) years in
-              compliance with Australian tax law
-            </li>
-            <li>
-              <strong>Usage and analytics data:</strong> Aggregated and
-              de-identified data may be retained indefinitely for analytical
-              purposes
-            </li>
-          </ul>
-        </Section>
-
-        <Section title="8. Your Rights">
-          <p>
-            Under the Australian Privacy Act and, where applicable, the GDPR, you
-            have the following rights:
-          </p>
-          <ul style={listStyle}>
-            <li>
-              <strong>Access:</strong> Request a copy of the personal information
-              we hold about you
-            </li>
-            <li>
-              <strong>Correction:</strong> Request correction of inaccurate or
-              incomplete data
-            </li>
-            <li>
-              <strong>Deletion:</strong> Request deletion of your personal data,
-              subject to legal retention requirements
-            </li>
-            <li>
-              <strong>Data portability:</strong> Request an export of your data in
-              a structured, machine-readable format
-            </li>
-            <li>
-              <strong>Restriction:</strong> Request that we restrict the processing
-              of your personal data in certain circumstances
-            </li>
-            <li>
-              <strong>Objection:</strong> Object to the processing of your data for
-              direct marketing purposes
-            </li>
-            <li>
-              <strong>Withdraw consent:</strong> Where processing is based on
-              consent, you may withdraw consent at any time without affecting the
-              lawfulness of prior processing
-            </li>
-          </ul>
-          <p>
-            To exercise any of these rights, please contact us at{" "}
-            <a href="mailto:labofantasma@gmail.com" style={linkStyle}>
-              labofantasma@gmail.com
-            </a>
-            . We will respond to your request within thirty (30) days.
-          </p>
-        </Section>
-
-        <Section title="9. International Data Transfers">
-          <p>
-            As our infrastructure providers operate servers in both Australia and
-            the United States, your data may be transferred to and processed in
-            countries outside your country of residence. Where we transfer data
-            internationally, we ensure appropriate safeguards are in place,
-            including:
-          </p>
-          <ul style={listStyle}>
-            <li>
-              Standard Contractual Clauses (SCCs) for transfers to countries
-              without an adequacy decision under the GDPR
-            </li>
-            <li>
-              Ensuring our service providers maintain equivalent data protection
-              standards
-            </li>
-          </ul>
-        </Section>
-
-        <Section title="10. Children's Privacy">
-          <p>
-            The Platform is not intended for individuals under the age of 18. We do
-            not knowingly collect personal information from children. If you
-            believe that a child has provided us with personal information, please
-            contact us immediately and we will take steps to delete such
-            information.
-          </p>
-        </Section>
-
-        <Section title="11. Australian Privacy Act Compliance">
-          <p>
-            We comply with the thirteen Australian Privacy Principles (APPs) set
-            out in the Privacy Act 1988 (Cth), including:
-          </p>
-          <ul style={listStyle}>
-            <li>
-              <strong>APP 1 (Open and transparent management):</strong> This Policy
-              describes our data practices
-            </li>
-            <li>
-              <strong>APP 5 (Notification of collection):</strong> We inform you at
-              or before the time of collection about how your data will be used
-            </li>
-            <li>
-              <strong>APP 6 (Use or disclosure):</strong> We only use data for the
-              primary purpose for which it was collected, or for directly related
-              secondary purposes
-            </li>
-            <li>
-              <strong>APP 8 (Cross-border disclosure):</strong> We take reasonable
-              steps to ensure overseas recipients comply with the APPs
-            </li>
-            <li>
-              <strong>APP 11 (Security):</strong> We take reasonable steps to
-              protect personal information from misuse, interference, loss, and
-              unauthorised access
-            </li>
-            <li>
-              <strong>APP 12 (Access):</strong> You can request access to the
-              personal information we hold about you
-            </li>
-            <li>
-              <strong>APP 13 (Correction):</strong> You can request correction of
-              inaccurate information
-            </li>
-          </ul>
-        </Section>
-
-        <Section title="12. GDPR Compliance">
-          <p>
-            If you are located in the European Economic Area (EEA) or the United
-            Kingdom, the following additional provisions apply:
-          </p>
-          <ul style={listStyle}>
-            <li>
-              <strong>Legal basis for processing:</strong> We process your data
-              based on contractual necessity (to provide the Service), legitimate
-              interests (to improve the Platform and prevent fraud), and consent
-              (for marketing communications)
-            </li>
-            <li>
-              <strong>Data Protection Officer:</strong> For GDPR-related enquiries,
-              contact us at{" "}
-              <a href="mailto:labofantasma@gmail.com" style={linkStyle}>
-                labofantasma@gmail.com
-              </a>
-            </li>
-            <li>
-              <strong>Supervisory authority:</strong> You have the right to lodge a
-              complaint with your local data protection supervisory authority
-            </li>
-          </ul>
-        </Section>
-
-        <Section title="13. Changes to This Policy">
-          <p>
-            We may update this Privacy Policy from time to time. We will notify you
-            of material changes by email or by posting a notice on the Platform at
-            least fourteen (14) days before the changes take effect. The &quot;Last
-            updated&quot; date at the top of this page indicates when this Policy
-            was last revised.
-          </p>
-          <p>
-            Your continued use of the Service after the effective date of any
-            changes constitutes your acceptance of the updated Policy.
+            We may update this Privacy Policy from time to time. We will give
+            notice of a material change by email, or by a notice on the
+            website, at least fourteen (14) days before the change takes
+            effect. The &quot;Last updated&quot; date at the top of this page
+            is the date of the latest revision.
           </p>
         </Section>
 
         <Section title="14. Complaints">
           <p>
-            If you believe we have breached the Australian Privacy Principles or
-            the GDPR, you may lodge a complaint with us at the contact details
-            below. We will investigate and respond within thirty (30) days.
+            If you believe we have breached the Australian Privacy Principles,
+            contact us (section 15). We will look into the complaint and
+            respond within thirty (30) days.
           </p>
           <p>
-            If you are not satisfied with our response, you may escalate your
-            complaint to the Office of the Australian Information Commissioner
-            (OAIC) at{" "}
+            If you are not satisfied with the response, you may contact the
+            Office of the Australian Information Commissioner (OAIC) at{" "}
             <a
               href="https://www.oaic.gov.au"
               target="_blank"
@@ -471,27 +409,27 @@ export default function PrivacyPolicyPage() {
           </p>
         </Section>
 
-        <Section title="15. Contact Us">
-          <p>
-            For any questions or concerns regarding this Privacy Policy or your
-            personal information, please contact us:
-          </p>
+        <Section title="15. Contact">
           <ul style={{ ...listStyle, listStyleType: "none", paddingLeft: 0 }}>
             <li>
-              <strong>Cytron Pty Ltd</strong>
-            </li>
-            <li>Gold Coast, Queensland, Australia</li>
-            <li>
-              Email:{" "}
-              <a href="mailto:labofantasma@gmail.com" style={linkStyle}>
-                labofantasma@gmail.com
-              </a>
+              <strong>{LEGAL_NAME}</strong>, Gold Coast, Queensland, Australia
             </li>
             <li>
-              Website:{" "}
-              <a href="https://cytronai.com" style={linkStyle}>
-                cytronai.com
-              </a>
+              Email: <Email /> ({CONTACT_EMAIL_NOTE})
+            </li>
+            {TRUST.phone && (
+              <li>
+                Phone:{" "}
+                <a href={`tel:${TRUST.phoneHref || TRUST.phone}`} style={linkStyle}>
+                  {TRUST.phone}
+                </a>
+              </li>
+            )}
+            <li>
+              Contact form:{" "}
+              <Link href={CONTACT_FORM_PATH} style={linkStyle}>
+                cytron.com.au/contact
+              </Link>
             </li>
           </ul>
         </Section>
