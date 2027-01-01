@@ -524,6 +524,10 @@ a:hover .cytron-arrow { transform: translateX(4px); }
   .hero-vector .hv-scan, .hero-vector .hv-trail, .hero-vector .hv-ping, .hero-vector .hv-threat, .hero-vector .hv-impact, .hero-vector .hv-alert { display: none; }
 }
 
+/* Isometric illustrations (components/marketing/iso-art.tsx): a slow drift. */
+.iso-float { animation: hv-float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .iso-float { animation: none; } }
+
 /* Services hero illustration (components/marketing/services-flow-illustration.tsx): find, fix, prove. 9 s loop. */
 .services-flow .sf-bg, .services-flow .sf-passed, .services-flow .sf-wrench { transform-box: fill-box; transform-origin: center; }
 .services-flow .sf-float { animation: hv-float 7s ease-in-out infinite; }

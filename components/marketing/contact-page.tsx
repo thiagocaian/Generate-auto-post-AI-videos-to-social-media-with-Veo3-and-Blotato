@@ -4,7 +4,7 @@ import React from "react";
 import { MapPin } from "lucide-react";
 import AuditForm from "@/components/marketing/audit-form";
 import { FlatBand, KICKER, MONO_LABEL } from "@/components/marketing/page-kit";
-import { SofaContact } from "@/components/marketing/flat-illustrations";
+import IsoArt from "@/components/marketing/iso-art";
 import { TRUST } from "@/lib/trust-config";
 
 const NEXT = [
@@ -55,7 +55,7 @@ export default function ContactPage() {
                 {GET.map((g) => <li key={g} className="flex gap-2"><span className="text-[#00b893]" aria-hidden="true">✓</span>{g}</li>)}
               </ul>
               <p className="mt-8 flex items-center gap-2 text-[13.5px] text-[#6b7280]"><MapPin size={15} aria-hidden="true" /> Gold Coast, Queensland · in person or online</p>
-              <SofaContact className="mt-6 hidden max-w-[300px] lg:block" />
+              <IsoArt name="contact-us" className="mt-6 hidden max-w-[300px] lg:block" />
             </div>
           </div>
           <div className="relative lg:sticky lg:top-24">
